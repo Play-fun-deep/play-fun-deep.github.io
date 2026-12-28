@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见体位示意（小人动画）</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf8f5,#191615);--panel:light-dark(#ffffff,#24201e);--ink:light-dark(#2d2724,#efe7e0);
+  --sub:light-dark(#71675f,#b2a89f);--line:light-dark(#ebe3db,#3a3330);--her:#d46a6a;--him:#4c6b8f;
+  --warn:light-dark(#a8482a,#f0a080);--warnbg:light-dark(#fbefe9,#33231d);--chip:light-dark(#f3ede7,#2e2926)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.sub{color:var(--sub)}
+/* 开头：位置图 */
+.hero{padding:clamp(20px,3vw,36px) 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--sub)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:460px;margin:16px 0 12px}
+.map{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,15fr) minmax(0,85fr);gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.hit{cursor:pointer}.hit:hover circle{stroke:#2d2724}
+.pts{display:grid;gap:12px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;min-height:44px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.pt{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+button.pt{cursor:pointer}button.pt:hover{border-color:var(--ink)}
+.pt i{width:44px;height:44px;border-radius:50%;color:#fff;font:700 21px/44px sans-serif;text-align:center}
+.pt b{display:block;font-size:19px;line-height:1.3}.pt small{display:block;font-size:15px;line-height:1.45;color:var(--sub)}
+.pt em{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;border-radius:999px;padding:6px 12px;background:var(--ink);color:var(--bg)}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.foldb:focus-visible,.pt:focus-visible,summary:focus-visible{outline:2px solid var(--her);outline-offset:2px}
+/* 目录 */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.toc a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:14px;color:var(--sub)}
+nav.toc a[aria-current]{background:var(--ink);color:var(--bg)}
+nav.toc a:not([aria-current]):hover{background:var(--chip);color:var(--ink)}
+section{padding:40px 0 8px}
+/* 体位 */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.ctl{justify-content:space-between;gap:10px 18px}.ctl b{font-size:18px;white-space:nowrap}.speed{display:flex;gap:6px;align-items:center;white-space:nowrap}.speed .btn{min-width:44px}
+details.more{flex-basis:100%}details.more summary{cursor:pointer;width:max-content;min-height:44px;line-height:44px;font-size:15px;color:var(--sub)}
+.tools .lab{font-size:14px;color:var(--sub);margin-right:2px}
+.grp{margin-top:26px}
+.grp>h3{font-size:19px;margin-bottom:2px}
+.grp>p{margin:0 0 10px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card canvas{display:block;width:100%;aspect-ratio:16/10;background:#fdfbf8;cursor:pointer}
+.card .txt{padding:12px 14px 14px}
+.card p{margin:6px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag{font-size:13px;padding:1px 9px;border-radius:999px;background:var(--chip);color:var(--sub)}
+.tag.pC,.tag.pG,.tag.pA{background:var(--p);color:#fff;font-weight:600}
+.pC{--p:#d4336a}.pG{--p:#3b62b0}.pA{--p:#7a4bb0}
+.btn.pC,.btn.pG,.btn.pA{border:2px solid var(--p);font-weight:600}
+.btn.pC.on,.btn.pG.on,.btn.pA.on{background:var(--p);color:#fff;border-color:var(--p)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:7px 10px;font-size:14px;margin-top:10px !important}
+.warn b{font-weight:600}
+/* 技巧 */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box h3{margin-bottom:8px}
+.box ul{margin:6px 0 0;padding-left:20px}
+.box li{margin:4px 0}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.bar .t{height:14px;border-radius:7px;background:var(--chip);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--her);border-radius:7px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.tech{display:grid;gap:12px;margin-top:16px}
+.tech .box{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:10px 18px;align-items:start}
+.tech .pct{font-size:32px;font-weight:700;line-height:1;color:var(--ink)}
+.tech .what{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.role{border-radius:12px;padding:10px 12px;border-left:4px solid}
+.role b{display:block;font-size:14px;margin-bottom:2px}
+.role p{margin:0}
+.role.her{border-color:var(--her);background:light-dark(#fbefee,#2f2221)}
+.role.him{border-color:var(--him);background:light-dark(#eef2f7,#1f252d)}
+.tech .jump{grid-column:1/-1;margin:0}
+.jump{font-size:14px;color:var(--sub);margin-top:6px}
+.jump a{color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.say{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.say span{background:var(--chip);border-radius:10px;padding:6px 12px}
+.note{font-size:14px;color:var(--sub);margin-top:10px}
+ol.src{padding-left:20px;font-size:14px;color:var(--sub)}
+ol.src li{margin:6px 0}
+footer{padding:30px 0 50px;font-size:14px;color:var(--sub)}
+.flash{outline:3px solid var(--her);outline-offset:3px;transition:outline-color 1.2s}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:760px){.tech .box{grid-template-columns:1fr}}
+@media(max-width:420px){#filters{gap:6px}#filters>.btn{padding:0 9px;font-size:14px}.bar{grid-template-columns:6em minmax(0,1fr) 3em}}
+/* 手机：卡片左右滑、底部按钮、长文字收起 */
+.gname,.gnote,.step,#dock{display:none}
+#sheet{border:0;padding:0;color:var(--ink);background:var(--panel)}
+@media(max-width:760px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  nav.toc a{padding:9px 11px}
+  section{padding:26px 0 6px}
+  #positions{display:flex;flex-direction:column;padding-top:18px}
+  #positions h2{margin:0}#positions>.sub{margin:4px 0 0}
+  #positions>.note{order:2}
+  .ctl{margin:8px 0;flex-wrap:nowrap;gap:8px}.ctl b{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis}
+  .ctl .legend{flex-wrap:nowrap;gap:10px;white-space:nowrap}
+  .step{display:flex;gap:6px}.step .btn{width:44px;padding:0;font-size:22px;line-height:1}
+  .step .btn:disabled{opacity:.35}
+  #groups{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px);scroll-padding:0 max(4vw,16px)}
+  #groups::-webkit-scrollbar{display:none}
+  .grp,.grp .grid{display:contents}.grp>h3,.grp>p{display:none}
+  .card{flex:0 0 94%;scroll-snap-align:start;scroll-snap-stop:always}
+  .gname{display:block;font-size:14px;color:var(--sub)}
+  .card p.gnote{display:block;font-size:14px;color:var(--sub);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  #dock{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:6px;position:fixed;inset:auto 0 0;z-index:6;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  #dock #filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+  #dock .btn{height:56px;padding:0 2px;border-radius:14px;font-size:14px;line-height:1.25}
+  #dock .btn b{display:block;font-size:18px}#dock .btn span{display:block;font-size:13px;font-weight:400}
+  #sheet{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  #sheet::backdrop{background:rgb(0 0 0/.4)}
+  #sheet h3{font-size:17px;margin:16px 0 8px}
+  .shead{display:flex;justify-content:space-between;align-items:center}.shead h2{margin:0;font-size:20px}
+  #sheet .speed .lab,#sheet summary{display:none}#sheet .speed .btn{flex:1}#sheet .tools{margin:0}
+  .fold:not(.open)>:not(:first-child),.fold:not(.open)>div:first-child>:not(h3){display:none}
+  .box.fold{padding-block:4px}.box.fold.open{padding-bottom:16px}.box.fold h3{margin:0}
+  .foldb{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:inherit;text-align:start;cursor:pointer}
+  .foldb::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+  .foldb[aria-expanded=true]::after{transform:rotate(225deg) translate(-2px,-2px)}
+  .cols{gap:12px}
+}
+</style>
+<style>
+#gate{display:none}
+html:not(.ok18) body>*:not(#gate){display:none !important}
+html:not(.ok18) #gate{display:grid;place-content:center;justify-items:center;gap:14px;min-height:100vh;min-height:100dvh;padding:24px;text-align:center}
+html:not(.ok18) body{padding:0}
+#gate .n{width:84px;height:84px;border-radius:50%;background:#d4336a;color:#fff;font:700 30px/84px sans-serif}
+#gate h1{font-size:28px;margin:4px 0 0}#gate p{margin:0;max-width:22em;color:var(--sub)}
+#gate .btn{width:min(300px,100%);min-height:52px;font-size:17px}
+</style>
+<script>try{if(sessionStorage.getItem("ok18")==="1")document.documentElement.classList.add("ok18")}catch(e){}</script>
+</head>
+<body>
+<div id="gate"><div class="n" aria-hidden="true">18+</div><h1>内容仅限 18 岁以上</h1><p>这是成人性健康课，有身体部位图和两人姿势的小人动画，没有真人。</p><button class="btn on" id="gateIn">我已满 18 岁，进入</button><button class="btn" id="gateOut">离开</button></div>
+<div class="wrap">
+  <header class="hero" id="places">
+    <h1>先认位置，再选体位</h1>
+    <p class="sub">女生图上的 C、G、A 可以点，点了就看对应的小人。</p>
+    <div class="tabs" role="tablist" aria-label="看谁的位置图"><button class="btn on" role="tab" id="tab-f1" aria-controls="map-f1" aria-selected="true">女生外面</button><button class="btn" role="tab" id="tab-f2" aria-controls="map-f2" aria-selected="false" tabindex=-1>女生里面</button><button class="btn" role="tab" id="tab-m" aria-controls="map-m" aria-selected="false" tabindex=-1>男生</button></div>
+    <div class="map" role="tabpanel" id="map-f1" aria-labelledby="tab-f1"><div class="stage"><svg class="who" viewBox="66 170 136 494" aria-hidden="true"><g transform="translate(12 40)"><circle cx="156" cy="166" r="15" fill="#a9685c"/><g stroke="#d99a8f" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M120 249V370" stroke-width="52"/><path d="M120 210V240" stroke-width="21"/><path d="M120 380L118 490L122 592" stroke-width="40"/><path d="M120 602L84 604" stroke-width="20"/></g><circle cx="118" cy="182" r="34" fill="#d99a8f"/><circle cx="101" cy="177" r="3.5" fill="#2d2724"/><path d="M90 194q7 5 13 1" stroke="#2d2724" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M126 258L134 318L128 362" stroke="#c98478" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="116" cy="392" r="42" fill="none" stroke="#2d2724" stroke-width="5"/></g></svg><svg class="zoom" viewBox="250 145 700 470" role="group" aria-label="女生外面的位置图"><g transform="translate(620 400) scale(1.6) translate(-640 -440)"><path d="M582 110 C556 190 544 250 548 310 C551 365 566 405 598 428 C625 444 660 450 700 450 L758 448 Q774 442 784 456 C812 494 896 480 914 402 C930 320 908 215 900 110 Z" fill="#f6e3dc" stroke="#d99a8f" stroke-width="2"/></g><path d="M688 416H744" stroke="#8f3f4b" stroke-width="13" stroke-linecap="round"/><text x="545" y="215" font-size="34" font-weight="400" fill="#7d736a" text-anchor="middle">肚子</text><text x="890" y="215" font-size="34" font-weight="400" fill="#7d736a" text-anchor="middle">后背</text><path d="M436 372L492 368M604 446L570 536M718 432L776 536" stroke="#8a8178" stroke-width="3" fill="none" stroke-linecap="round"/><g class="hit" data-point="C 阴蒂"><circle cx="527" cy="366" r="32" fill="#d4336a" stroke="#fff" stroke-width="4"/><text x="527" y="378" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">C</text></g><circle cx="612" cy="411" r="32" fill="#2f7d6b" stroke="#fff" stroke-width="4"/><text x="612" y="423" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">U</text><text x="426" y="382" font-size="36" font-weight="600" fill="#d4336a" text-anchor="end">阴蒂</text><text x="545" y="580" font-size="36" font-weight="600" fill="#2f7d6b" text-anchor="middle">尿道口周围</text><text x="796" y="580" font-size="36" font-weight="600" fill="#8f3f4b" text-anchor="middle">阴道口</text></svg></div><div class="pts"><button class="pt" data-point="C 阴蒂"><i style="background:#d4336a">C</i><span><b>阴蒂</b><small>最重要。先摸周围，再慢慢靠近。</small></span><em>看 6 个小人</em></button><div class="pt"><i style="background:#2f7d6b">U</i><span><b>尿道口周围</b><small>用手轻轻碰，不靠姿势。想小便就去。</small></span></div></div></div>
+<div class="map" role="tabpanel" id="map-f2" aria-labelledby="tab-f2" hidden><div class="stage"><svg class="who" viewBox="66 170 136 494" aria-hidden="true"><g transform="translate(12 40)"><circle cx="156" cy="166" r="15" fill="#a9685c"/><g stroke="#d99a8f" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M120 249V370" stroke-width="52"/><path d="M120 210V240" stroke-width="21"/><path d="M120 380L118 490L122 592" stroke-width="40"/><path d="M120 602L84 604" stroke-width="20"/></g><circle cx="118" cy="182" r="34" fill="#d99a8f"/><circle cx="101" cy="177" r="3.5" fill="#2d2724"/><path d="M90 194q7 5 13 1" stroke="#2d2724" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M126 258L134 318L128 362" stroke="#c98478" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="116" cy="392" r="42" fill="none" stroke="#2d2724" stroke-width="5"/></g></svg><svg class="zoom" viewBox="250 145 700 470" role="group" aria-label="女生里面的位置图"><path d="M582 110 C556 190 544 250 548 310 C551 365 566 405 598 428 C625 444 660 450 700 450 L758 448 Q774 442 784 456 C812 494 896 480 914 402 C930 320 908 215 900 110 Z" fill="#f6e3dc" stroke="#d99a8f" stroke-width="3"/><path d="M668 451C676 380 698 300 732 222C748 188 796 206 784 242C760 312 738 384 728 450" fill="#f3c3c4" stroke="#b9606a" stroke-width="4"/><text x="612" y="190" font-size="34" font-weight="400" fill="#7d736a" text-anchor="middle">肚子</text><text x="858" y="190" font-size="34" font-weight="400" fill="#7d736a" text-anchor="middle">后背</text><text x="784" y="350" font-size="34" font-weight="400" fill="#7d736a" text-anchor="start">阴道</text><path d="M436 244L692 251M436 358L650 366" stroke="#8a8178" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M698 544V478M685 493L698 474L711 493" stroke="#8f3f4b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="hit" data-point="A 最里面"><circle cx="726" cy="252" r="32" fill="#7a4bb0" stroke="#fff" stroke-width="4"/><text x="726" y="264" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">A</text></g><g class="hit" data-point="G 进去一点"><circle cx="684" cy="368" r="32" fill="#3b62b0" stroke="#fff" stroke-width="4"/><text x="684" y="380" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">G</text></g><text x="426" y="256" font-size="36" font-weight="600" fill="#7a4bb0" text-anchor="end">最里面</text><text x="426" y="370" font-size="36" font-weight="600" fill="#3b62b0" text-anchor="end">进去一点</text><text x="698" y="588" font-size="36" font-weight="600" fill="#8f3f4b" text-anchor="middle">阴道口</text></svg></div><div class="pts"><button class="pt" data-point="G 进去一点"><i style="background:#3b62b0">G</i><span><b>进去一点</b><small>靠肚子那一面。没感觉也正常。</small></span><em>看 3 个小人</em></button><button class="pt" data-point="A 最里面"><i style="background:#7a4bb0">A</i><span><b>最里面</b><small>也靠肚子那一面。慢慢来，痛就退。</small></span><em>看 3 个小人</em></button></div></div>
+<div class="map" role="tabpanel" id="map-m" aria-labelledby="tab-m" hidden><div class="stage"><svg class="who" viewBox="66 170 136 494" aria-hidden="true"><g transform="translate(12 40)"><g stroke="#8aa2bd" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M120 249V370" stroke-width="52"/><path d="M120 210V240" stroke-width="21"/><path d="M120 380L118 490L122 592" stroke-width="40"/><path d="M120 602L84 604" stroke-width="20"/></g><circle cx="118" cy="182" r="34" fill="#8aa2bd"/><circle cx="101" cy="177" r="3.5" fill="#2d2724"/><path d="M90 194q7 5 13 1" stroke="#2d2724" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M126 258L134 318L128 362" stroke="#6f89a6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="116" cy="392" r="42" fill="none" stroke="#2d2724" stroke-width="5"/></g></svg><svg class="zoom" viewBox="250 145 700 470" role="group" aria-label="男生的部位图"><g stroke-linejoin="round" stroke-linecap="round"><path d="M582 110C560 190 550 245 558 300C566 352 590 410 650 440L758 446Q774 440 784 454C812 492 896 478 914 400C930 320 908 215 900 110Z" fill="#e6ebf1" stroke="#a9b8c8" stroke-width="3"/><path d="M590 385C562 420 564 508 622 508C680 508 688 450 668 412Z" fill="#f6d2b8"/><path d="M584 392C562 424 564 508 622 508C678 508 688 456 672 420" fill="none" stroke="#c2571a" stroke-width="4"/><path d="M600 303L558 303C508 306 474 346 470 432L524 432C526 394 544 376 578 373L600 373Z" fill="#e6ebf1"/><path d="M558 303C508 306 474 346 470 430M524 430C526 394 544 376 578 373" fill="none" stroke="#a9b8c8" stroke-width="3"/><path d="M461 434C460 421 534 421 533 434C538 474 520 508 497 508C474 508 456 474 461 434Z" fill="#f0a3b8" stroke="#d4336a" stroke-width="4"/><path d="M530 416L531 442" stroke="#d4336a" stroke-width="10"/><circle cx="774" cy="449" r="14" fill="#75675a"/></g><text x="596" y="225" font-size="34" font-weight="400" fill="#7d736a" text-anchor="start">小腹</text><text x="440" y="352" font-size="34" font-weight="400" fill="#7d736a" text-anchor="end">阴茎体</text><text x="722" y="428" font-size="34" font-weight="400" fill="#7d736a" text-anchor="middle">会阴</text><path d="M436 466L460 466M533 450L514 544M632 512L654 544M780 466L838 544" stroke="#8a8178" stroke-width="3" fill="none" stroke-linecap="round"/><text x="428" y="478" font-size="36" font-weight="600" fill="#d4336a" text-anchor="end">龟头</text><text x="500" y="586" font-size="36" font-weight="600" fill="#d4336a" text-anchor="middle">系带</text><text x="664" y="586" font-size="36" font-weight="600" fill="#c2571a" text-anchor="middle">阴囊</text><text x="846" y="586" font-size="36" font-weight="600" fill="#75675a" text-anchor="middle">肛门</text></svg></div><div class="pts"><div class="pt"><i style="background:#d4336a"></i><span><b>龟头、系带</b><small>最敏感，先轻。</small></span></div><div class="pt"><i style="background:#c2571a"></i><span><b>阴囊</b><small>怕痛，要最轻。不咬，不往下拉。</small></span></div><div class="pt"><i style="background:#75675a"></i><span><b>肛门</b><small>放最后，隔一层膜。碰过不能直接回前面。</small></span></div></div></div>
+    <p class="note">简化图，圈里的部分放大，不按真实比例。G 和 A 是大概位置，每个人不一样。</p>
+  </header>
+</div>
+
+<nav class="toc"><div class="wrap">
+  <a href="#places">位置</a><a href="#positions">体位</a><a href="#tips">技巧</a><a href="#talk">出声和沟通</a><a href="#safety">注意事项</a><a href="#sources">出处</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="positions">
+    <h2>体位</h2>
+    <p class="sub">先约好：谁都可以随时喊停，痛就停。</p>
+    <div class="tools" id="filters"></div>
+    <div class="tools ctl"><b id="count" aria-live="polite"></b><span class="legend"><span><i class="dot" style="background:var(--her)"></i>女方</span><span><i class="dot" style="background:var(--him)"></i>男方</span></span>
+      <span class="step"><button class="btn" id="prev" aria-label="上一个">‹</button><button class="btn" id="next" aria-label="下一个">›</button></span>
+      <span class="speed"><span class="lab">动画</span><button class="btn" data-s="0.6">慢</button><button class="btn on" data-s="1">正常</button><button class="btn" data-s="0">停</button></span></div>
+    <p class="note">C、G、A 是按身体位置推的，可以试试，不保证有用。点画面可以单独暂停。</p>
+    <p class="note" id="fnote" hidden>按经验排的：越紧、越深、男方控制节奏、视觉刺激越强越快；以研磨为主、侧躺的越容易坚持。没有研究专门测过，每个人差别也大。没打这两个标签的（蹲姿、双腿环腰、面对面跨坐）在中间，可快可慢。</p>
+    <div id="groups"></div>
+  </section>
+
+  <section id="tips">
+    <h2>技巧</h2>
+    <p class="sub">先知道一个事实：大多数女性光靠插入不容易高潮。下面是一项美国全国代表性调查里女性自己的回答。</p>
+    <div class="cols">
+      <div class="box">
+        <h3>插入时需要阴蒂刺激吗</h3>
+        <div class="bars" id="needBars"></div>
+        <p class="note">Herbenick 等，美国 18–94 岁女性全国代表性样本。没高潮不代表谁"不行"，加上手或玩具很正常。</p>
+      </div>
+      <div class="box">
+        <h3>换体位时可以想的三件事</h3>
+        <ul>
+          <li><b>谁控制节奏</b>：女上位系列女方控制；后入、床边、站立男方控制。</li>
+          <li><b>深还是浅</b>：腿抬高、后入更深；双腿并拢、侧位更浅。</li>
+          <li><b>阴蒂有没有被碰到</b>：贴身的体位靠研磨，后入和勺子式要靠手。</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:26px">让插入更舒服的四个方法</h3>
+    <p class="sub" style="margin:0">Hensel 等 2021 年调查 3,017 名美国成年女性。百分比是说"这个方法让插入更舒服或更容易高潮"的女性比例；每个方法分开写女方和男方各自可以怎么做。</p>
+    <div class="tech" id="tech"></div>
+    <h3 style="margin-top:26px">另外两条实用建议</h3>
+    <p class="sub" style="margin:0">来自健康网站和性教育者，是经验建议，不是研究结论。</p>
+    <div class="tech" id="tips2"></div>
+  </section>
+
+  <section id="talk">
+    <h2>出声和沟通</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>叫声不等于高潮</h3>
+        <p style="margin:0">Brewer 和 Hendrie（2011）问了 71 名女性：她们的高潮多发生在前戏，而出声最多是在对方快射精之前和同时。作者认为出声很大一部分是有意识的，比如鼓励对方、让对方快点结束。</p>
+        <p class="note">样本小、是自我报告，但足够提醒两件事：对方的声音不是评分；想出声就出，不想也正常。装出来的声音会让对方以为方法对了，久了反而得不到自己想要的。</p>
+      </div>
+      <div class="box">
+        <h3>把声音当成反馈</h3>
+        <ul>
+          <li>舒服的时候让对方听到：呼吸变重、"嗯"、叫对方名字都算。</li>
+          <li>不舒服直接说，别靠沉默让对方猜。</li>
+          <li>尝试新姿势前约好一个暂停词，说了就停，不用解释。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box" style="margin-top:16px">
+      <h3>可以直接说的话</h3>
+      <div class="say"><span>就这样，别停</span><span>慢一点</span><span>轻一点 / 重一点</span><span>往上一点</span><span>就是这里</span><span>换个姿势吧</span><span>等一下</span></div>
+      <h3 style="margin-top:14px">也可以问</h3>
+      <div class="say"><span>这样舒服吗？</span><span>想快还是想慢？</span><span>要不要用手？</span><span>还想试试别的吗？</span></div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2>注意事项</h2>
+    <div class="cols" id="safetyBoxes"></div>
+  </section>
+
+  <section id="sources">
+    <h2>出处</h2>
+    <ol class="src" id="srcList"></ol>
+  </section>
+</main>
+<div id="dock"><button class="btn" id="setBtn" aria-haspopup="dialog">设置</button></div>
+<dialog id="sheet" aria-labelledby="sheetT"><div class="shead"><h2 id="sheetT">设置</h2><button class="btn" id="setX">完成</button></div><h3>动画快慢</h3><div id="sSpeed"></div><h3>更多筛选</h3><div id="sMore"></div></dialog>
+<footer class="wrap">只作成人性健康教育参考，不能代替医生的诊断。</footer>
+
+<script>var module = { exports: {} };</script>
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+<script src="draw.js"></script>
+<script>
+{
+const GROUPS = {
+  "传教士位 Missionary": "女方仰躺，男方在上面、面对面。方便对视、接吻、说话，变化也最多。在女方髋下垫个枕头，是调角度最简单的办法。",
+  "女上位 Cowgirl": "女方面对男方跨坐，自己掌握节奏和角度。",
+  "侧位 Side-lying": "至少一方侧躺，不用撑着身体。省力、慢，适合累的时候。",
+  "椅子式 Chair": "不用上床，椅子或沙发就行。",
+};
+const TEXT = {
+  mis_wrap: { tags: ["贴身"], p: "女方双腿环住对方的腰，手放在对方腰臀上，可以用腿和手引导深浅和节奏，骨盆往上迎合。" },
+  mis_closed: { tags: ["更紧", "男方易快"], p: "女方双腿并拢伸直，男方的腿在外侧。更紧、摩擦更集中，进入相对浅。" },
+  mis_up: { tags: ["更深", "男方易快"], p: "腿搭在对方肩上（或自己抱膝），骨盆抬高，进入更深。", w: "柔韧性不够别勉强，顶得痛就把腿放低一点。" },
+  mis_cat: { tags: ["贴身", "阴蒂刺激", "男方易坚持"], p: "CAT 是 coital alignment technique。男方整体往上挪几厘米，胸贴胸、重量放在手肘上，用小幅前后研磨代替大幅抽送，耻骨一直贴着阴蒂。" },
+  cowgirl: { tags: ["女方主导"], p: "前后摇、深浅交替，坐到底时收紧盆底肌。女方掌握节奏和角度，能对视、接吻，适合放在中间换节奏。也可以手往后撑，身体稍微后仰，慢慢找角度；谁觉得扯着痛，就坐直一点。" },
+  cow_lean: { tags: ["女方主导", "贴身", "阴蒂刺激", "男方易坚持"], p: "坐着的女上位上身趴下来，手肘撑床。前后小幅研磨，阴蒂一直贴着对方耻骨，比坐直更容易得到阴蒂刺激。" },
+  reverse: { tags: ["女方主导", "男方易快"], p: "背对跨坐，上身前倾，小幅前后摇。视觉刺激强，常用来收尾。手往前伸也方便。", w: "别大起大落，滑出来要用手扶回去再坐。" },
+  squat: { tags: ["女方主导"], p: "女上位改成双脚踩床蹲着。起落幅度大、冲击感强，很累腿，适合短时间冲刺。", w: "同样注意滑出后别直接坐下去。" },
+  doggy: { tags: ["男方主导", "更深", "男方易快"], p: "女方跪趴，男方跪在后面。上身趴低、腰往下塌、臀部抬高，角度更深；女方往后迎，可以自己控制深度。手从下面绕过去刺激阴蒂也方便。", w: "进入较深，开始慢一点，顶到子宫颈会痛。阴茎折断的病例里后入最常见，滑出来时别猛撞回去。" },
+  prone: { tags: ["更紧", "男方易快"], p: "女方平趴、双腿并拢，男方在上面，腿在她两侧。最紧；交叉脚踝会更紧，可以配合收缩盆底肌。髋下垫个枕头能调角度。" },
+  standing: { tags: ["男方主导", "男方易快"], p: "女方站着、上身前倾，手扶床沿或桌边，男方站在后面。不用上床，空间小也行。身高差大时，矮的一方踩一个稳固的矮台。", w: "地面别滑；男方膝盖微屈，用髋发力，别弓着腰顶。" },
+  edge: { tags: ["男方主导", "更深", "男方易快"], p: "女方躺在床沿，男方站在床边，男方主导、动作空间大。腿环腰较浅，腿搭肩更深。床太低时男方屈膝，或在女方臀下垫枕头。" },
+  lotus: { tags: ["贴身", "阴蒂刺激", "男方易坚持"], p: "男方盘腿坐，女方面对面坐在他腿上，腿环在他背后。全身贴紧，以慢速研磨为主，适合放慢节奏。" },
+  chair: { tags: ["女方主导", "贴身"], p: "男方坐在稳的椅子或沙发上，女方面对面跨坐，双脚踩地借力，自己控制起落和深浅。和面对面坐姿很像，但脚能踩地，更省力、好上手。也可以背对着坐。", w: "椅子要稳、别带轮子，不要用会转的办公椅。" },
+  spoon: { tags: ["省力", "男方易坚持"], p: "两人朝同一边侧躺，男方从后面贴着。慢、放松、省力，适合早上或累的时候；手很容易绕到前面。不压肚子，孕期也常被推荐。" },
+  side_face: { tags: ["省力", "贴身", "男方易坚持"], p: "两人面对面侧躺，腿交叉缠在一起。动作幅度小，能接吻、对视，适合放慢或累的时候。" },
+  scissors: { tags: ["省力", "阴蒂刺激", "男方易坚持"], p: "女方仰躺，男方侧躺，两人身体成 T 形，女方一条腿搭在他腰上，另一条在他两腿之间。不用撑着身体，两个人的手都空着，摸阴蒂很方便。Masters 和 Johnson 当年推荐给所有伴侣，也特别推荐给早泄的情况，因为对阴茎的压力小。" },
+};
+const POINTS = {
+  "C 阴蒂": ["mis_cat", "cow_lean", "lotus", "spoon", "scissors", "doggy"],
+  "G 进去一点": ["cowgirl", "chair", "standing"],
+  "A 最里面": ["mis_up", "doggy", "edge"],
+};
+const pointCls = (x) => (POINTS[x] ? " p" + x[0] : "");
+Object.entries(POINTS).reverse().forEach(([p, ids]) => ids.forEach((id) => TEXT[id].tags.unshift(p)));
+const FILTERS = ["全部", ...Object.keys(POINTS), "女方主导", "男方主导", "贴身", "更深", "更紧", "省力", "男方易坚持", "男方易快"];
+const NEED = [["只靠插入就够", 18.4], ["需要阴蒂刺激", 36.6], ["不必需，但会更好", 36]];
+const TECH = [
+  ["调角度 Angling", 87.5, "调整骨盆角度，让摩擦落到更舒服的位置。",
+    "插入时自己转动、抬高或压低骨盆，找到舒服的角度。",
+    "别把她压得动不了，给骨盆留空间；她调到哪个角度舒服，就照着那个角度来。",
+    ["cowgirl", "mis_wrap", "doggy"]],
+  ["浅入 Shallowing", 84, "只在阴道口往里几厘米来回，不追求每下都到底。入口附近本来就敏感。",
+    "女上位时自己控制只坐浅一点；想要浅，直接说。",
+    "放慢，只进入一小段来回，多停留在入口附近。",
+    ["mis_closed", "side_face", "spoon"]],
+  ["研磨 Rocking", 76, "插入后不怎么往外抽，根部一直贴着阴蒂摩擦。",
+    "往下贴住对方，前后小幅摇，让阴蒂一直被压着。",
+    "插入后少往外抽，骨盆贴住她，用小幅前后研磨代替大幅抽送。",
+    ["mis_cat", "cow_lean", "lotus"]],
+  ["同时用手 Pairing", 70, "插入的同时刺激阴蒂，用手或玩具都行。",
+    "自己用手或玩具摸阴蒂，不用不好意思。",
+    "用手帮她摸，或者问她要不要用玩具；后入和勺子式手最好够到。",
+    ["doggy", "spoon", "reverse"]],
+];
+const TIPS2 = [
+  ["前戏别赶", "女性唤起通常比男性慢。性学家建议前戏至少 10–15 分钟，也有性教育者说 20–40 分钟，都是经验值。",
+    "还没湿润、还不想要的时候，不用急着开始插入，说一句「再等等」就好。",
+    "先亲吻、抚摸全身，再慢慢到阴蒂，等她明显想要了再插入，别一上来就直奔主题。"],
+  ["太快结束", "英国 NHS 推荐的两个自我练习方法。先自己练熟，再用在两个人的时候。",
+    "他说停就一起停一下，趁这时候亲吻、抚摸，不用当回事；别催，也别评价。",
+    "停一停：快到时停下，缓一下再继续。捏一捏：快到时捏住龟头 10–20 秒，放开等 30 秒再继续（位置容易弄错，弄错会不舒服）。练了没用就去看医生，有药可以开。"],
+];
+const SAFETY = [
+  ["同意", ["每次、每个新动作都可以说不，做到一半也可以喊停。", "喝醉、睡着的人没法同意。"]],
+  ["润滑剂和安全套", ["水基、硅基润滑剂可以和乳胶安全套一起用。", "婴儿油、按摩油这类油性产品会让乳胶变弱，研究里矿物油 60 秒内就损伤了乳胶套。", "换体位时摸一下套子有没有滑脱。"]],
+  ["阴茎折断", ["勃起时被硬压弯，白膜破裂，是急症。", "里约一家医院 20 年 255 例性交导致的病例里：后入 43%，男上 40%，女上 12%（这是病例统计，不是每次的风险）。", "听到「咔」一声、立刻变软、很快肿胀发紫：马上去急诊。"]],
+  ["腰痛", ["动的一方多用髋和膝盖发力，少弯腰。", "一项 10 对伴侣的研究：男方弯腰时痛（比如久坐痛），后入用髋发力比勺子式好；后仰时痛，传教士和勺子式更合适。", "女方不同类型的腰痛适合的体位也不同，没有一个通用答案。"]],
+  ["孕期", ["医生或助产士没说不行的话，多数孕期可以有性生活，体位要调整。", "侧位不压肚子；孕后期（约 28 周后）避免长时间平躺。", "出血、腹痛、流水，联系医生。"]],
+  ["事后", ["英国 NHS 建议事后尽快小便预防膀胱炎，证据不算强，但没有坏处。", "反复尿路感染（半年 2 次、一年 3 次）要看医生。"]],
+  ["什么时候看医生", ["每次都痛、出血、做完持续不舒服。", "疼痛不是该忍的，先放慢、换体位、加润滑，还痛就去看妇科或泌尿科。"]],
+];
+const SRC = [
+  ["Lateral coital position（Masters & Johnson, Human Sexual Inadequacy, 1970 的推荐）. Wikipedia.", "https://en.wikipedia.org/wiki/Lateral_coital_position"],
+  ["Hensel, von Hippel, Lapage & Perkins (2021). Women's techniques for making vaginal penetration more pleasurable. PLoS ONE.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8046227"],
+  ["Herbenick et al. Women's experiences with genital touching, sexual pleasure, and orgasm. Journal of Sex & Marital Therapy.（报道）", "https://www.psypost.org/2017/08/women-highly-diverse-comes-orgasm-kinds-touch-find-pleasurable-49525"],
+  ["Brewer & Hendrie (2011). Evidence to suggest that copulatory vocalizations in women are not a reflexive consequence of orgasm. Archives of Sexual Behavior 40(3).", "https://link.springer.com/article/10.1007/s10508-010-9632-1"],
+  ["Barros et al. (2020). Lessons learned after 20 years' experience with penile fracture.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7088490"],
+  ["What is the most dangerous sexual position that caused the penile fracture? A systematic review and meta-analysis (2024).", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10947648"],
+  ["Sidorkewicz & McGill (2014). Male spine motion during coitus. Spine.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4381984"],
+  ["Voeller et al. (1989). Mineral oil lubricants cause rapid deterioration of latex condoms.", "https://pubmed.ncbi.nlm.nih.gov/2535978/"],
+  ["Planned Parenthood: why can't you use baby oil with a condom", "https://www.plannedparenthood.org/blog/why-cant-you-use-baby-oil-with-a-condom"],
+  ["March of Dimes: Sex during pregnancy", "https://www.marchofdimes.org/find-support/topics/pregnancy/sex-during-pregnancy"],
+  ["Pregnancy, Birth and Baby (Australia): Sex during pregnancy", "https://www.pregnancybirthbaby.org.au/pregnancy/nutrition-and-lifestyle/sex-during-pregnancy"],
+  ["NHS: Cystitis", "https://www.nhs.uk/conditions/cystitis/"],
+  ["WebMD: Why foreplay matters, especially for women", "https://webmd.com/sex-relationships/features/sex-why-foreplay-matters-especially-for-women"],
+  ["SheKnows: Foreplay tips from sex experts", "https://www.sheknows.com/love-and-sex/articles/1080124/foreplay-tips-from-sex-experts-for-women"],
+  ["NHS: Ejaculation problems", "https://www.nhs.uk/content-widgets/health-a-to-z/ejaculation-problems"],
+  ["Better Health Channel (Victoria): Premature ejaculation", "https://betterhealth.vic.gov.au/health/healthyliving/premature-ejaculation"],
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NAME = (sc) => sc.group.split(" ")[0] + " · " + sc.title;
+
+const groupsEl = document.getElementById("groups");
+const order = [...new Set(SCENES.map((s) => s.group))];
+groupsEl.innerHTML = order.map((g) => {
+  const list = SCENES.filter((s) => s.group === g);
+  return `<div class="grp" data-g="${esc(g)}"><h3>${esc(g)}</h3>${GROUPS[g] ? `<p>${esc(GROUPS[g])}</p>` : ""}<div class="grid">${list.map((sc) => {
+    const t = TEXT[sc.id] || {};
+    return `<div class="card" id="pos-${sc.id}" data-tags="${esc((t.tags || []).join(","))}"><canvas data-id="${sc.id}" aria-label="${esc(NAME(sc))} 示意动画"></canvas><div class="txt"><span class="gname">${esc(g)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(t.p || "")}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}${GROUPS[g] ? `<p class="gnote">${esc(GROUPS[g])}</p>` : ""}</div></div>`;
+  }).join("")}</div></div>`;
+}).join("");
+
+const filtersEl = document.getElementById("filters");
+const fbtn = (f, i) => `<button class="btn${pointCls(f)}${i ? "" : " on"}" data-f="${esc(f)}" aria-pressed="${!i}">${POINTS[f] ? `<b>${f[0]}</b> <span>${esc(f.slice(2))}</span>` : esc(f)}</button>`;
+const nMain = 1 + Object.keys(POINTS).length; // 全部、C、G、A 常显，其余收进「更多筛选」
+filtersEl.innerHTML = FILTERS.slice(0, nMain).map(fbtn).join("") + `<details class="more"><summary>更多筛选</summary><div class="tools">${FILTERS.slice(nMain).map((f) => fbtn(f, 1)).join("")}</div></details>`;
+const mq = matchMedia("(max-width:760px)"), $id = (x) => document.getElementById(x);
+let curF = "全部";
+function setFilter(f) {
+  curF = f;
+  document.querySelectorAll("[data-f]").forEach((x) => { const on = x.dataset.f === f; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+  let n = 0;
+  document.querySelectorAll(".card").forEach((c) => { c.hidden = f !== "全部" && !c.dataset.tags.split(",").includes(f); if (!c.hidden) n++; });
+  document.querySelectorAll(".grp").forEach((g) => { g.hidden = !g.querySelector(".card:not([hidden])"); });
+  document.getElementById("fnote").hidden = !f.startsWith("男方易");
+  groupsEl.scrollLeft = 0;
+  $id("setBtn").classList.toggle("on", FILTERS.indexOf(f) >= nMain);
+  showCount();
+}
+const shown = () => [...document.querySelectorAll(".card:not([hidden])")];
+function cardAt() { // 手机上现在停在第几张
+  const x = groupsEl.getBoundingClientRect().left, d = shown().map((c) => Math.abs(c.getBoundingClientRect().left - x));
+  return groupsEl.scrollLeft + groupsEl.clientWidth >= groupsEl.scrollWidth - 2 && groupsEl.scrollLeft > 0 ? d.length - 1 : d.indexOf(Math.min(...d));
+}
+function showCount() {
+  const n = shown().length, i = mq.matches ? cardAt() : 0;
+  const text = mq.matches ? `${curF}　${i + 1} / ${n}` : curF === "全部" ? `全部 ${n} 个` : `${curF}：${n} 个`;
+  if ($id("count").textContent !== text) $id("count").textContent = text;
+  $id("prev").disabled = i <= 0; $id("next").disabled = i >= n - 1;
+}
+const slideTo = (c, behavior) => { if (c) groupsEl.scrollTo({ left: groupsEl.scrollLeft + c.getBoundingClientRect().left - groupsEl.getBoundingClientRect().left - parseFloat(getComputedStyle(groupsEl).paddingLeft), behavior }); };
+groupsEl.addEventListener("scroll", showCount, { passive: true });
+$id("prev").addEventListener("click", () => slideTo(shown()[cardAt() - 1], "smooth"));
+$id("next").addEventListener("click", () => slideTo(shown()[cardAt() + 1], "smooth"));
+const toCards = () => $id("positions").scrollIntoView({ behavior: "smooth" });
+setFilter("全部");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  if (mq.matches) { $id("sheet").close(); setFilter(b.dataset.f); toCards(); return; }
+  setFilter(b.classList.contains("on") ? "全部" : b.dataset.f); // 再点一次就取消
+});
+
+const tabEls = [...document.querySelectorAll('[role="tab"]')];
+function setTab(t) {
+  tabEls.forEach((x) => { const on = x === t; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+}
+tabEls.forEach((t, i) => {
+  t.addEventListener("click", () => setTab(t));
+  t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = tabEls[(i + d + tabEls.length) % tabEls.length]; setTab(n); n.focus(); });
+});
+document.getElementById("places").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-point]"); if (!b) return;
+  setFilter(b.dataset.point);
+  toCards();
+});
+const navA = [...document.querySelectorAll("nav.toc a")];
+const spy = () => { let cur = navA[0]; navA.forEach((a) => { if (document.querySelector(a.getAttribute("href")).getBoundingClientRect().top < 140) cur = a; }); navA.forEach((a) => { if (a === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); if (cur !== spy.last) { spy.last = cur; const w = cur.parentElement; w.scrollTo({ left: cur.offsetLeft - w.clientWidth / 2 + cur.offsetWidth / 2 }); } };
+addEventListener("scroll", spy, { passive: true }); spy();
+
+document.getElementById("needBars").innerHTML = NEED.map(([l, v]) => `<div class="bar"><span>${esc(l)}</span><span class="t"><i style="width:${v}%"></i></span><span class="n">${v}%</span></div>`).join("");
+const byId = Object.fromEntries(SCENES.map((s) => [s.id, s]));
+document.getElementById("tech").innerHTML = TECH.map(([n, v, d, her, him, ids]) => `<div class="box"><div><h3>${esc(n)}</h3><div class="pct">${v}%</div><p class="what">${esc(d)}</p></div><div class="role her"><b>女方</b><p>${esc(her)}</p></div><div class="role him"><b>男方</b><p>${esc(him)}</p></div><p class="jump">试试：${ids.map((id) => `<a data-go="${id}">${esc(byId[id].title.replace(/（.*?）/g, ""))}</a>`).join("　/　")}</p></div>`).join("");
+document.getElementById("tech").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-go]"); if (!a) return;
+  const card = document.getElementById("pos-" + a.dataset.go);
+  setFilter("全部");
+  if (mq.matches) { slideTo(card, "instant"); toCards(); return; }
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600);
+});
+document.getElementById("tips2").innerHTML = TIPS2.map(([n, d, her, him]) => `<div class="box"><div><h3>${esc(n)}</h3><p class="what">${esc(d)}</p></div><div class="role her"><b>女方</b><p>${esc(her)}</p></div><div class="role him"><b>男方</b><p>${esc(him)}</p></div></div>`).join("");
+document.getElementById("safetyBoxes").innerHTML = SAFETY.map(([h, items]) => `<div class="box"><h3>${esc(h)}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+document.getElementById("srcList").innerHTML = SRC.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
+
+const moreEl = filtersEl.querySelector(".more"), speedEl = document.querySelector(".speed"), speedHome = speedEl.parentElement;
+const folds = [...document.querySelectorAll("#tips .box,#talk .box,#sources")];
+function layout() {
+  const m = mq.matches;
+  if (m) { $id("dock").prepend(filtersEl); $id("sSpeed").append(speedEl); $id("sMore").append(moreEl); moreEl.open = true; }
+  else { $id("sheet").close(); speedHome.before(filtersEl); speedHome.append(speedEl); filtersEl.append(moreEl); moreEl.open = false; }
+  folds.forEach((b) => {
+    const h = b.querySelector("h2,h3"), old = h.querySelector(".foldb");
+    b.classList.toggle("fold", m); b.classList.remove("open");
+    if (m && !old) { const t = document.createElement("button"); t.className = "foldb"; t.setAttribute("aria-expanded", "false"); t.append(...h.childNodes); h.append(t); }
+    if (!m && old) old.replaceWith(...old.childNodes);
+  });
+  showCount();
+}
+function setFold(b, on) { b.classList.toggle("open", on); b.querySelector(".foldb").setAttribute("aria-expanded", on); }
+document.addEventListener("click", (e) => { const t = e.target.closest(".foldb"); if (t) { const b = t.closest(".fold"); setFold(b, !b.classList.contains("open")); } });
+document.querySelector('nav.toc a[href="#sources"]').addEventListener("click", () => { if (mq.matches) setFold($id("sources"), true); });
+$id("setBtn").addEventListener("click", () => $id("sheet").showModal());
+$id("setX").addEventListener("click", () => $id("sheet").close());
+$id("sheet").addEventListener("click", (e) => { if (e.target === $id("sheet")) $id("sheet").close(); }); // 点外面也关
+mq.addEventListener("change", layout);
+layout();
+if (mq.matches && location.hash.startsWith("#pos-")) addEventListener("load", () => { const c = $id(location.hash.slice(1)); if (c) { slideTo(c, "instant"); $id("positions").scrollIntoView({ behavior: "instant" }); } });
+
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let speed = reduce ? 0 : 1;
+document.querySelectorAll("[data-s]").forEach((b) => {
+  b.classList.toggle("on", +b.dataset.s === speed);
+  b.addEventListener("click", () => { speed = +b.dataset.s; document.querySelectorAll("[data-s]").forEach((x) => x.classList.toggle("on", x === b)); });
+});
+const views = [];
+const io = new IntersectionObserver((es) => es.forEach((e) => { const v = views.find((x) => x.cv === e.target); if (v) v.vis = e.isIntersecting; }));
+document.querySelectorAll(".card canvas").forEach((cv) => {
+  const v = { cv, ctx: cv.getContext("2d"), sc: byId[cv.dataset.id], t: 0.4, paused: false, vis: false };
+  cv.addEventListener("click", () => { v.paused = !v.paused; });
+  views.push(v); io.observe(cv);
+});
+
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+  if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; return true; }
+  return false;
+}
+let prev = performance.now();
+function tick(now) {
+  const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
+  views.forEach((v) => {
+    if (!v.vis || v.cv.offsetParent === null) return;
+    const resized = fit(v.cv);
+    const moving = !v.paused && speed > 0;
+    if (moving) v.t += dt * speed;
+    if (moving || resized || !v.drawn) { drawScene(v.ctx, v.sc, v.t, v.cv.width, v.cv.height); v.drawn = true; }
+  });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+<script>
+document.getElementById("gateIn").addEventListener("click", () => {
+  try { sessionStorage.setItem("ok18", "1"); } catch (e) {}
+  document.documentElement.classList.add("ok18");
+  const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (t) t.scrollIntoView({ block: "start", inline: "start", behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+  dispatchEvent(new Event("scroll"));
+});
+document.getElementById("gateOut").addEventListener("click", () => {
+  document.getElementById("gate").innerHTML = "<h1>已离开</h1><p>可以关掉这个页面了。</p>";
+});
+</script>
+</body>
+</html>
