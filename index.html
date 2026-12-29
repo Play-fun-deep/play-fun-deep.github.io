@@ -177,7 +177,7 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 /* 口爱：一章，现在只有「给男生」；样式都以 o- 开头，不和别的段落混 */
 .chap{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--rose);letter-spacing:.04em}
 .chap span{display:inline-block;min-width:24px;height:24px;border-radius:12px;background:var(--rose);color:#fff;font-size:13px;line-height:24px;text-align:center;padding:0 7px}
-#positions,#oral,#takeout,#talk{border-top:1px solid var(--line)}
+#positions,#oral,#takeout,#touch,#talk{border-top:1px solid var(--line)}
 .hero h1 .brand{display:block;margin:0 0 18px;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#e6cdd7}
 .hero h1 .chap{display:flex;margin:0 0 12px;font-size:14px;line-height:1.4;color:#f08bb0}.hero h1 .chap span{background:#f08bb0;color:var(--plum)}
 #safety .chap{color:#f08bb0}#safety .chap span{background:#f08bb0;color:var(--plum)}
@@ -218,6 +218,38 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
   body:not(.dock-on) #dock{transform:translateY(110%)}
   .secnav{margin-bottom:10px}.secnav a{padding:5px 12px}
 }
+.tg{max-width:440px;margin:6px 0 10px}
+.tg-start{background:var(--blush);border-radius:22px;padding:22px 22px 24px}
+.tg-start b{font-size:18px}.tg-start ol{margin:10px 0 18px;padding-left:1.3em}.tg-start li{margin:4px 0}
+.tg-big{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.tg-big:active{transform:scale(.98)}
+.tg-btn{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.tg-like[aria-pressed=true]{background:#fde3ec;border-color:var(--rose);color:#b0234f;font-weight:700}
+.tg-lvl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);margin-bottom:10px}
+.tg-lvt{font-weight:700;color:var(--ink);white-space:nowrap}
+.tg-bar{flex:1;height:10px;border-radius:5px;background:var(--chip);overflow:hidden}.tg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2a93b,var(--rose));border-radius:5px;transition:width .5s}
+.tg-left{white-space:nowrap}
+.tg-card{position:relative;height:270px;perspective:1000px}
+.tg-back,.tg-face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.tg-back{background:repeating-linear-gradient(45deg,var(--plum) 0 14px,var(--plum2) 14px 28px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tg-back span{width:96px;height:96px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-size:44px;font-weight:800}
+.tg-back small{font-size:14px;opacity:.85}
+.tg-face{transform:rotateY(180deg);background:var(--panel);border:2px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:22px;gap:14px}
+.tg-card.on .tg-back{transform:rotateY(-180deg)}.tg-card.on .tg-face{transform:rotateY(0)}
+.tg-face .r{display:flex;align-items:center;gap:14px}.tg-face .e{flex:none;width:54px;height:54px;border-radius:16px;background:var(--chip);display:grid;place-items:center;font-size:30px}
+.tg-face .r small{display:block;font-size:13px;color:var(--sub)}.tg-face .r b{font-size:22px;line-height:1.3}
+.tg-face .tip{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:12px;padding:6px 12px}
+.tg-face.gold{background:linear-gradient(140deg,#fff3c4,#f6cf62 60%,#e9b13a);border-color:#d79b20;color:#4a3000;text-align:center;align-items:center}
+.tg-face.gold .k{font-size:15px;font-weight:800;letter-spacing:.1em;color:#8a5a00}.tg-face.gold b{font-size:25px;line-height:1.35}.tg-face.gold .star{font-size:46px;line-height:1}
+.tg-card.on .tg-face.gold{animation:tgshine 1.2s ease-out}
+@keyframes tgshine{0%{box-shadow:0 0 0 0 #f6cf62}40%{box-shadow:0 0 0 14px #f6cf6255}100%{box-shadow:0 0 0 24px #f6cf6200}}
+.tg-pop{position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,var(--plum2),var(--plum));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;z-index:2}
+.tg-pop .big{font-size:40px;line-height:1}.tg-pop b{font-size:22px}.tg-pop p{margin:0;font-size:16px;opacity:.9}
+.tg-timer{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 2px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.tg-timer svg{width:34px;height:34px;transform:rotate(-90deg)}.tg-timer circle{fill:none;stroke:var(--chip);stroke-width:5}.tg-timer .tg-arc{stroke:var(--rose);stroke-linecap:round;stroke-dasharray:119.4;transition:stroke-dashoffset .3s linear}
+.tg-ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.tg-ctl .tg-big{flex-basis:100%}
+.tg-fav{margin-top:16px}.tg-fav b{font-size:15px}.tg-favs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tg-favs span{font-size:14px;background:#fde3ec;color:#8a1f43;border-radius:999px;padding:4px 12px}
+@media (prefers-reduced-motion:reduce){.tg-back,.tg-face{transition:none}.tg-card.on .tg-face.gold{animation:none}}
 </style>
 <style>
 #gate{display:none}
@@ -348,6 +380,7 @@ html:not(.ok18) body{padding:0}
   <section id="takeout">
     <p class="chap"><span>5</span>情景</p>
     <h2>五星级外带</h2>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout" aria-current="true">五星级外带</a><a href="#touch">今晚只摸不做</a></nav>
     <p class="sub">一起吃饭本身就是前戏。真的吃一顿：外卖分五道上，每道吃完亲热一下。</p>
     <div class="o-tabs" aria-label="情景分三部分"><button type="button" data-op="0" class="on" aria-pressed="true">准备</button><button type="button" data-op="1" aria-pressed="false">五道菜</button><button type="button" data-op="2" aria-pressed="false">记住</button></div>
     <div class="o-grid">
@@ -358,6 +391,35 @@ html:not(.ok18) body{padding:0}
         <p class="note o-note"></p>
       </div>
       <div class="o-list"></div>
+    </div>
+  </section>
+  <section id="touch">
+    <p class="chap"><span>5</span>情景</p>
+    <h2>今晚只摸不做</h2>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch" aria-current="true">今晚只摸不做</a></nav>
+    <p class="sub">抽卡游戏。一个摸，一个被摸，每张卡一分半，抽完换人。摸得越多，解锁的卡越多。</p>
+    <div class="tg">
+      <div class="tg-start">
+        <b>开始前说好三件事</b>
+        <ol><li>今晚只摸，不做、不进入。</li><li>谁说「红灯」，马上停，不问为什么。</li><li>房间暖和，手机调成勿扰。</li></ol>
+        <button type="button" class="tg-big tg-go">说好了，开始</button>
+      </div>
+      <div class="tg-play" hidden>
+        <div class="tg-lvl"><span class="tg-lvt">第 1 级</span><span class="tg-bar"><i></i></span><span class="tg-left"></span></div>
+        <div class="tg-card" aria-live="polite">
+          <div class="tg-back"><span>摸</span><small>点下面抽一张</small></div>
+          <div class="tg-face"></div>
+          <div class="tg-pop" hidden></div>
+        </div>
+        <div class="tg-timer" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="tg-arc" cx="22" cy="22" r="19"/></svg><span class="tg-sec"></span></div>
+        <div class="tg-ctl">
+          <button type="button" class="tg-btn tg-like" aria-pressed="false" hidden>♡ 喜欢</button>
+          <button type="button" class="tg-btn tg-skip" hidden>换一张</button>
+          <button type="button" class="tg-big tg-draw">抽一张</button>
+        </div>
+        <div class="tg-fav" hidden><b>今晚 TA 喜欢的</b><div class="tg-favs"></div></div>
+        <p class="note">不存任何记录，关掉网页就清空。卡片上的「TA」是被摸的人。</p>
+      </div>
     </div>
   </section>
 
@@ -508,7 +570,11 @@ const SRC = [
   ["NIDDK: Kegel Exercises", "https://www.niddk.nih.gov/health-information/urologic-diseases/kegel-exercises"],
   ["Royal United Hospitals Bath: Relaxation exercises for the pelvis", "https://ruh.nhs.uk/patients/patient_information/PHY090_Relaxation_Exercises_for_the_Pelvis.pdf"],
   ["NHS: What are pelvic floor exercises?", "https://www.nhs.uk/common-health-questions/womens-health/what-are-pelvic-floor-exercises/"],
-  ["Massachusetts General Hospital: FAQ on vaginal yeast infections", "https://www.massgeneral.org/obgyn/patient-resources/womens-health/faq-vaginal-yeast-infections"],
+  ["Massachusetts General Hospital: FAQ on vaginal yeast infections", "https://www.massgeneral.org/obgyn/patient-resources/womens-health/faq-vaginal-yeast-infections"],,
+  ["Sensate focus（感官专注练习说明）. Cornell Health.", "https://health.cornell.edu/sites/health/files/pdf-library/sensate-focus.pdf"],
+  ["Enhancing sexual intimacy with sensate focus. Utah State University Extension.", "https://extension.usu.edu/relationships/faq/enhancing-sexual-intimacy-with-sensate-focus"],
+  ["Sensate focus: what it is and how to try it. Healthline.", "https://www.healthline.com/health/sensate-focus"],
+  ["Temperature play tips（冷热玩法注意事项，生活类网站）. Refinery29.", "https://refinery29.com/en-us/temperature-play-sex-tips"]
 ];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1462,6 +1528,59 @@ new IntersectionObserver(es=>document.body.classList.toggle("in-takeout",es[0].i
 const toO=document.getElementById("toTakeout");
 if(toO)toO.addEventListener("click",()=>{window.takeGo(1,0);root.scrollIntoView({behavior:"smooth"})});
 show();
+}
+</script>
+<script>
+{/* ---------- 情景：今晚只摸不做（抽卡游戏）。只出文字卡片，不画动作 ---------- */
+const root=document.getElementById("touch"),q=s=>root.querySelector(s);
+/* 怎么摸：[图标, 文字, 提醒, 不能配第 3 级部位] */
+const HOW=[
+ [["☝️","用指尖慢慢画圈"],["💅","用指甲背轻轻刮"],["🖐️","整个手掌按住，再慢慢滑开"],["✍️","写一个字，让 TA 猜"],["💗","画一颗心"],["🐢","慢到几乎不动"],["🌬️","对着吹气"],["🪶","越来越轻，轻到快碰不到"]],
+ [["🪶","用羽毛或软刷子扫"],["🧊","用冰块慢慢滑","冰块先化一点，别碰下身",1],["♨️","温毛巾敷一会儿，再拿开","先在自己手腕上试温度"],["👄","用嘴唇轻轻碰"],["🙈","TA 闭上眼，猜你用手的哪里"],["⏳","一下快一下慢，让 TA 猜不到"]],
+ [["🫗","抹一点按摩油，慢慢推开","用了油，之后戴套要先洗干净"],["🤲","两只手一起，一左一右同时摸"],["😮‍💨","贴近，只用呼吸，不碰到"]]];
+const WHERE=[["手臂","手心","后背","肩膀","小腿","脚心","头皮"],["耳后","脖子后面","腰两侧","膝盖后面","手臂内侧","锁骨"],["大腿内侧","肚子","腰窝","胸口"]];
+const GOLD=[["TA 说了算：TA 指哪里，你就摸哪里",90],["亲 10 秒",10],["抱着 30 秒，什么都不做",30],["闭上眼，只用一根手指，摸遍 TA 的脸",60],["说一句：你最喜欢我身上哪里",20],["被摸的人选：刚才哪张最好，再来一遍",90],["两个人同时摸对方的背",60]];
+const NEED=[0,4,8],SEC=90,UNLOCK=["","耳后、脖子、膝盖后面……<br>还有羽毛、冰块、温毛巾、嘴唇","大腿内侧、肚子、胸口<br>还有按摩油"];
+let dur=90,done=0,lv=0,cur=null,last="",lastH="",t0=0,tick=0,lock=null,goldGap=0,favs=[],told=false;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const card=q(".tg-card"),face=q(".tg-face"),pop=q(".tg-pop"),drawB=q(".tg-draw"),likeB=q(".tg-like"),skipB=q(".tg-skip"),timer=q(".tg-timer");
+function hud(){const nx=NEED[lv+1];q(".tg-lvt").textContent=`第 ${lv+1} 级`;
+  if(nx==null){q(".tg-bar i").style.width="100%";q(".tg-left").textContent="全部解锁"}
+  else{q(".tg-bar i").style.width=((done-NEED[lv])/(nx-NEED[lv])*100)+"%";q(".tg-left").textContent=`再 ${nx-done} 张解锁`}}
+function make(){
+  goldGap++;
+  if(done>0&&goldGap>=3&&Math.random()<.2){goldGap=0;const g=pick(GOLD.filter(g=>g[0]!=last));return {gold:g[0],sec:g[1]}}
+  const hows=HOW.slice(0,lv+1).flat().filter(x=>x[1]!=lastH),h=pick(hows);lastH=h[1];
+  const places=WHERE.slice(0,h[3]?Math.min(lv+1,2):lv+1).flat(),fresh=h[3]&&lv==2?WHERE[1]:WHERE[lv];
+  const w=pick((lv>0&&Math.random()<.5?fresh:places).filter(x=>x!=last));
+  return {h,w};
+}
+function render(c){
+  if(c.gold){face.className="tg-face gold";face.innerHTML=`<div class="star">⭐</div><div class="k">金卡</div><b>${c.gold}</b>`;return}
+  face.className="tg-face";
+  face.innerHTML=`<div class="r"><span class="e">📍</span><span><small>摸哪里</small><b>${c.w}</b></span></div><div class="r"><span class="e">${c.h[0]}</span><span><small>怎么摸</small><b>${c.h[1]}</b></span></div>`+(c.h[2]?`<div class="tip">${c.h[2]}</div>`:"");
+}
+const label=c=>c.gold?c.gold:`${c.w} · ${c.h[1]}`;
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request("screen");lock.addEventListener("release",()=>{lock=null})}else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+function startTimer(){t0=Date.now();dur=cur.sec||SEC;timer.hidden=false;clearInterval(tick);tick=setInterval(upd,250);upd();wake(true)}
+function upd(){const left=Math.max(0,dur-(Date.now()-t0)/1000);
+  q(".tg-sec").textContent=`${Math.floor(Math.ceil(left)/60)}:${String(Math.ceil(left)%60).padStart(2,"0")}`;
+  q(".tg-arc").style.strokeDashoffset=(119.4*(1-left/dur)).toFixed(1);
+  if(left<=0){clearInterval(tick);if(navigator.vibrate)navigator.vibrate([200,100,200]);skipB.hidden=true;showPop("⏰","时间到，换人摸","再抽一张")}}
+function showPop(big,title,btn,sub=""){pop.innerHTML=`<div class="big">${big}</div><b>${title}</b>${sub?`<p>${sub}</p>`:""}`;pop.hidden=false;drawB.textContent=btn}
+function draw(){
+  if(cur){done++;const nl=NEED.findLastIndex(n=>done>=n);if(nl>lv){lv=nl;hud();cur=null;card.classList.remove("on");timer.hidden=true;likeB.hidden=skipB.hidden=true;clearInterval(tick);showPop("🔓",`解锁第 ${lv+1} 级`,"继续抽",UNLOCK[lv]);return}
+    if(lv==2&&done>=NEED[2]+4&&!told){told=true;hud();cur=null;card.classList.remove("on");timer.hidden=true;likeB.hidden=skipB.hidden=true;clearInterval(tick);showPop("🕯️","接下来想做再做","继续抽","不想就停在这，也是很好的一晚。");return}}
+  hud();pop.hidden=true;
+  const flip=()=>{cur=make();last=cur.gold||cur.w;render(cur);card.classList.add("on");likeB.hidden=skipB.hidden=false;likeB.setAttribute("aria-pressed",favs.includes(label(cur)));likeB.textContent=favs.includes(label(cur))?"♥ 喜欢":"♡ 喜欢";drawB.textContent="好了，下一张";startTimer()};
+  if(card.classList.contains("on")){card.classList.remove("on");setTimeout(flip,matchMedia("(prefers-reduced-motion: reduce)").matches?0:320)}else flip();
+}
+function skip(){cur=null;draw()}
+likeB.onclick=()=>{if(!cur)return;const l=label(cur),i=favs.indexOf(l);if(i<0)favs.push(l);else favs.splice(i,1);const on=i<0;likeB.setAttribute("aria-pressed",on);likeB.textContent=on?"♥ 喜欢":"♡ 喜欢";
+  q(".tg-fav").hidden=!favs.length;q(".tg-favs").innerHTML=favs.map(f=>`<span>${f}</span>`).join("")};
+skipB.onclick=skip;drawB.onclick=draw;
+q(".tg-go").onclick=()=>{q(".tg-start").hidden=true;q(".tg-play").hidden=false;hud()};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&cur&&!timer.hidden)wake(true)});
 }
 </script>
 <script>{/* 手机底部的体位筛选：只在「体位」这一节出现 */const pos=document.getElementById("positions");new IntersectionObserver(es=>document.body.classList.toggle("dock-on",es[0].isIntersecting),{rootMargin:"-25% 0px -35% 0px"}).observe(pos);}</script>
