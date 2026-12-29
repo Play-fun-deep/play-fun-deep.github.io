@@ -138,7 +138,7 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
   .map{display:block;flex:0 0 94%;scroll-snap-align:start;scroll-snap-stop:always}
   .stage{display:block;position:relative;padding:0}
   .stage .who{position:absolute;left:8px;bottom:8px;width:auto;height:40%}
-  nav.toc .wrap{gap:20px}
+  nav.toc .wrap{gap:15px}
   section{padding:32px 0}
   .tech .box{grid-template-columns:1fr}.tech .jump{grid-column:1}
   #positions{display:flex;flex-direction:column;padding-top:22px}
@@ -177,7 +177,13 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 /* 口爱：一章，现在只有「给男生」；样式都以 o- 开头，不和别的段落混 */
 .chap{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--rose);letter-spacing:.04em}
 .chap span{display:inline-block;min-width:24px;height:24px;border-radius:12px;background:var(--rose);color:#fff;font-size:13px;line-height:24px;text-align:center;padding:0 7px}
-#oral{border-bottom:1px solid var(--line)}
+#positions,#oral,#takeout,#talk{border-top:1px solid var(--line)}
+.hero h1 .chap{display:flex;margin:0 0 12px;font-size:14px;line-height:1.4;color:#f08bb0}.hero h1 .chap span{background:#f08bb0;color:var(--plum)}
+#safety .chap{color:#f08bb0}#safety .chap span{background:#f08bb0;color:var(--plum)}
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.secnav a{font-size:14px;line-height:1.4;padding:6px 14px;border-radius:999px;background:var(--chip);color:var(--sub);text-decoration:none}
+.secnav a:hover{color:var(--ink)}.secnav a[aria-current]{background:light-dark(var(--plum),var(--rose));color:#fff;font-weight:600}
+#tips .secnav a:not([aria-current]){background:var(--panel)}
 .o-tabs{display:flex;gap:4px;background:var(--chip);border-radius:999px;padding:4px;margin:12px 0 18px;max-width:560px}
 .o-tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:var(--sub);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap;padding:0 4px}
 .o-tabs button.on{background:var(--plum);color:#fff;font-weight:600}
@@ -208,7 +214,8 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
   .o-who{position:absolute;left:8px;bottom:8px;width:auto;height:34%}
   .o-sv{max-height:none}
   #dock{transition:transform .25s}
-  body.in-oral #dock,body.in-hands #dock{transform:translateY(110%)}
+  body:not(.dock-on) #dock{transform:translateY(110%)}
+  .secnav{margin-bottom:10px}.secnav a{padding:5px 12px}
 }
 </style>
 <style>
@@ -226,7 +233,7 @@ html:not(.ok18) body{padding:0}
 <div id="gate"><div class="n" aria-hidden="true">18+</div><h1>内容仅限 18 岁以上</h1><p>这是成人性健康课，有身体部位图和两人姿势的小人动画，没有真人。</p><button class="btn on" id="gateIn">我已满 18 岁，进入</button><button class="btn" id="gateOut">离开</button></div>
 <div class="top"><div class="wrap">
   <header class="hero" id="places">
-    <h1>先认位置，再选体位</h1>
+    <h1><span class="chap"><span>1</span>位置</span>先认位置，再选体位</h1>
     <p class="sub">女生图上的 C、G、A 可以点，点了就看对应的小人。</p>
     <div class="tabs" role="tablist" aria-label="看谁的位置图"><button class="btn on" role="tab" id="tab-f1" aria-controls="map-f1" aria-selected="true">女生外面</button><button class="btn" role="tab" id="tab-f2" aria-controls="map-f2" aria-selected="false" tabindex=-1>女生里面</button><button class="btn" role="tab" id="tab-m" aria-controls="map-m" aria-selected="false" tabindex=-1>男生</button></div>
     <div class="maps" id="maps">
@@ -239,12 +246,13 @@ html:not(.ok18) body{padding:0}
 </div></div>
 
 <nav class="toc"><div class="wrap">
-  <a href="#places">位置</a><a href="#hands">做爱</a><a href="#oral">口爱</a><a href="#talk">沟通</a><a href="#safety">注意事项</a><a href="#sources">出处</a>
+  <a href="#places">位置</a><a href="#hands">做爱</a><a href="#oral">口爱</a><a href="#takeout">情景</a><a href="#talk">沟通</a><a href="#safety">注意事项</a><a href="#sources">出处</a>
 </div></nav>
 
 <main class="wrap">
   <section id="hands">
     <p class="chap"><span>2</span>做爱</p>
+    <nav class="secnav" aria-label="做爱这一章"><a href="#hands" aria-current="true">前戏：用手</a><a href="#positions">体位</a><a href="#tips">技巧</a></nav>
     <h2>前戏：用手（给女生）</h2>
     <p class="sub">唤醒用在前戏。6 步从外到里，不用每次做全，挑她喜欢的多做。</p>
     <div class="o-tabs" aria-label="用手分三部分"><button type="button" data-op="0" class="on" aria-pressed="true">开始之前</button><button type="button" data-op="1" aria-pressed="false">唤醒 6 步</button><button type="button" data-op="2" aria-pressed="false">记住</button></div>
@@ -261,6 +269,7 @@ html:not(.ok18) body{padding:0}
 
   <section id="positions">
     <p class="chap"><span>2</span>做爱</p>
+    <nav class="secnav" aria-label="做爱这一章"><a href="#hands">前戏：用手</a><a href="#positions" aria-current="true">体位</a><a href="#tips">技巧</a></nav>
     <h2>体位</h2>
     <p class="sub">先约好：谁都可以随时喊停，痛就停。</p>
     <div class="tools" id="filters"></div>
@@ -274,6 +283,7 @@ html:not(.ok18) body{padding:0}
 
   <section id="tips">
     <p class="chap"><span>2</span>做爱</p>
+    <nav class="secnav" aria-label="做爱这一章"><a href="#hands">前戏：用手</a><a href="#positions">体位</a><a href="#tips" aria-current="true">技巧</a></nav>
     <h2>技巧</h2>
     <p class="sub">先知道一个事实：大多数女性光靠插入不容易高潮。下面是一项美国全国代表性调查里女性自己的回答。</p>
     <div class="cols">
@@ -318,7 +328,24 @@ html:not(.ok18) body{padding:0}
     </div>
   </section>
 
+  <section id="takeout">
+    <p class="chap"><span>4</span>情景</p>
+    <h2>五星级外带</h2>
+    <p class="sub">一起吃饭本身就是前戏。真的吃一顿：外卖分五道上，每道吃完亲热一下。</p>
+    <div class="o-tabs" aria-label="情景分三部分"><button type="button" data-op="0" class="on" aria-pressed="true">准备</button><button type="button" data-op="1" aria-pressed="false">五道菜</button><button type="button" data-op="2" aria-pressed="false">记住</button></div>
+    <div class="o-grid">
+      <div>
+        <div class="o-stage"><svg class="o-sv" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif" role="img"></svg></div>
+        <div class="o-cap" aria-live="polite"><div class="o-num"></div><div><b class="o-t1"></b><p class="o-t2"></p></div></div>
+        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
+        <p class="note o-note"></p>
+      </div>
+      <div class="o-list"></div>
+    </div>
+  </section>
+
   <section id="talk">
+    <p class="chap"><span>5</span>沟通</p>
     <h2>出声和沟通</h2>
     <div class="cols">
       <div class="box">
@@ -344,6 +371,7 @@ html:not(.ok18) body{padding:0}
   </section>
 
   <section id="safety">
+    <p class="chap"><span>6</span>注意事项</p>
     <h2>注意事项</h2>
     <div class="cols" id="safetyBoxes"></div>
   </section>
@@ -449,6 +477,12 @@ const SRC = [
   ["SheKnows: Foreplay tips from sex experts", "https://www.sheknows.com/love-and-sex/articles/1080124/foreplay-tips-from-sex-experts-for-women"],
   ["NHS: Ejaculation problems", "https://www.nhs.uk/content-widgets/health-a-to-z/ejaculation-problems"],
   ["Better Health Channel (Victoria): Premature ejaculation", "https://betterhealth.vic.gov.au/health/healthyliving/premature-ejaculation"],
+  ["CDC: STI risk and oral sex", "https://www.cdc.gov/sti/about/about-sti-risk-and-oral-sex.html"],
+  ["Better Health Channel (Victoria): Oral sex", "https://www.betterhealth.vic.gov.au/health/healthyliving/oral-sex"],
+  ["The impact of lubricants on latex condoms during vaginal intercourse (1994).", "https://pubmed.ncbi.nlm.nih.gov/8142525/"],
+  ["Fike et al. (1985). Venous air embolism: life-threatening complication of orogenital sex during pregnancy.", "https://pubmed.ncbi.nlm.nih.gov/3970057/"],
+  ["Go Ask Alice (Columbia University): Menthol cough drops and oral sex", "https://goaskalice.columbia.edu/answered-questions/menthol-cough-drops-oral-sex/"],
+  ["Massachusetts General Hospital: FAQ on vaginal yeast infections", "https://www.massgeneral.org/obgyn/patient-resources/womens-health/faq-vaginal-yeast-infections"],
 ];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1202,6 +1236,209 @@ if(toO)toO.addEventListener("click",()=>{window.handsGo(1,0);root.scrollIntoView
 show();
 }
 </script>
+<script>
+{
+const root=document.getElementById("takeout");
+const q=s=>root.querySelector(s);
+/* 颜色：她（给的一方）粉棕，他蓝，和网站小人一样 */
+const HER={b:"#d99a8f",d:"#c98478",e:"#5a3a34",bun:"#a9685c"},HIM={b:"#8aa2bd",d:"#6f89a6",e:"#26384c"};
+const E="#2d2724",TG="#e8829f",TGL="#c95c7c",MO="#5a3a34",SUB="#74606a";
+const C="#d4336a",O="#c2571a",X="#75675a",U="#2f7d6b",G="#a9b8c8",RED="#c8243c",OK="#2f7d6b",PUR="#7a4bb0";
+const ease=x=>x<=0?0:x>=1?1:x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const pop=(t,a)=>{const x=(t-a)/.35;return x<=0?0:x>=1?1:1+.25*Math.sin(x*Math.PI)};
+const arrow=(x1,y1,x2,y2,c,w=5)=>{const a=Math.atan2(y2-y1,x2-x1),h=12;return `<path d="M${x1} ${y1} L${x2} ${y2} M${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)} L${x2} ${y2} L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||24}" font-weight="${o.w||400}" fill="${o.c||E}" text-anchor="${o.an||"middle"}"${o.op!=null?` opacity="${o.op}"`:""}>${s}</text>`;
+const check=(x,y,c=OK,s=1)=>`<path d="M${x-14*s} ${y} L${x-4*s} ${y+10*s} L${x+16*s} ${y-12*s}" stroke="${c}" stroke-width="${6*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,k,c=RED,w=8)=>`<path d="M${x-k} ${y-k} L${x+k} ${y+k} M${x+k} ${y-k} L${x-k} ${y+k}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const heart=(x,y,s,c=C,op=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-14 -6 -8 -18 0 -10 C8 -18 14 -6 0 6Z" fill="${c}" opacity="${op}"/>`;
+function bubble(x,y,s,c,tail,k=1,fs=26){ // tail: 说话人在左(-1)还是右(1)
+  const w=s.length*fs+40;
+  return `<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})"><rect x="${x-w/2}" y="${y-30}" width="${w}" height="60" rx="28" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M${x+tail*14} ${y+28} L${x+tail*42} ${y+54} L${x+tail*36} ${y+28}" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M${x+tail*16} ${y+28} L${x+tail*34} ${y+28}" stroke="#fff" stroke-width="5"/>${txt(x,y+fs*.36,s,{fs,c,w:600})}</g>`;
+}
+/* 侧面的头：dir=1 朝右，-1 朝左 */
+function side(cx,cy,r,P,dir=1,mood="smile"){
+  let s=P.bun?`<circle cx="${cx-dir*r*.86}" cy="${cy-r*.42}" r="${r*.42}" fill="${P.bun}"/>`:"";
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${P.b}"/><circle cx="${cx+dir*r*.5}" cy="${cy-r*.12}" r="${r*.1}" fill="${P.e}"/>`;
+  const mx=cx+dir*r*.32,my=cy+r*.36;
+  s+=mood=="smile"?`<path d="M${mx} ${my} q${dir*r*.2} ${r*.16} ${dir*r*.4} ${r*.02}" stroke="${P.e}" stroke-width="${r*.07}" fill="none" stroke-linecap="round"/>`:
+     mood=="o"?`<ellipse cx="${mx+dir*r*.2}" cy="${my+r*.04}" rx="${r*.1}" ry="${r*.12}" fill="${P.e}"/>`:
+     `<path d="M${mx} ${my+r*.06} h${dir*r*.38}" stroke="${P.e}" stroke-width="${r*.07}" stroke-linecap="round"/>`;
+  return s;
+}
+/* 正面的头（她） */
+function front(cx=200,cy=190,r=130,P=HER){
+  const k=r/130;
+  return `<circle cx="${cx}" cy="${cy-r*.98}" r="${r*.36}" fill="${P.bun||P.b}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${P.b}"/>`+
+  `<circle cx="${cx-45*k}" cy="${cy-44*k}" r="${8*k}" fill="${P.e}"/><circle cx="${cx+45*k}" cy="${cy-44*k}" r="${8*k}" fill="${P.e}"/>`+
+  `<path d="M${cx} ${cy-24*k} Q${cx-14*k} ${cy+14*k} ${cx+2*k} ${cy+22*k}" stroke="${P.e}" stroke-width="${4*k}" fill="none" stroke-linecap="round"/>`;
+}
+
+/* ---------- 情景：五星级外带。只画菜单、节奏条和提醒，不画动作 ---------- */
+const WM="#e0874f",CO="#4f8fc0",GOLD="#c99a2e",PLUM="#43192f";
+const COURSES=[["第一道","他坐着 · 用嘴"],["第二道","你坐他站 · 手圈"],["第三道","你躺他站 · 胸"],["第四道","他坐着 · 阴囊"],["甜点","回卧室 · 用嘴"]];
+function phone(x,y){return `<rect x="${x-115}" y="${y-130}" width="230" height="270" rx="22" fill="#fff" stroke="${PLUM}" stroke-width="5"/><rect x="${x-20}" y="${y-110}" width="40" height="6" rx="3" fill="${PLUM}" opacity=".3"/>`}
+function msg(x,y,w,s,c,me,k){const bx=me?x-w:x;return `<g opacity="${Math.min(k,1)}"><rect x="${bx}" y="${y-20}" width="${w}" height="34" rx="14" fill="${me?c:"#f1e7ea"}"/>${txt(bx+w/2,y+5,s,{fs:17,c:me?"#fff":E,w:600})}</g>`}
+function tText(t){
+  const T=t%7;let s=phone(200,200);
+  if(T>.4)s+=msg(300,120,196,"晚上给你准备了五道菜",C,1,seg(T,.4,.8));
+  if(T>1.6)s+=msg(300,166,140,"7 点前务必回家",C,1,seg(T,1.6,2));
+  if(T>3)s+=msg(100,214,100,"马上回！",C,0,seg(T,3,3.4));
+  if(T>3.6)for(let i=0;i<3;i++){const ph=(t*.7+i/3)%1;s+=heart(230+i*30,300-ph*40,.9+ph*.3,C,1-ph)}
+  return s;
+}
+function tAsk(t){
+  const T=t%6;let s=side(118,240,62,HIM,1,T>1.6?"smile":"flat")+side(282,240,62,HER,-1,"smile");
+  if(T>.3)s+=bubble(292,110,"今晚玩五道菜？",C,1,Math.min(pop(T,.3),1.2),22);
+  if(T>1.6)s+=bubble(130,160,"好",HIM.d,-1,Math.min(pop(T,1.6),1.25));
+  if(T>3)s+=`<g opacity="${seg(T,3,3.4)}"><rect x="50" y="330" width="300" height="46" rx="23" fill="${C}"/>${txt(200,361,"哪道不想吃，就跳过",{fs:21,c:"#fff",w:600})}</g>`;
+  return s;
+}
+function candle(x,y,t){const f=Math.sin(t*12+x)*2;return `<rect x="${x-9}" y="${y}" width="18" height="46" rx="4" fill="#f6efe6" stroke="#d9cbb8" stroke-width="2"/><path d="M${x} ${y-26+f} q10 14 0 22 q-10 -8 0 -22z" fill="#f2b33d"/><path d="M${x} ${y-16+f} q4 6 0 10 q-4 -4 0 -10z" fill="#fff3c4"/>`}
+function tSet(t){
+  const T=t%7;let s=`<rect x="100" y="150" width="200" height="12" rx="6" fill="#b48a6a"/><rect x="118" y="162" width="10" height="70" fill="#b48a6a"/><rect x="272" y="162" width="10" height="70" fill="#b48a6a"/>`;
+  s+=candle(136,104,t)+candle(264,104,t)+`<ellipse cx="200" cy="142" rx="44" ry="9" fill="#fff" stroke="#d9cbb8" stroke-width="3"/>`;
+  for(let i=0;i<3;i++){const ph=(t*.8+i/3)%1;s+=`<path d="M${187+i*13} ${132-ph*34} q5 -6 0 -12" stroke="#c9b8b0" stroke-width="3" fill="none" opacity="${1-ph}"/>`}
+  const L=[["外卖热好，盒子收起",.3,OK],["蜡烛离桌布远一点",1.3,OK],["要躺的桌子，先压一压",2.3,OK],["花边围裙；鞋和口红随意",3.3,OK]];
+  L.forEach(([w,a,c],i)=>{if(T>a){const y=268+i*34;s+=`<g opacity="${seg(T,a,a+.3)}">${check(56,y-7,c,.8)}${txt(78,y,w,{fs:21,an:"start",w:600})}</g>`}});
+  return s;
+}
+function tSauce(t){
+  const T=t%6;let s=`<path d="M150 70 h40 l8 30 v90 a10 10 0 0 1 -10 10 h-36 a10 10 0 0 1 -10 -10 v-90z" fill="#9b3b2a"/><rect x="158" y="52" width="24" height="20" rx="4" fill="#5a3a34"/>`+txt(170,150,"酱",{fs:24,c:"#fff",w:700});
+  for(let i=0;i<3;i++){const ph=(t*.9+i/3)%1;s+=`<path d="M170 ${206+ph*40} q-6 10 0 14 q6 -4 0 -14z" fill="#9b3b2a" opacity="${1-ph*.6}"/>`}
+  const R=[[ "淋在胸口",true,.4],["往下流到阴道那边",false,1.6],["辣的",false,2.8]];
+  R.forEach(([w,ok,a],i)=>{if(T>a){const y=286+i*34;s+=`<g opacity="${seg(T,a,a+.3)}">${ok?check(96,y-6,OK,.75):cross(110,y-6,11,RED,5)}${txt(134,y,w,{fs:23,an:"start",w:600,c:ok?E:RED})}</g>`}});
+  return s;
+}
+/* 节奏条 */
+function meter(v,y=352){const w=280*v,hot=v>.92;return `<rect x="60" y="${y-12}" width="280" height="24" rx="12" fill="#f1e7ea"/><rect x="60" y="${y-12}" width="${Math.max(24,w)}" height="24" rx="12" fill="${hot?C:WM}"/><path d="M318 ${y-20} v40" stroke="${PLUM}" stroke-width="3" stroke-dasharray="4 4"/>`+txt(318,y-26,"到",{fs:16,c:PLUM,w:700})+txt(48,y+6,"兴奋",{fs:15,c:SUB,an:"end"})}
+function menuRow(cur){let s="";COURSES.forEach((c,i)=>{const x=72+i*64,on=i==cur,done=i<cur;s+=`<circle cx="${x}" cy="40" r="${on?20:16}" fill="${on?C:done?"#e9c9d4":"#fff"}" stroke="${on?C:"#d8c3cb"}" stroke-width="3"/>`+txt(x,46,i<4?i+1:"甜",{fs:i<4?17:15,c:on?"#fff":done?"#fff":SUB,w:700})});return s}
+function fork(x,y){return `<g transform="translate(${x} ${y}) rotate(-25)"><rect x="-3" y="0" width="6" height="54" rx="3" fill="${SUB}"/><path d="M-12 -26 v18 a12 12 0 0 0 24 0 v-18 M0 -26 v16" stroke="${SUB}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`}
+function course(i){return t=>{
+  const T=t%9,last=i==4;let s=menuRow(i);
+  const FOOD=["#e3a25b","#c96f4a","#7fae6b","#d98c8c","#f1d3dc"][i],eat=seg(T,1.2,3.2);
+  s+=`<ellipse cx="200" cy="258" rx="132" ry="28" fill="#fff" stroke="#e6d6dc" stroke-width="4"/><ellipse cx="200" cy="254" rx="96" ry="18" fill="#fbf3f5"/>`;
+  if(eat<1)s+=`<ellipse cx="200" cy="248" rx="${58*(1-eat*.9)}" ry="${16*(1-eat*.8)}" fill="${FOOD}"/>`+(last?`<circle cx="200" cy="${232+eat*10}" r="${9*(1-eat)}" fill="${C}"/>`:"");
+  s+=txt(200,140,COURSES[i][0],{fs:40,c:last?GOLD:PLUM,w:800});
+  if(T>1.1&&T<3.4){s+=fork(300,206+Math.sin(t*8)*6)+txt(200,184,"先吃这道",{fs:22,c:WM,w:700,op:seg(T,1.1,1.4)*(1-seg(T,3.1,3.4))})}
+  if(T>3.4)s+=txt(200,184,"吃完 → "+COURSES[i][1],{fs:21,c:SUB,w:600,op:seg(T,3.4,3.8)});
+  const lift=seg(T,.2,1);s+=`<g opacity="${1-lift}" transform="translate(0 ${-lift*70})"><path d="M104 254 a96 62 0 0 1 192 0z" fill="#d9dee5" stroke="#b9c1cc" stroke-width="4"/><circle cx="200" cy="190" r="8" fill="#b9c1cc"/></g>`;
+  let v;
+  if(last){v=.12+.88*seg(T,3.6,6.6);if(T>6.6)for(let k=0;k<6;k++){const ph=((T-6.6)*.8+k/6)%1;s+=heart(90+k*44,320-ph*70,1+ph*.4,C,1-ph)}}
+  else{v=.12+.62*seg(T,3.6,6)-.42*seg(T,6.4,7.2);if(T>6.3)s+=`<g opacity="${seg(T,6.3,6.6)*(1-seg(T,8.4,8.9))}"><rect x="150" y="292" width="100" height="38" rx="19" fill="${PLUM}"/>${txt(200,318,"收手",{fs:21,c:"#fff",w:700})}</g>`}
+  return s+meter(v);
+}}
+function tPace(t){
+  const T=t%8,P=[.62,.66,.7,.74,1],pts=[],eats=[];let x=42,lv=.12;
+  P.forEach(p=>{pts.push([x,lv]);pts.push([x+18,lv]);eats.push([x+9,lv]);pts.push([x+40,p]);lv=p<1?.3:.5;pts.push([x+62,lv]);x+=64});
+  const Y=v=>300-v*200,q=seg(T,.3,5.5)*(pts.length-1);let d="";
+  for(let k=0;k<=Math.floor(q);k++){const [px,pv]=pts[k];d+=(k?"L":"M")+px+" "+Y(pv)}
+  const k0=Math.floor(q),fr=q-k0;if(k0<pts.length-1){const [ax,av]=pts[k0],[bx,bv]=pts[k0+1];d+=`L${ax+(bx-ax)*fr} ${Y(av+(bv-av)*fr)}`}
+  let s=`<path d="M34 ${Y(.92)} H372" stroke="${PLUM}" stroke-width="2.5" stroke-dasharray="5 6"/>`+txt(372,Y(.92)-8,"到",{fs:17,c:PLUM,w:700,an:"end"});
+  s+=`<path d="M34 300 H372" stroke="#d8c3cb" stroke-width="3"/><path d="${d}" stroke="${WM}" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  eats.forEach(([ex,ev],i)=>{if(q>i*4+.5)s+=txt(ex,Y(ev)-12,"吃",{fs:14,c:SUB,w:600})});
+  ["1","2","3","4","甜"].forEach((w,i)=>s+=txt(42+i*64+31,328,w,{fs:17,c:i==4?GOLD:SUB,w:700}));
+  if(T>5.6)s+=heart(42+4*64+40,Y(1)-18,1.3,C,seg(T,5.6,6));
+  return s+txt(200,58,"吃一道 → 亲热一下 → 收手",{fs:23,w:700})+txt(200,90,"甜点吃完，才让他到",{fs:22,c:C,w:700});
+}
+function cup(x,c,w,on){return `<g opacity="${on?1:.45}" transform="translate(${x} 0)"><path d="M-40 150 h80 l-8 110 a10 10 0 0 1 -10 9 h-44 a10 10 0 0 1 -10 -9z" fill="#fff" stroke="${c}" stroke-width="5"/><path d="M-36 178 h72 l-6 82 h-60z" fill="${c}" opacity=".3"/>${txt(0,240,w,{fs:28,c,w:800})}</g>`}
+function tMint(t){
+  const T=t%7;let s="";
+  if(T<3){s+=`<path d="M170 60 h60 v40 l18 30 v170 a14 14 0 0 1 -14 14 h-68 a14 14 0 0 1 -14 -14 v-170 l18 -30z" fill="#bfe3cf" stroke="#4e9b72" stroke-width="4"/>`+txt(200,284,"薄荷酒",{fs:22,c:"#2f6e4f",w:700});
+    if(T>.8)s+=cross(200,180,50*Math.min(pop(T,.8),1),RED,12);
+    if(T>1.4)s+=txt(200,356,"直接喷上去会刺痛",{fs:22,c:RED,w:700,op:seg(T,1.4,1.8)});}
+  else{const a=Math.floor((T-3)*1.2)%2==0;s+=cup(130,WM,"温",a)+cup(270,CO,"冰",!a)+arrow(176,200,224,200,SUB,4)+arrow(224,222,176,222,SUB,4);
+    s+=txt(200,100,"一口温水，一口冰水",{fs:24,w:700,op:seg(T,3,3.4)})+txt(200,330,"一热一凉，换着来",{fs:20,c:SUB,op:seg(T,3.4,3.8)});}
+  return s;
+}
+function tDirect(t){
+  const T=t%6;let s=side(118,240,62,HIM,1,"smile")+side(282,240,62,HER,-1,"smile");
+  if(T>.3)s+=bubble(130,110,"等不到甜点了",HIM.d,-1,Math.min(pop(T,.3),1.2),22);
+  if(T>1.8)s+=bubble(290,160,"那就现在",C,1,Math.min(pop(T,1.8),1.2),22);
+  if(T>3)s+=txt(200,356,"节奏是建议，别硬拦",{fs:22,c:SUB,op:seg(T,3,3.4)});
+  return s;
+}
+const QZ3=[["什么时候","才让他到？","甜点吃完"],["用了按摩油，","之后要戴套？","先把油洗掉"],["想要凉感，能直接","喷薄荷酒吗？","不要，温水冰水交替"]];
+function tQuiz(t){
+  const i=Math.floor((t%15)/5),T=(t%15)%5,Q=QZ3[i];
+  let s=txt(200,60,`考一考 ${i+1} / 3`,{fs:22,c:SUB})+`<rect x="30" y="90" width="340" height="130" rx="22" fill="#fff" stroke="#e6d6dc" stroke-width="3"/>`;
+  s+=txt(200,150,Q[0],{fs:26,w:700})+txt(200,192,Q[1],{fs:26,w:700});
+  if(T>2.2){const k=Math.min(pop(T,2.2),1.1);s+=`<g transform="translate(200 300) scale(${k}) translate(-200 -300)"><rect x="30" y="262" width="340" height="76" rx="22" fill="${OK}"/>${txt(200,310,Q[2],{fs:Q[2].length>8?22:28,c:"#fff",w:700})}</g>`}
+  else s+=txt(200,310,"想一想……",{fs:24,c:SUB});
+  return s;
+}
+const PARTS=[
+ {vb:"0 0 400 400",who:false,note:"",steps:[
+  {n:"1",c:C,t:"白天发消息",l:"\"晚上给你准备了五道菜，7 点前务必回家。\"",d:7,f:tText},
+  {n:"2",c:C,t:"先说好",l:"今晚想不想玩？哪道不想吃就跳过。",d:6,f:tAsk},
+  {n:"3",c:WM,t:"布置",l:"外卖热好、盒子收起来，点上蜡烛。穿花边围裙，高跟鞋和口红随意。",d:7,f:tSet},
+  {n:"4",c:"#9b3b2a",t:"酱汁淋胸口",l:"让他舔干净。别往阴道那边流，也别用辣的。",d:6,f:tSauce}]},
+ {vb:"0 0 400 400",who:false,note:"",steps:[
+  {n:"",c:PLUM,t:"诀窍：节奏",l:"真的吃饭：吃一道菜，吃完亲热一下就收手，再上下一道。甜点吃完才让他到。快到了就停一下，等平下来再继续。",d:8,f:tPace},
+  {n:"1",c:PLUM,t:"第一道：他坐着，用嘴",l:"吃完这道再来：头和脖子带着动，像翻锅；换个方向再来。",d:9,f:course(0)},
+  {n:"2",c:PLUM,t:"第二道：你坐他站，手圈",l:"吃完这道再来：手上抹按摩油，拇指和食指圈成一个圈，握稳，让他自己前后动。之后要戴套，先把油洗掉：油会弄坏乳胶套。",d:9,f:course(1)},
+  {n:"3",c:PLUM,t:"第三道：你躺他站，胸",l:"吃完这道再来：躺在桌上或床上，用手把胸往中间夹，他在中间前后动；他往前时抬头舔一下龟头。",d:9,f:course(2)},
+  {n:"4",c:PLUM,t:"第四道：他坐着，阴囊",l:"吃完这道再来：轻轻握住阴囊往下带一点，舌头沿中线上下舔，再在阴茎根部绕圈。拉要很轻，他说疼就松手。",d:9,f:course(3)},
+  {n:"5",c:GOLD,t:"甜点：回卧室",l:"甜点吃完，回卧室。用嘴，这次可以让他到。",d:9,f:course(4)},
+  {n:"",c:RED,t:"不直接喷薄荷酒",l:"酒精碰到龟头和尿道口会刺痛，薄荷也可能太刺激。想要一热一凉：一口温水，一口冰水。",d:7,f:tMint}]},
+ {vb:"0 0 400 400",who:false,note:"",steps:[
+  {n:"1",c:C,t:"他想直接到也行",l:"节奏是建议，不是规定，别硬拦。",d:6,f:tDirect},
+  {n:"?",c:PLUM,t:"考一考",l:"先自己想，答案会出来。",d:15,f:tQuiz}]}];
+let part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
+const sv=q(".o-sv");
+function show(){
+  const P=PARTS[part],S=P.steps[step];
+  sv.setAttribute("viewBox",P.vb);sv.setAttribute("aria-label",S.t+"。"+S.l);
+  {const w=q(".o-who");if(w)w.style.display=P.who?"":"none";}q(".o-note").textContent=P.note;
+  const nm=q(".o-num");nm.textContent=S.n;nm.style.background=S.c;nm.style.visibility=S.n?"visible":"hidden";
+  q(".o-t1").textContent=S.t;q(".o-t2").textContent=S.l;
+  q(".o-count").textContent=`${step+1} / ${P.steps.length}`;
+  q(".o-list").innerHTML=P.steps.map((s,i)=>`<button type="button" class="o-it${i==step?" on":""}" data-oi="${i}"${i==step?' aria-current="step"':""}><i style="background:${s.c}">${s.n}</i><span><b>${s.t}</b><small>${s.l}</small></span></button>`).join("");
+  root.querySelectorAll(".o-tabs button").forEach(b=>{const on=+b.dataset.op==part;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  q(".o-prev").disabled=step==0&&part==0;q(".o-next").disabled=step==P.steps.length-1&&part==PARTS.length-1;
+  t0=performance.now();if(playing)paused=0;else paused=Math.min(3,S.d);draw(paused);
+}
+function go(s){
+  const n=PARTS[part].steps.length;
+  if(s>=n&&part<PARTS.length-1){part++;step=0}
+  else if(s<0&&part>0){part--;step=PARTS[part].steps.length-1}
+  else step=Math.max(0,Math.min(n-1,s));
+  show();
+}
+function draw(t){sv.innerHTML=PARTS[part].steps[step].f(t)}
+q(".o-prev").onclick=()=>go(step-1);q(".o-next").onclick=()=>go(step+1);
+q(".o-list").onclick=e=>{const it=e.target.closest(".o-it");if(it)go(+it.dataset.oi)};
+root.querySelectorAll(".o-tabs button").forEach(b=>b.onclick=()=>{part=+b.dataset.op;step=0;show()});
+const playBtn=q(".o-play");
+const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";if(on)t0=performance.now()-paused*1000};
+playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";
+let sx=null,sy=0; /* 手机上左右滑换步 */
+const st=q(".o-stage");
+st.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
+st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1))});
+st.addEventListener("pointercancel",()=>{sx=null});
+function frame(now){
+  raf=0;if(!vis)return;
+  const S=PARTS[part].steps[step];
+  const t=playing?(now-t0)/1000:paused;
+  if(playing)paused=t;
+  draw(t);
+  const last=part==PARTS.length-1&&step==PARTS[part].steps.length-1;
+  if(playing&&t>S.d&&!last)go(step+1);
+  raf=requestAnimationFrame(frame);
+}
+new IntersectionObserver(es=>{ /* 看不到就不动，回来接着播 */
+  vis=es[0].isIntersecting;
+  if(vis&&!raf){t0=performance.now()-paused*1000;raf=requestAnimationFrame(frame)}
+},{threshold:.25}).observe(st);
+window.takeGo=(p,s)=>{part=p;step=s;show()};
+new IntersectionObserver(es=>document.body.classList.toggle("in-takeout",es[0].isIntersecting),{rootMargin:"-30% 0px -30% 0px"}).observe(root); /* 在口爱这章里收起底部的体位筛选 */
+const toO=document.getElementById("toTakeout");
+if(toO)toO.addEventListener("click",()=>{window.takeGo(1,0);root.scrollIntoView({behavior:"smooth"})});
+show();
+}
+</script>
+<script>{/* 手机底部的体位筛选：只在「体位」这一节出现 */const pos=document.getElementById("positions");new IntersectionObserver(es=>document.body.classList.toggle("dock-on",es[0].isIntersecting),{rootMargin:"-25% 0px -35% 0px"}).observe(pos);}</script>
 <script>
 document.getElementById("gateIn").addEventListener("click", () => {
   try { sessionStorage.setItem("ok18", "1"); } catch (e) {}
