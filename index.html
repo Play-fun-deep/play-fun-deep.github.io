@@ -218,7 +218,13 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
   body:not(.dock-on) #dock{transform:translateY(110%)}
   .secnav{margin-bottom:10px}.secnav a{padding:5px 12px}
 }
-.tg{max-width:440px;margin:6px 0 10px}
+.tg-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start;margin-top:6px}
+.tg{max-width:520px;margin:0 0 10px}
+.tg-sh{margin:0 0 6px;font-weight:700;font-size:15px;color:var(--sub)}
+.tg-si{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tg-si i{width:32px;height:32px;border-radius:50%;color:#fff;font:700 15px/32px sans-serif;text-align:center;font-style:normal}
+.tg-si b{display:block;font-size:16px}.tg-si small{display:block;font-size:14px;color:var(--sub);line-height:1.55;margin-top:2px}
+@media(max-width:900px){.tg-wrap{display:block}.tg-side{display:none}.tg{max-width:none}}
 .tg-start{background:var(--blush);border-radius:22px;padding:22px 22px 24px}
 .tg-start b{font-size:18px}.tg-start ol{margin:10px 0 18px;padding-left:1.3em}.tg-start li{margin:4px 0}
 .tg-big{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
@@ -250,6 +256,16 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 .tg-ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.tg-ctl .tg-big{flex-basis:100%}
 .tg-fav{margin-top:16px}.tg-fav b{font-size:15px}.tg-favs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tg-favs span{font-size:14px;background:#fde3ec;color:#8a1f43;border-radius:999px;padding:4px 12px}
 @media (prefers-reduced-motion:reduce){.tg-back,.tg-face{transition:none}.tg-card.on .tg-face.gold{animation:none}}
+.o-stage{cursor:pointer}
+.o-stage.paused::after{content:"❚❚ 已暂停，点一下继续";position:absolute;top:10px;right:12px;font-size:13px;font-weight:600;color:#fff;background:rgba(67,25,47,.78);border-radius:999px;padding:4px 12px;pointer-events:none}
+.o-slow{min-width:64px}
+.card{position:relative}
+.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#b0234f;font-size:21px;line-height:40px;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.fav[aria-pressed=true]{background:var(--rose);color:#fff}
+.pick{margin:12px 0 0;gap:8px}.pick .btn b{font-weight:700}
+.pick .btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.pickmsg{font-size:14px;color:var(--sub)}
+@media(max-width:760px){.pick{margin:0 0 12px}.pick .btn{flex:1}.pickmsg{flex-basis:100%}}
 </style>
 <style>
 #gate{display:none}
@@ -292,7 +308,7 @@ html:not(.ok18) body{padding:0}
       <div>
         <div class="o-stage"><svg class="o-sv" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif" role="img"></svg></div>
         <div class="o-cap" aria-live="polite"><div class="o-num"></div><div><b class="o-t1"></b><p class="o-t2"></p></div></div>
-        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
+        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-slow" aria-pressed="false">慢放</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
         <p class="note o-note"></p>
       </div>
       <div class="o-list"></div>
@@ -309,7 +325,7 @@ html:not(.ok18) body{padding:0}
       <div>
         <div class="o-stage"><svg class="o-sv" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif" role="img"></svg></div>
         <div class="o-cap" aria-live="polite"><div class="o-num"></div><div><b class="o-t1"></b><p class="o-t2"></p></div></div>
-        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
+        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-slow" aria-pressed="false">慢放</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
         <p class="note o-note"></p>
       </div>
       <div class="o-list"></div>
@@ -325,8 +341,9 @@ html:not(.ok18) body{padding:0}
     <div class="tools ctl"><b id="count" aria-live="polite"></b><span class="legend"><span><i class="dot" style="background:var(--her)"></i>女方</span><span><i class="dot" style="background:var(--him)"></i>男方</span></span>
       <span class="step"><button class="btn" id="prev" aria-label="上一个">‹</button><button class="btn" id="next" aria-label="下一个">›</button></span>
       <span class="speed"><span class="lab">动画</span><button class="btn" data-s="0.6">慢</button><button class="btn on" data-s="1">正常</button><button class="btn" data-s="0">停</button></span></div>
-    <p class="note">C、G、A 是按身体位置推的，可以试试，不保证有用。点画面可以单独暂停。</p>
+    <p class="note">C、G、A 是按身体位置推的，可以试试，不保证有用。点画面可以单独暂停。「想试的」不存记录，关掉网页就清空。</p>
     <p class="note" id="fnote" hidden>按经验排的：越紧、越深、男方控制节奏、视觉刺激越强越快；以研磨为主、侧躺的越容易坚持。没有研究专门测过，每个人差别也大。没打这两个标签的（蹲姿、双腿环腰、面对面跨坐）在中间，可快可慢。</p>
+    <div class="tools pick"><button type="button" class="btn" id="rand">🎲 随机来一个</button><button type="button" class="btn" id="favF" aria-pressed="false">♥ 想试的 <b id="favN">0</b></button><span class="pickmsg" id="pickMsg" aria-live="polite"></span></div>
     <div id="groups"></div>
   </section>
 
@@ -370,7 +387,7 @@ html:not(.ok18) body{padding:0}
 <svg class="o-sv" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif" role="img"></svg>
         </div>
         <div class="o-cap" aria-live="polite"><div class="o-num"></div><div><b class="o-t1"></b><p class="o-t2"></p></div></div>
-        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
+        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-slow" aria-pressed="false">慢放</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
         <p class="note o-note"></p>
       </div>
       <div class="o-list"></div>
@@ -387,7 +404,7 @@ html:not(.ok18) body{padding:0}
       <div>
         <div class="o-stage"><svg class="o-sv" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif" role="img"></svg></div>
         <div class="o-cap" aria-live="polite"><div class="o-num"></div><div><b class="o-t1"></b><p class="o-t2"></p></div></div>
-        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
+        <div class="o-ctl"><button type="button" class="btn o-step o-prev" aria-label="上一步">‹</button><span class="o-count"></span><button type="button" class="btn o-play">暂停</button><button type="button" class="btn o-slow" aria-pressed="false">慢放</button><button type="button" class="btn o-step o-next" aria-label="下一步">›</button></div>
         <p class="note o-note"></p>
       </div>
       <div class="o-list"></div>
@@ -398,6 +415,7 @@ html:not(.ok18) body{padding:0}
     <h2>今晚只摸不做</h2>
     <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch" aria-current="true">今晚只摸不做</a></nav>
     <p class="sub">抽卡游戏。一个摸，一个被摸，每张卡一分半，抽完换人。摸得越多，解锁的卡越多。</p>
+    <div class="tg-wrap">
     <div class="tg">
       <div class="tg-start">
         <b>开始前说好三件事</b>
@@ -420,6 +438,15 @@ html:not(.ok18) body{padding:0}
         <div class="tg-fav" hidden><b>今晚 TA 喜欢的</b><div class="tg-favs"></div></div>
         <p class="note">不存任何记录，关掉网页就清空。卡片上的「TA」是被摸的人。</p>
       </div>
+    </div>
+    <aside class="tg-side">
+      <p class="tg-sh">怎么玩</p>
+      <div class="tg-si"><i style="background:#e8a23a">1</i><span><b>第 1 级</b><small>手臂、手心、后背、脚心。指尖画圈、指甲背轻刮、吹气、写字让 TA 猜。</small></span></div>
+      <div class="tg-si"><i style="background:#d4336a">2</i><span><b>摸满 4 张：第 2 级</b><small>耳后、脖子、膝盖后面。羽毛、冰块、温毛巾、嘴唇。</small></span></div>
+      <div class="tg-si"><i style="background:#43192f">3</i><span><b>摸满 8 张：第 3 级</b><small>大腿内侧、肚子、胸口。按摩油。</small></span></div>
+      <div class="tg-si"><i style="background:#d79b20">★</i><span><b>金卡</b><small>大约每五六张出一张：TA 说了算、亲 10 秒、抱 30 秒……</small></span></div>
+      <div class="tg-si"><i style="background:#2f7d6b">✓</i><span><b>随时可以换、可以停</b><small>不想要就点「换一张」，不用解释。说「红灯」就停。</small></span></div>
+    </aside>
     </div>
   </section>
 
@@ -450,7 +477,7 @@ html:not(.ok18) body{padding:0}
   </section>
 
   <section id="safety">
-    <p class="chap"><span>7</span>注意事项</p>
+    <p class="chap"><span>7</span>安全</p>
     <h2>注意事项</h2>
     <div class="cols" id="safetyBoxes"></div>
   </section>
@@ -586,7 +613,7 @@ groupsEl.innerHTML = order.map((g) => {
   const list = SCENES.filter((s) => s.group === g);
   return `<div class="grp" data-g="${esc(g)}"><h3>${esc(g)}</h3>${GROUPS[g] ? `<p>${esc(GROUPS[g])}</p>` : ""}<div class="grid">${list.map((sc) => {
     const t = TEXT[sc.id] || {};
-    return `<div class="card" id="pos-${sc.id}" data-tags="${esc((t.tags || []).join(","))}"><canvas data-id="${sc.id}" aria-label="${esc(NAME(sc))} 示意动画"></canvas><div class="txt"><span class="gname">${esc(g)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(t.p || "")}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}${GROUPS[g] ? `<p class="gnote">${esc(GROUPS[g])}</p>` : ""}</div></div>`;
+    return `<div class="card" id="pos-${sc.id}" data-tags="${esc((t.tags || []).join(","))}"><canvas data-id="${sc.id}" aria-label="${esc(NAME(sc))} 示意动画"></canvas><button type="button" class="fav" data-fav="${sc.id}" aria-pressed="false" aria-label="加入想试的：${esc(NAME(sc))}">♡</button><div class="txt"><span class="gname">${esc(g)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(t.p || "")}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}${GROUPS[g] ? `<p class="gnote">${esc(GROUPS[g])}</p>` : ""}</div></div>`;
   }).join("")}</div></div>`;
 }).join("");
 
@@ -600,7 +627,8 @@ function setFilter(f) {
   curF = f;
   document.querySelectorAll("[data-f]").forEach((x) => { const on = x.dataset.f === f; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
   let n = 0;
-  document.querySelectorAll(".card").forEach((c) => { c.hidden = f !== "全部" && !c.dataset.tags.split(",").includes(f); if (!c.hidden) n++; });
+  document.querySelectorAll(".card").forEach((c) => { c.hidden = f === "想试的" ? !FAV.has(c.id.slice(4)) : f !== "全部" && !c.dataset.tags.split(",").includes(f); if (!c.hidden) n++; });
+  $id("favF").classList.toggle("on", f === "想试的"); $id("favF").setAttribute("aria-pressed", f === "想试的");
   document.querySelectorAll(".grp").forEach((g) => { g.hidden = !g.querySelector(".card:not([hidden])"); });
   document.getElementById("fnote").hidden = !f.startsWith("男方易");
   groupsEl.scrollLeft = 0;
@@ -608,6 +636,28 @@ function setFilter(f) {
   showCount();
 }
 const shown = () => [...document.querySelectorAll(".card:not([hidden])")];
+const FAV = new Set(), pickMsg = (s) => { $id("pickMsg").textContent = s; clearTimeout(pickMsg.t); if (s) pickMsg.t = setTimeout(() => { $id("pickMsg").textContent = ""; }, 3500); };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-fav]"); if (!b) return;
+  const id = b.dataset.fav, on = !FAV.has(id);
+  if (on) FAV.add(id); else FAV.delete(id);
+  b.setAttribute("aria-pressed", on); b.textContent = on ? "♥" : "♡";
+  $id("favN").textContent = FAV.size;
+  if (curF === "想试的") setFilter(FAV.size ? "想试的" : "全部");
+});
+$id("favF").addEventListener("click", () => {
+  if (curF === "想试的") { setFilter("全部"); return; }
+  if (!FAV.size) { pickMsg("先点小人右上角的 ♡，把想试的加进来。"); return; }
+  setFilter("想试的"); pickMsg("");
+});
+$id("rand").addEventListener("click", () => {
+  const list = shown(), cur = mq.matches ? list[cardAt()] : null, pool = list.length > 1 ? list.filter((c) => c !== cur && c !== $id("rand").last) : list;
+  const c = pool[Math.floor(Math.random() * pool.length)]; if (!c) return;
+  $id("rand").last = c;
+  if (mq.matches) slideTo(c, "smooth"); else c.scrollIntoView({ behavior: "smooth", block: "center" });
+  c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1600);
+  pickMsg("就它：" + c.querySelector("h3").textContent);
+});
 function cardAt() { // 手机上现在停在第几张
   const x = groupsEl.getBoundingClientRect().left, d = shown().map((c) => Math.abs(c.getBoundingClientRect().left - x));
   return groupsEl.scrollLeft + groupsEl.clientWidth >= groupsEl.scrollWidth - 2 && groupsEl.scrollLeft > 0 ? d.length - 1 : d.indexOf(Math.min(...d));
@@ -1036,7 +1086,7 @@ const PARTS=[
   {n:"?",c:"#43192f",t:"考一考",l:"先自己想，答案会出来。",d:15,f:quiz}]}];
 
 
-let part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
+let spd=1,part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
 const sv=q(".o-sv");
 function show(){
   const P=PARTS[part],S=P.steps[step];
@@ -1062,17 +1112,18 @@ q(".o-prev").onclick=()=>go(step-1);q(".o-next").onclick=()=>go(step+1);
 q(".o-list").onclick=e=>{const it=e.target.closest(".o-it");if(it)go(+it.dataset.oi)};
 root.querySelectorAll(".o-tabs button").forEach(b=>b.onclick=()=>{part=+b.dataset.op;step=0;show()});
 const playBtn=q(".o-play");
-const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";if(on)t0=performance.now()-paused*1000};
-playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";
+const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";q(".o-stage").classList.toggle("paused",!on);if(on)t0=performance.now()-paused*1000/spd};
+playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";q(".o-stage").classList.toggle("paused",!playing);
+const slowB=q(".o-slow");slowB.onclick=()=>{const now=performance.now();if(playing)paused=(now-t0)/1000*spd;spd=spd==1?.5:1;if(playing)t0=now-paused*1000/spd;slowB.classList.toggle("on",spd<1);slowB.setAttribute("aria-pressed",spd<1)}; /* 慢放：0.5 倍 */
 let sx=null,sy=0; /* 手机上左右滑换步 */
 const st=q(".o-stage");
 st.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
-st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1))});
+st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10)setPlay(!playing)}); /* 点一下画面：暂停或继续 */
 st.addEventListener("pointercancel",()=>{sx=null});
 function frame(now){
   raf=0;if(!vis)return;
   const S=PARTS[part].steps[step];
-  const t=playing?(now-t0)/1000:paused;
+  const t=playing?(now-t0)/1000*spd:paused;
   if(playing)paused=t;
   draw(t);
   const last=part==PARTS.length-1&&step==PARTS[part].steps.length-1;
@@ -1081,7 +1132,7 @@ function frame(now){
 }
 new IntersectionObserver(es=>{ /* 看不到就不动，回来接着播 */
   vis=es[0].isIntersecting;
-  if(vis&&!raf){t0=performance.now()-paused*1000;raf=requestAnimationFrame(frame)}
+  if(vis&&!raf){t0=performance.now()-paused*1000/spd;raf=requestAnimationFrame(frame)}
 },{threshold:.25}).observe(st);
 window.oralGo=(p,s)=>{part=p;step=s;show()};
 new IntersectionObserver(es=>document.body.classList.toggle("in-oral",es[0].isIntersecting),{rootMargin:"-30% 0px -30% 0px"}).observe(root); /* 在口爱这章里收起底部的体位筛选 */
@@ -1274,7 +1325,7 @@ const PARTS=[
   {n:"1",c:C,t:"挑她喜欢的多做",l:"6 步不用每次做全，她喜欢哪步就多做哪步。",d:5,f:hFav},
   {n:"2",c:RED,t:"她说停就停",l:"马上停，不问为什么。",d:5,f:hStop},
   {n:"?",c:"#43192f",t:"考一考",l:"先自己想，答案会出来。",d:15,f:hQuiz}]}];
-let part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
+let spd=1,part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
 const sv=q(".o-sv");
 function show(){
   const P=PARTS[part],S=P.steps[step];
@@ -1300,17 +1351,18 @@ q(".o-prev").onclick=()=>go(step-1);q(".o-next").onclick=()=>go(step+1);
 q(".o-list").onclick=e=>{const it=e.target.closest(".o-it");if(it)go(+it.dataset.oi)};
 root.querySelectorAll(".o-tabs button").forEach(b=>b.onclick=()=>{part=+b.dataset.op;step=0;show()});
 const playBtn=q(".o-play");
-const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";if(on)t0=performance.now()-paused*1000};
-playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";
+const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";q(".o-stage").classList.toggle("paused",!on);if(on)t0=performance.now()-paused*1000/spd};
+playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";q(".o-stage").classList.toggle("paused",!playing);
+const slowB=q(".o-slow");slowB.onclick=()=>{const now=performance.now();if(playing)paused=(now-t0)/1000*spd;spd=spd==1?.5:1;if(playing)t0=now-paused*1000/spd;slowB.classList.toggle("on",spd<1);slowB.setAttribute("aria-pressed",spd<1)}; /* 慢放：0.5 倍 */
 let sx=null,sy=0; /* 手机上左右滑换步 */
 const st=q(".o-stage");
 st.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
-st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1))});
+st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10)setPlay(!playing)}); /* 点一下画面：暂停或继续 */
 st.addEventListener("pointercancel",()=>{sx=null});
 function frame(now){
   raf=0;if(!vis)return;
   const S=PARTS[part].steps[step];
-  const t=playing?(now-t0)/1000:paused;
+  const t=playing?(now-t0)/1000*spd:paused;
   if(playing)paused=t;
   draw(t);
   const last=part==PARTS.length-1&&step==PARTS[part].steps.length-1;
@@ -1319,7 +1371,7 @@ function frame(now){
 }
 new IntersectionObserver(es=>{ /* 看不到就不动，回来接着播 */
   vis=es[0].isIntersecting;
-  if(vis&&!raf){t0=performance.now()-paused*1000;raf=requestAnimationFrame(frame)}
+  if(vis&&!raf){t0=performance.now()-paused*1000/spd;raf=requestAnimationFrame(frame)}
 },{threshold:.25}).observe(st);
 window.handsGo=(p,s)=>{part=p;step=s;show()};
 new IntersectionObserver(es=>document.body.classList.toggle("in-hands",es[0].isIntersecting),{rootMargin:"-30% 0px -30% 0px"}).observe(root); /* 在口爱这章里收起底部的体位筛选 */
@@ -1476,7 +1528,7 @@ const PARTS=[
  {vb:"0 0 400 400",who:false,note:"",steps:[
   {n:"1",c:C,t:"他想直接到也行",l:"节奏是建议，不是规定，别硬拦。",d:6,f:tDirect},
   {n:"?",c:PLUM,t:"考一考",l:"先自己想，答案会出来。",d:15,f:tQuiz}]}];
-let part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
+let spd=1,part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
 const sv=q(".o-sv");
 function show(){
   const P=PARTS[part],S=P.steps[step];
@@ -1502,17 +1554,18 @@ q(".o-prev").onclick=()=>go(step-1);q(".o-next").onclick=()=>go(step+1);
 q(".o-list").onclick=e=>{const it=e.target.closest(".o-it");if(it)go(+it.dataset.oi)};
 root.querySelectorAll(".o-tabs button").forEach(b=>b.onclick=()=>{part=+b.dataset.op;step=0;show()});
 const playBtn=q(".o-play");
-const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";if(on)t0=performance.now()-paused*1000};
-playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";
+const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";q(".o-stage").classList.toggle("paused",!on);if(on)t0=performance.now()-paused*1000/spd};
+playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";q(".o-stage").classList.toggle("paused",!playing);
+const slowB=q(".o-slow");slowB.onclick=()=>{const now=performance.now();if(playing)paused=(now-t0)/1000*spd;spd=spd==1?.5:1;if(playing)t0=now-paused*1000/spd;slowB.classList.toggle("on",spd<1);slowB.setAttribute("aria-pressed",spd<1)}; /* 慢放：0.5 倍 */
 let sx=null,sy=0; /* 手机上左右滑换步 */
 const st=q(".o-stage");
 st.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
-st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1))});
+st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10)setPlay(!playing)}); /* 点一下画面：暂停或继续 */
 st.addEventListener("pointercancel",()=>{sx=null});
 function frame(now){
   raf=0;if(!vis)return;
   const S=PARTS[part].steps[step];
-  const t=playing?(now-t0)/1000:paused;
+  const t=playing?(now-t0)/1000*spd:paused;
   if(playing)paused=t;
   draw(t);
   const last=part==PARTS.length-1&&step==PARTS[part].steps.length-1;
@@ -1521,7 +1574,7 @@ function frame(now){
 }
 new IntersectionObserver(es=>{ /* 看不到就不动，回来接着播 */
   vis=es[0].isIntersecting;
-  if(vis&&!raf){t0=performance.now()-paused*1000;raf=requestAnimationFrame(frame)}
+  if(vis&&!raf){t0=performance.now()-paused*1000/spd;raf=requestAnimationFrame(frame)}
 },{threshold:.25}).observe(st);
 window.takeGo=(p,s)=>{part=p;step=s;show()};
 new IntersectionObserver(es=>document.body.classList.toggle("in-takeout",es[0].isIntersecting),{rootMargin:"-30% 0px -30% 0px"}).observe(root); /* 在口爱这章里收起底部的体位筛选 */
@@ -1783,7 +1836,7 @@ const PARTS=[
   {n:"5",c:PUR,t:"咳嗽前先收",l:"要咳嗽、打喷嚏、提重东西前，先收紧，收到做完再松开。别收太早，快咳的时候再收。",d:9,f:pCough}]},
  {vb:"0 0 400 400",who:false,note:"",steps:[
   {n:"?",c:PLUM2,t:"考一考",l:"先自己想，答案会出来。",d:15,f:pQuiz}]}];
-let part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
+let spd=1,part=0,step=0,t0=performance.now(),playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,paused=playing?0:3,vis=false,raf=0;
 const sv=q(".o-sv");
 function show(){
   const P=PARTS[part],S=P.steps[step];
@@ -1809,17 +1862,18 @@ q(".o-prev").onclick=()=>go(step-1);q(".o-next").onclick=()=>go(step+1);
 q(".o-list").onclick=e=>{const it=e.target.closest(".o-it");if(it)go(+it.dataset.oi)};
 root.querySelectorAll(".o-tabs button").forEach(b=>b.onclick=()=>{part=+b.dataset.op;step=0;show()});
 const playBtn=q(".o-play");
-const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";if(on)t0=performance.now()-paused*1000};
-playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";
+const setPlay=on=>{playing=on;playBtn.textContent=on?"暂停":"播放";q(".o-stage").classList.toggle("paused",!on);if(on)t0=performance.now()-paused*1000/spd};
+playBtn.onclick=()=>setPlay(!playing);playBtn.textContent=playing?"暂停":"播放";q(".o-stage").classList.toggle("paused",!playing);
+const slowB=q(".o-slow");slowB.onclick=()=>{const now=performance.now();if(playing)paused=(now-t0)/1000*spd;spd=spd==1?.5:1;if(playing)t0=now-paused*1000/spd;slowB.classList.toggle("on",spd<1);slowB.setAttribute("aria-pressed",spd<1)}; /* 慢放：0.5 倍 */
 let sx=null,sy=0; /* 手机上左右滑换步 */
 const st=q(".o-stage");
 st.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
-st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1))});
+st.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)go(step+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10)setPlay(!playing)}); /* 点一下画面：暂停或继续 */
 st.addEventListener("pointercancel",()=>{sx=null});
 function frame(now){
   raf=0;if(!vis)return;
   const S=PARTS[part].steps[step];
-  const t=playing?(now-t0)/1000:paused;
+  const t=playing?(now-t0)/1000*spd:paused;
   if(playing)paused=t;
   draw(t);
   const last=part==PARTS.length-1&&step==PARTS[part].steps.length-1;
@@ -1828,7 +1882,7 @@ function frame(now){
 }
 new IntersectionObserver(es=>{ /* 看不到就不动，回来接着播 */
   vis=es[0].isIntersecting;
-  if(vis&&!raf){t0=performance.now()-paused*1000;raf=requestAnimationFrame(frame)}
+  if(vis&&!raf){t0=performance.now()-paused*1000/spd;raf=requestAnimationFrame(frame)}
 },{threshold:.25}).observe(st);
 window.pelvicGo=(p,s)=>{part=p;step=s;show()};
 new IntersectionObserver(es=>document.body.classList.toggle("in-pelvic",es[0].isIntersecting),{rootMargin:"-30% 0px -30% 0px"}).observe(root); /* 在口爱这章里收起底部的体位筛选 */
