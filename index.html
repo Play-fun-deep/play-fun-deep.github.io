@@ -177,7 +177,7 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 /* 口爱：一章，现在只有「给男生」；样式都以 o- 开头，不和别的段落混 */
 .chap{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--rose);letter-spacing:.04em}
 .chap span{display:inline-block;min-width:24px;height:24px;border-radius:12px;background:var(--rose);color:#fff;font-size:13px;line-height:24px;text-align:center;padding:0 7px}
-#positions,#oral,#takeout,#touch,#talk{border-top:1px solid var(--line)}
+#positions,#oral,#takeout,#touch,#pick,#talk{border-top:1px solid var(--line)}
 .hero h1 .brand{display:block;margin:0 0 18px;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#e6cdd7}
 .hero h1 .chap{display:flex;margin:0 0 12px;font-size:14px;line-height:1.4;color:#f08bb0}.hero h1 .chap span{background:#f08bb0;color:var(--plum)}
 #safety .chap{color:#f08bb0}#safety .chap span{background:#f08bb0;color:var(--plum)}
@@ -266,6 +266,29 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 .pick .btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
 .pickmsg{font-size:14px;color:var(--sub)}
 @media(max-width:760px){.pick{margin:0 0 12px}.pick .btn{flex:1}.pickmsg{flex-basis:100%}}
+.pg{max-width:520px;margin:0 0 10px}
+@media(max-width:900px){.pg{max-width:none}}
+.pg-mood{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.pg-ml{font-size:14px;color:var(--sub);margin-right:2px}
+.pg-mood .btn{min-height:38px;padding:0 13px;font-size:14px}
+.pg-card{display:grid;perspective:1000px}
+.pg-back,.pg-face{grid-area:1/1;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.pg-back{min-height:300px;background:repeating-linear-gradient(45deg,var(--plum) 0 14px,var(--plum2) 14px 28px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.pg-back span{width:96px;height:96px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-size:44px;font-weight:800}
+.pg-back small{font-size:14px;opacity:.85}
+.pg-face{transform:rotateY(180deg);background:var(--panel);border:2px solid var(--line);padding:12px;overflow:hidden}
+.pg-card.on .pg-back{transform:rotateY(-180deg)}.pg-card.on .pg-face{transform:rotateY(0)}
+.pg-face canvas{display:block;width:100%;aspect-ratio:16/10;background:#fdfbf8;border-radius:16px;cursor:pointer}
+.pg-txt{padding:10px 6px 4px}.pg-txt .gname{font-size:13px;color:var(--sub)}.pg-txt h3{margin:2px 0 6px;font-size:22px}
+.pg-txt .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}.pg-txt p{margin:0;font-size:15px;line-height:1.6}
+.pg-add{margin-top:12px;border-radius:20px;background:linear-gradient(140deg,#fff3c4,#f6cf62 60%,#e9b13a);border:2px solid #d79b20;color:#4a3000;padding:14px 16px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;animation:pgin .45s cubic-bezier(.3,1.4,.5,1)}
+.pg-add .e{font-size:34px;line-height:1;text-align:center}.pg-add .k{font-size:12px;font-weight:800;letter-spacing:.1em;color:#8a5a00}
+.pg-add b{display:block;font-size:19px;line-height:1.35}.pg-add small{display:block;font-size:13px;color:#6b4a00;margin-top:2px}
+.pg-add .sec{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right}
+@keyframes pgin{from{transform:translateY(10px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.pg-msg{min-height:1.4em}
+.pick a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.pg-back,.pg-face{transition:none}.pg-add{animation:none}}
 </style>
 <style>
 #gate{display:none}
@@ -343,7 +366,7 @@ html:not(.ok18) body{padding:0}
       <span class="speed"><span class="lab">动画</span><button class="btn" data-s="0.6">慢</button><button class="btn on" data-s="1">正常</button><button class="btn" data-s="0">停</button></span></div>
     <p class="note">C、G、A 是按身体位置推的，可以试试，不保证有用。点画面可以单独暂停。「想试的」不存记录，关掉网页就清空。</p>
     <p class="note" id="fnote" hidden>按经验排的：越紧、越深、男方控制节奏、视觉刺激越强越快；以研磨为主、侧躺的越容易坚持。没有研究专门测过，每个人差别也大。没打这两个标签的（蹲姿、双腿环腰、面对面跨坐）在中间，可快可慢。</p>
-    <div class="tools pick"><button type="button" class="btn" id="rand">🎲 随机来一个</button><button type="button" class="btn" id="favF" aria-pressed="false">♥ 想试的 <b id="favN">0</b></button><span class="pickmsg" id="pickMsg" aria-live="polite"></span></div>
+    <div class="tools pick"><button type="button" class="btn" id="rand">🎲 随机来一个</button><button type="button" class="btn" id="favF" aria-pressed="false">♥ 想试的 <b id="favN">0</b></button><a class="btn" href="#pick">🃏 抽卡玩</a><span class="pickmsg" id="pickMsg" aria-live="polite"></span></div>
     <div id="groups"></div>
   </section>
 
@@ -397,7 +420,7 @@ html:not(.ok18) body{padding:0}
   <section id="takeout">
     <p class="chap"><span>5</span>情景</p>
     <h2>五星级外带</h2>
-    <nav class="secnav" aria-label="情景这一章"><a href="#takeout" aria-current="true">五星级外带</a><a href="#touch">今晚只摸不做</a></nav>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout" aria-current="true">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick">今晚抽姿势</a></nav>
     <p class="sub">一起吃饭本身就是前戏。真的吃一顿：外卖分五道上，每道吃完亲热一下。</p>
     <div class="o-tabs" aria-label="情景分三部分"><button type="button" data-op="0" class="on" aria-pressed="true">准备</button><button type="button" data-op="1" aria-pressed="false">五道菜</button><button type="button" data-op="2" aria-pressed="false">记住</button></div>
     <div class="o-grid">
@@ -413,7 +436,7 @@ html:not(.ok18) body{padding:0}
   <section id="touch">
     <p class="chap"><span>5</span>情景</p>
     <h2>今晚只摸不做</h2>
-    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch" aria-current="true">今晚只摸不做</a></nav>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch" aria-current="true">今晚只摸不做</a><a href="#pick">今晚抽姿势</a></nav>
     <p class="sub">抽卡游戏。一个摸，一个被摸，每张卡一分半，抽完换人。摸得越多，解锁的卡越多。</p>
     <div class="tg-wrap">
     <div class="tg">
@@ -446,6 +469,37 @@ html:not(.ok18) body{padding:0}
       <div class="tg-si"><i style="background:#43192f">3</i><span><b>摸满 8 张：第 3 级</b><small>大腿内侧、肚子、胸口。按摩油。</small></span></div>
       <div class="tg-si"><i style="background:#d79b20">★</i><span><b>金卡</b><small>大约每五六张出一张：TA 说了算、亲 10 秒、抱 30 秒……</small></span></div>
       <div class="tg-si"><i style="background:#2f7d6b">✓</i><span><b>随时可以换、可以停</b><small>不想要就点「换一张」，不用解释。说「红灯」就停。</small></span></div>
+    </aside>
+    </div>
+  </section>
+  <section id="pick">
+    <p class="chap"><span>5</span>情景</p>
+    <h2>今晚抽姿势</h2>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick" aria-current="true">今晚抽姿势</a></nav>
+    <p class="sub">抽卡游戏。抽到哪个体位就试哪个，每抽三张送一张加料卡。想要更刺激，随时可以自己再抽一张加料。</p>
+    <div class="tg-wrap">
+    <div class="pg">
+      <div class="pg-mood" role="group" aria-label="今晚想"><span class="pg-ml">今晚想</span></div>
+      <div class="pg-card" aria-live="polite">
+        <div class="pg-back"><span>抽</span><small>选好心情，点下面抽一张</small></div>
+        <div class="pg-face"><canvas aria-label="体位示意动画"></canvas><div class="pg-txt"></div></div>
+      </div>
+      <div class="pg-add" hidden aria-live="polite"></div>
+      <div class="tg-ctl">
+        <button type="button" class="tg-btn pg-like" aria-pressed="false" hidden>♡ 想试</button>
+        <button type="button" class="tg-btn pg-more" hidden>＋ 来张加料</button>
+        <button type="button" class="tg-big pg-draw">抽一张</button>
+      </div>
+      <p class="note pg-msg" aria-live="polite"></p>
+      <p class="note">先说好：谁都可以随时喊停，痛就停，润滑剂放手边。不存任何记录，关掉网页就清空。点小人可以暂停。</p>
+    </div>
+    <aside class="tg-side">
+      <p class="tg-sh">怎么玩</p>
+      <div class="tg-si"><i style="background:#43192f">1</i><span><b>先选今晚的心情</b><small>累了、想要阴蒂刺激、慢慢来、激烈一点。不选就是全部随机。</small></span></div>
+      <div class="tg-si"><i style="background:#d4336a">2</i><span><b>抽一张，试一试</b><small>不喜欢就再抽。点 ♡ 会加进体位那节的「想试的」。</small></span></div>
+      <div class="tg-si"><i style="background:#d79b20">＋</i><span><b>加料卡</b><small>每抽三张送一张：慢一倍、停住数到 10、对视不许闭眼、换人主导……也可以自己点「来张加料」。</small></span></div>
+      <div class="tg-si"><i style="background:#b7791f">!</i><span><b>有「注意」的先看一眼</b><small>腿搭肩、蹲着、站着这些，卡片下面会写要小心什么。</small></span></div>
+      <div class="tg-si"><i style="background:#2f7d6b">✓</i><span><b>随时可以停</b><small>痛就停，不想要就换，不用解释。</small></span></div>
     </aside>
     </div>
   </section>
@@ -782,6 +836,111 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+{
+const pg = $id("pick"), pq = (s) => pg.querySelector(s);
+const MOODS = [["随便", null], ["累了", "省力"], ["想要阴蒂刺激", "C 阴蒂"], ["慢慢来", "贴身"], ["激烈一点", "更深"]];
+const ADD = [
+  ["🐢", "慢一倍", "越慢越好，慢到两个人都想笑"],
+  ["⏸", "全进去，停住不动", "数到 10 再动一下", 10],
+  ["〰", "只研磨，不抽送", "贴紧了小幅前后摇"],
+  ["↕", "浅浅来 9 下，再深 1 下", "浅的时候只在入口附近"],
+  ["🎚", "这一分钟，由 TA 喊「快」「慢」", "动的人照着做", 60],
+  ["🔁", "换另一个人来动", "主导的人换过来"],
+  ["🌀", "骨盆画小圈", "不前后动，只转圈"],
+  ["📐", "换个角度", "髋下塞个枕头，或者把骨盆抬高、压低一点"],
+  ["👀", "对视，不许闭眼", "30 秒", 30],
+  ["💋", "一边动一边接吻", "嘴不许分开，一直到下一张"],
+  ["✋", "谁的手空着，谁去摸阴蒂", "或者问她要不要用玩具"],
+  ["🤝", "十指相扣", "手不许松开，一直到下一张"],
+  ["🫁", "一起深呼吸三次", "跟着呼吸的节奏动"],
+  ["💪", "她收紧盆底肌三下", "像憋尿那样夹住，再放松（第 2 章）"],
+  ["🗣", "说出现在哪里最舒服", "要具体：哪里、多快、多重"],
+  ["🔢", "现在几分？1 到 10", "想到几分，说说怎么调"],
+  ["💬", "说一件你喜欢 TA 的地方", "身上的、性格的都行"],
+  ["🤫", "只许用「嗯」回答", "别的话都不许说，一直到下一张"],
+  ["⏹", "停下来，亲 10 秒", "然后继续", 10],
+  ["🫂", "停下来，抱 20 秒", "什么都不做，就抱着", 20],
+  ["🙈", "闭上眼睛，只靠感觉", "30 秒", 30],
+  ["💡", "换个光", "关灯，或者只开一盏小灯"],
+  ["😈", "再坚持一分钟，不许换", "", 60],
+  ["🎲", "TA 说了算", "下一件事 TA 来定，你照做"],
+];
+const moodEl = pq(".pg-mood");
+moodEl.insertAdjacentHTML("beforeend", MOODS.map(([l], i) => `<button type="button" class="btn${i ? "" : " on"}" data-m="${i}" aria-pressed="${!i}">${esc(l)}</button>`).join(""));
+let mood = 0, bag = [], last = null, cur = null, n = 0, abag = [], alast = null, atimer = 0, wake = null;
+const poolOf = (m) => SCENES.filter((s) => !MOODS[m][1] || (TEXT[s.id].tags || []).includes(MOODS[m][1]));
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const msg = (s) => { pq(".pg-msg").textContent = s; };
+moodEl.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-m]"); if (!b) return;
+  mood = +b.dataset.m; bag = [];
+  moodEl.querySelectorAll("[data-m]").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+  msg(mood ? `「${MOODS[mood][0]}」有 ${poolOf(mood).length} 个体位，点「抽一张」。` : "");
+});
+const cv = pq(".pg-face canvas"), v = { cv, ctx: cv.getContext("2d"), sc: SCENES[0], t: 0.4, paused: false, vis: false };
+cv.addEventListener("click", () => { v.paused = !v.paused; });
+views.push(v); io.observe(cv);
+const firstLine = (p) => { const i = p.indexOf("。"); return i > 0 && i < p.length - 1 ? p.slice(0, i + 1) : p; };
+const HOW = {
+  mis_wrap: "女方双腿环住对方的腰，用腿引导深浅和节奏。",
+  mis_closed: "女方双腿并拢伸直，男方的腿在外侧，更紧。",
+  mis_up: "腿搭在对方肩上，骨盆抬高，进入更深。",
+  mis_cat: "男方往上挪几厘米，胸贴胸，用小幅研磨代替抽送，耻骨一直贴着阴蒂。",
+  cowgirl: "女方跨坐，自己掌握节奏：前后摇、深浅交替。",
+  cow_lean: "女上位上身趴下来，前后小幅研磨，阴蒂贴着对方耻骨。",
+  reverse: "背对跨坐，上身前倾，小幅前后摇。",
+  squat: "女上位改成双脚踩床蹲着，起落幅度大、很累腿，适合短时间。",
+  doggy: "女方跪趴，上身低、臀部高；往后迎，自己控制深度。",
+  prone: "女方平趴、双腿并拢，男方在上面，最紧。",
+  standing: "女方站着、上身前倾，手扶床沿，男方站在后面。",
+  edge: "女方躺在床沿，男方站在床边。腿环腰浅，腿搭肩深。",
+  lotus: "男方盘腿坐，女方面对面坐在他腿上，全身贴紧，慢慢研磨。",
+  chair: "男方坐在稳的椅子上，女方面对面跨坐，脚踩地借力。",
+  spoon: "两人朝同一边侧躺，男方从后面贴着，慢、省力。",
+  side_face: "面对面侧躺，腿交叉缠在一起，能接吻、对视。",
+  scissors: "女方仰躺、男方侧躺，身体成 T 形，两个人的手都空着。",
+};
+function syncLike() { const on = cur && FAV.has(cur.id); pq(".pg-like").setAttribute("aria-pressed", !!on); pq(".pg-like").textContent = on ? "♥ 想试" : "♡ 想试"; }
+function stopAdd() { clearInterval(atimer); atimer = 0; }
+function showAdd() {
+  if (!abag.length) abag = shuffle(ADD.filter((a) => a !== alast));
+  const a = abag.pop(); alast = a; stopAdd();
+  const el = pq(".pg-add"); el.hidden = true; void el.offsetWidth;
+  el.innerHTML = `<span class="e">${a[0]}</span><span><span class="k">加料</span><b>${esc(a[1])}</b>${a[2] ? `<small>${esc(a[2])}</small>` : ""}</span><span class="sec">${a[3] ? a[3] : ""}</span>`;
+  el.hidden = false;
+  if (a[3]) {
+    let left = a[3]; const s = el.querySelector(".sec");
+    atimer = setInterval(() => { left--; s.textContent = left > 0 ? left : "✓"; if (left <= 0) { stopAdd(); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} } }, 1000);
+  }
+}
+async function keepAwake() { try { if (!wake && navigator.wakeLock) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && n) keepAwake(); });
+pq(".pg-draw").addEventListener("click", () => {
+  if (!bag.length) bag = shuffle(poolOf(mood).filter((s) => s !== last));
+  if (!bag.length) bag = poolOf(mood);
+  const sc = bag.pop(); last = cur = sc; n++;
+  const t = TEXT[sc.id] || {}, card = pq(".pg-card");
+  const fill = () => {
+    v.sc = sc; v.t = 0.4; v.paused = false; v.drawn = false;
+    pq(".pg-txt").innerHTML = `<span class="gname">${esc(sc.group)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(HOW[sc.id] || firstLine(t.p || ""))}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}`;
+    card.classList.add("on");
+  };
+  if (card.classList.contains("on")) { card.classList.remove("on"); setTimeout(fill, reduce ? 0 : 320); } else fill();
+  pq(".pg-like").hidden = pq(".pg-more").hidden = false;
+  pq(".pg-draw").textContent = "再抽一张";
+  syncLike(); msg("");
+  if (n % 3 === 0) showAdd(); else { stopAdd(); pq(".pg-add").hidden = true; }
+  keepAwake();
+});
+pq(".pg-more").addEventListener("click", showAdd);
+pq(".pg-like").addEventListener("click", () => {
+  if (!cur) return;
+  $id("pos-" + cur.id).querySelector("[data-fav]").click();
+  syncLike();
+  msg(FAV.has(cur.id) ? `已加进体位那节的「想试的」，现在 ${FAV.size} 个。` : "已从「想试的」里拿掉。");
+});
+document.addEventListener("click", (e) => { if (e.target.closest("[data-fav]")) syncLike(); });
+}
 }
 </script>
 <script>
