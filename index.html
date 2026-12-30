@@ -848,8 +848,10 @@ const ADD = [
   ["🔁", "换另一个人来动", "主导的人换过来"],
   ["🌀", "骨盆画小圈", "不前后动，只转圈"],
   ["📐", "换个角度", "髋下塞个枕头，或者把骨盆抬高、压低一点"],
-  ["👀", "对视，不许闭眼", "30 秒", 30],
-  ["💋", "一边动一边接吻", "嘴不许分开，一直到下一张"],
+  ["👀", "对视，不许闭眼", "30 秒", 30, "eye"],
+  ["💋", "一边动一边接吻", "嘴不许分开，一直到下一张", 0, "kiss"],
+  ["💋", "亲 TA 的后颈和肩膀", "一直亲到下一张", 0, "behind"],
+  ["👂", "贴着耳朵说悄悄话", "说你现在最想要什么", 0, "behind"],
   ["✋", "谁的手空着，谁去摸阴蒂", "或者问她要不要用玩具"],
   ["🤝", "十指相扣", "手不许松开，一直到下一张"],
   ["🫁", "一起深呼吸三次", "跟着呼吸的节奏动"],
@@ -865,6 +867,12 @@ const ADD = [
   ["😈", "再坚持一分钟，不许换", "", 60],
   ["🎲", "TA 说了算", "下一件事 TA 来定，你照做"],
 ];
+const FIT = {
+  eye: ["mis_wrap", "mis_closed", "mis_up", "mis_cat", "cowgirl", "cow_lean", "squat", "edge", "lotus", "chair", "side_face", "scissors"],
+  kiss: ["mis_wrap", "mis_closed", "mis_cat", "cowgirl", "cow_lean", "lotus", "chair", "side_face"],
+  behind: ["spoon", "prone", "doggy", "standing"],
+};
+const fits = (a) => !a[4] || (cur && FIT[a[4]].includes(cur.id));
 const moodEl = pq(".pg-mood");
 moodEl.insertAdjacentHTML("beforeend", MOODS.map(([l], i) => `<button type="button" class="btn${i ? "" : " on"}" data-m="${i}" aria-pressed="${!i}">${esc(l)}</button>`).join(""));
 let mood = 0, bag = [], last = null, cur = null, n = 0, abag = [], alast = null, atimer = 0, wake = null;
@@ -903,8 +911,9 @@ const HOW = {
 function syncLike() { const on = cur && FAV.has(cur.id); pq(".pg-like").setAttribute("aria-pressed", !!on); pq(".pg-like").textContent = on ? "♥ 想试" : "♡ 想试"; }
 function stopAdd() { clearInterval(atimer); atimer = 0; }
 function showAdd() {
-  if (!abag.length) abag = shuffle(ADD.filter((a) => a !== alast));
-  const a = abag.pop(); alast = a; stopAdd();
+  if (!abag.some(fits)) abag = shuffle(ADD.filter((a) => a !== alast && fits(a)));
+  let k = abag.length - 1; while (!fits(abag[k])) k--;
+  const a = abag.splice(k, 1)[0]; alast = a; stopAdd();
   const el = pq(".pg-add"); el.hidden = true; void el.offsetWidth;
   el.innerHTML = `<span class="e">${a[0]}</span><span><span class="k">加料</span><b>${esc(a[1])}</b>${a[2] ? `<small>${esc(a[2])}</small>` : ""}</span><span class="sec">${a[3] ? a[3] : ""}</span>`;
   el.hidden = false;
