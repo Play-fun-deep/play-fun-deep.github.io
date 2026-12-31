@@ -177,7 +177,7 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 /* 口爱：一章，现在只有「给男生」；样式都以 o- 开头，不和别的段落混 */
 .chap{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--rose);letter-spacing:.04em}
 .chap span{display:inline-block;min-width:24px;height:24px;border-radius:12px;background:var(--rose);color:#fff;font-size:13px;line-height:24px;text-align:center;padding:0 7px}
-#positions,#oral,#takeout,#touch,#pick,#talk{border-top:1px solid var(--line)}
+#positions,#oral,#takeout,#touch,#pick,#role,#talk{border-top:1px solid var(--line)}
 .hero h1 .brand{display:block;margin:0 0 18px;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:.08em;color:#e6cdd7}
 .hero h1 .chap{display:flex;margin:0 0 12px;font-size:14px;line-height:1.4;color:#f08bb0}.hero h1 .chap span{background:#f08bb0;color:var(--plum)}
 #safety .chap{color:#f08bb0}#safety .chap span{background:#f08bb0;color:var(--plum)}
@@ -289,6 +289,66 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 .pg-msg{min-height:1.4em}
 .pick a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.pg-back,.pg-face{transition:none}.pg-add{animation:none}}
+.rp{max-width:560px;margin:6px 0 10px}
+.rp-start{background:var(--blush);border-radius:22px;padding:22px 22px 24px}
+.rp-start b{font-size:18px}.rp-start ol{margin:10px 0 18px;padding-left:1.3em}.rp-start li{margin:4px 0}
+.rp-tabs{display:flex;gap:6px;margin-bottom:12px}
+.rp-tabs .btn{flex:1;padding:0 8px;font-size:15px}
+.rp-hd{border-radius:22px 22px 0 0;padding:16px 18px 14px;color:#fff}
+.rp-hd b{display:block;font-size:20px}.rp-hd p{margin:4px 0 0;font-size:14px;line-height:1.55;opacity:.92}
+.rp-s[data-k=bunny] .rp-hd{background:linear-gradient(135deg,#1d1418,#5a1730 70%,#a3123f)}
+.rp-s[data-k=boss] .rp-hd{background:linear-gradient(135deg,#17233a,#2f4a6e 70%,#5d6f8a)}
+.rp-s[data-k=campus] .rp-hd{background:linear-gradient(135deg,#6a4fa3,#c06c9e 65%,#f0a3a0)}
+.rp-bd{border:2px solid var(--line);border-top:0;border-radius:0 0 22px 22px;padding:14px 16px 16px;background:var(--panel)}
+.rp-act{font-size:14px;color:var(--sub);margin:0 0 10px}.rp-act b{color:var(--ink);font-size:16px;margin-right:6px}
+.rp-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--sub)}
+.rp-chips i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe28a,#d79b20);box-shadow:inset 0 0 0 2px #b7791f}
+.rp-chips i.off{background:var(--chip);box-shadow:inset 0 0 0 2px var(--line)}
+.rp-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rp-menu button{position:relative;text-align:left;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;line-height:1.35;padding:6px 44px 6px 10px;cursor:pointer}
+.rp-menu button span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-weight:800;color:#b7791f}
+.rp-menu button.sp{border-color:#d79b20;background:#fff7dc;color:#4a3000}.rp-menu button.sp::before{content:"今晚特价";position:absolute;top:-8px;left:8px;font-size:11px;font-weight:700;background:#d79b20;color:#fff;border-radius:6px;padding:0 5px}
+.rp-menu button:disabled{opacity:.4;cursor:default}
+.rp-card{margin:12px 0 0;border-radius:18px;padding:14px 16px;background:var(--blush);display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;animation:pgin .4s cubic-bezier(.3,1.4,.5,1)}
+.rp-card .e{font-size:30px;text-align:center;line-height:1}.rp-card .k{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub)}
+.rp-card b{display:block;font-size:18px;line-height:1.4}.rp-card small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.rp-card.ev{background:#fde3e3;color:#6b1010}.rp-card.ev .k,.rp-card.ev small{color:#9b2c2c}
+.rp-card.tw{background:linear-gradient(140deg,#fff3c4,#f6cf62 60%,#e9b13a);color:#4a3000;border:2px solid #d79b20}.rp-card.tw .k,.rp-card.tw small{color:#7a5200}
+.rp-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.rp-row .tg-btn{min-height:44px;font-size:15px}
+.rp-miss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rp-m{border:1px dashed var(--line);border-radius:16px;padding:10px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.rp-m b{font-size:15px}.rp-m p{margin:0;font-size:15px;line-height:1.45}.rp-m .hid{color:var(--sub);font-size:14px}
+.rp-m .tg-btn{flex:none;min-height:40px;font-size:14px}
+.rp-bar{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:2px 0 4px}.rp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0a3a0,#c06c9e);border-radius:7px;transition:width .5s}
+.rp-fav{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}.rp-fav b{color:var(--ink)}
+.rp .tg-big:disabled{opacity:.45;cursor:default}
+.rp-ev{margin-top:12px;width:100%;min-height:44px;border:1px solid #e3a5a5;border-radius:999px;background:transparent;color:#a32020;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.rp-re{background:none;border:0;color:var(--sub);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;margin-top:8px}
+.rp-warn{font-size:13px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:6px 10px;margin:0 0 10px}
+.rp-art{border-radius:22px 22px 0 0;overflow:hidden;line-height:0;aspect-ratio:3/1}.rp-art svg{width:100%;height:100%;display:block}
+.rp-art+.rp-hd{border-radius:0}
+.rp-eyes{font-size:14px;color:var(--sub);margin:6px 0 8px;letter-spacing:1px}.rp-eyes small{margin-left:8px;letter-spacing:0;font-size:12px}
+.rp-opts{display:grid;gap:8px}
+.rp-opts button{position:relative;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;padding:10px 12px 10px;cursor:pointer}
+.rp-opts button .t{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:2px}
+.rp-opts button .r{position:absolute;top:8px;right:10px;font-size:12px;letter-spacing:-1px}
+.rp-opts button:hover{border-color:var(--rose)}.rp-opts button.my{border-style:dashed;border-color:#7a4bb0}
+.rp-act .heat{font-size:13px;margin-left:4px}
+.rp-menu button.my{border-style:dashed;border-color:#7a4bb0;color:#5b2f8f}
+.rp-card.my{background:#efe6fb;color:#3b1f63}.rp-card.my .k,.rp-card.my small{color:#6b4a9b}
+.wc{margin-top:12px;border:1px dashed #b9a2dc;border-radius:16px;padding:0 14px}
+.wc summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:#5b2f8f;cursor:pointer}
+.wc p{margin:0 0 8px;font-size:14px;color:var(--sub);line-height:1.55}
+.wc textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel);color:var(--ink);resize:vertical}
+.wc .wc-r{display:flex;align-items:center;gap:10px;margin:8px 0 12px}.wc .wc-r .tg-btn{flex:none;padding:0 18px;min-height:42px}
+.wc .wc-n{font-size:14px;color:var(--sub)}
+@media(max-width:420px){.rp-tabs .btn{font-size:14px;padding:0 4px}}
+@media (prefers-reduced-motion:reduce){.rp-card{animation:none}}
+.flow{margin-top:8px;font-size:14px}.flow summary{cursor:pointer;color:var(--plum);font-weight:600;min-height:32px;display:flex;align-items:center}
+.flow ul{list-style:none;margin:4px 0;padding:0}.flow li{display:flex;gap:8px;align-items:baseline;padding:3px 0;color:var(--sub)}
+.flow li button{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;font:inherit;font-size:13px;padding:2px 10px;cursor:pointer}
+.flow p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.pg-flow{margin-top:8px !important;font-size:14px;color:var(--sub)}.pg-flow button{margin:2px 4px 2px 0;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px}
 </style>
 <style>
 #gate{display:none}
@@ -420,7 +480,7 @@ html:not(.ok18) body{padding:0}
   <section id="takeout">
     <p class="chap"><span>5</span>情景</p>
     <h2>五星级外带</h2>
-    <nav class="secnav" aria-label="情景这一章"><a href="#takeout" aria-current="true">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick">今晚抽姿势</a></nav>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout" aria-current="true">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick">今晚抽姿势</a><a href="#role">今晚换个身份</a></nav>
     <p class="sub">一起吃饭本身就是前戏。真的吃一顿：外卖分五道上，每道吃完亲热一下。</p>
     <div class="o-tabs" aria-label="情景分三部分"><button type="button" data-op="0" class="on" aria-pressed="true">准备</button><button type="button" data-op="1" aria-pressed="false">五道菜</button><button type="button" data-op="2" aria-pressed="false">记住</button></div>
     <div class="o-grid">
@@ -436,7 +496,7 @@ html:not(.ok18) body{padding:0}
   <section id="touch">
     <p class="chap"><span>5</span>情景</p>
     <h2>今晚只摸不做</h2>
-    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch" aria-current="true">今晚只摸不做</a><a href="#pick">今晚抽姿势</a></nav>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch" aria-current="true">今晚只摸不做</a><a href="#pick">今晚抽姿势</a><a href="#role">今晚换个身份</a></nav>
     <p class="sub">抽卡游戏。一个摸，一个被摸，每张卡一分半，抽完换人。摸得越多，解锁的卡越多。</p>
     <div class="tg-wrap">
     <div class="tg">
@@ -458,6 +518,7 @@ html:not(.ok18) body{padding:0}
           <button type="button" class="tg-btn tg-skip" hidden>换一张</button>
           <button type="button" class="tg-big tg-draw">抽一张</button>
         </div>
+        <details class="wc"><summary>✍️ 偷偷写一张卡</summary><p>写一个想被摸的地方或摸法。写完点「混进去」，再把手机给对方写。之后会混在牌里出来，不会说是谁写的。</p><textarea maxlength="60" rows="2" aria-label="写一张卡"></textarea><div class="wc-r"><button type="button" class="tg-btn tg-wc">混进去</button><span class="wc-n" aria-live="polite">还没有人写</span></div></details>
         <div class="tg-fav" hidden><b>今晚 TA 喜欢的</b><div class="tg-favs"></div></div>
         <p class="note">不存任何记录，关掉网页就清空。卡片上的「TA」是被摸的人。</p>
       </div>
@@ -475,7 +536,7 @@ html:not(.ok18) body{padding:0}
   <section id="pick">
     <p class="chap"><span>5</span>情景</p>
     <h2>今晚抽姿势</h2>
-    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick" aria-current="true">今晚抽姿势</a></nav>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick" aria-current="true">今晚抽姿势</a><a href="#role">今晚换个身份</a></nav>
     <p class="sub">抽卡游戏。抽到哪个体位就试哪个，每抽三张送一张加料卡。想要更刺激，随时可以自己再抽一张加料。</p>
     <div class="tg-wrap">
     <div class="pg">
@@ -490,6 +551,7 @@ html:not(.ok18) body{padding:0}
         <button type="button" class="tg-btn pg-more" hidden>＋ 来张加料</button>
         <button type="button" class="tg-big pg-draw">抽一张</button>
       </div>
+      <details class="wc"><summary>✍️ 偷偷写一张加料卡</summary><p>写一件想在这个时候加进来的事。写完点「混进去」，再把手机给对方写。之后抽加料时会混着出来，不会说是谁写的。</p><textarea maxlength="60" rows="2" aria-label="写一张加料卡"></textarea><div class="wc-r"><button type="button" class="tg-btn pg-wc">混进去</button><span class="wc-n" aria-live="polite">还没有人写</span></div></details>
       <p class="note pg-msg" aria-live="polite"></p>
       <p class="note">先说好：谁都可以随时喊停，痛就停，润滑剂放手边。不存任何记录，关掉网页就清空。点小人可以暂停。</p>
     </div>
@@ -501,6 +563,29 @@ html:not(.ok18) body{padding:0}
       <div class="tg-si"><i style="background:#b7791f">!</i><span><b>有「注意」的先看一眼</b><small>腿搭肩、蹲着、站着这些，卡片下面会写要小心什么。</small></span></div>
       <div class="tg-si"><i style="background:#2f7d6b">✓</i><span><b>随时可以停</b><small>痛就停，不想要就换，不用解释。</small></span></div>
     </aside>
+    </div>
+  </section>
+  <section id="role">
+    <p class="chap"><span>5</span>情景</p>
+    <h2>今晚换个身份</h2>
+    <nav class="secnav" aria-label="情景这一章"><a href="#takeout">五星级外带</a><a href="#touch">今晚只摸不做</a><a href="#pick">今晚抽姿势</a><a href="#role" aria-current="true">今晚换个身份</a></nav>
+    <p class="sub">角色扮演游戏，三个场景各有一种玩法：兔女郎拿筹码点单，秘书抽秘密任务，学妹刷好感度。每一幕热度升一档 🌶，演到最后翻一张反转卡。开始前两个人还可以各自偷偷写几张卡混进去。谁演哪个角色都可以换。</p>
+    <div class="rp">
+      <div class="rp-start">
+        <b>开始前说好四件事</b>
+        <ol>
+          <li>各说三件想要的、三件不要的。</li>
+          <li>「黄灯」是慢一点、换个方式；「红灯」是马上停。</li>
+          <li>叫对方的真名，就是出戏、回到现实。</li>
+          <li>演完抱一会儿，聊聊哪里喜欢、哪里下次别来。</li>
+        </ol>
+        <button type="button" class="tg-big rp-go">说好了，开始</button>
+      </div>
+      <div class="rp-play" hidden>
+        <div class="rp-tabs" role="tablist" aria-label="选场景"></div>
+        <div class="rp-scenes"></div>
+        <p class="note">不存任何记录，关掉网页就清空。道具家里有什么用什么，不用专门去买。</p>
+      </div>
     </div>
   </section>
 
@@ -661,13 +746,30 @@ const SRC = [
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NAME = (sc) => sc.group.split(" ")[0] + " · " + sc.title;
 
+const SHORT = { mis_wrap: "双腿环腰", mis_closed: "双腿并拢伸直", mis_up: "双腿抬高", mis_cat: "贴身研磨（CAT）", cowgirl: "面对面跨坐", cow_lean: "上身趴下贴身", squat: "女上蹲着", lotus: "坐在腿上", spoon: "勺子式", prone: "平趴、双腿并拢", doggy: "跪趴后入", side_face: "面对面侧躺" }; // 和卡片标题对得上
+const FLOW = {
+  mis_wrap: [["mis_closed", "她把腿放下来并拢"], ["mis_up", "腿从腰上抬到肩上"], ["mis_cat", "他往上挪几厘米，胸贴胸"], ["cowgirl", "抱紧，一起翻身，她到上面"], ["lotus", "他抱着她坐起来"], ["side_face", "抱紧，一起往一边侧倒"]],
+  mis_closed: [["mis_wrap", "她把腿抬起来环住腰"]],
+  mis_up: [["mis_wrap", "腿从肩上放回腰上"]],
+  mis_cat: [["mis_wrap", "他退回一点，撑起上身"], ["cow_lean", "抱紧翻身，她到上面趴着"]],
+  cowgirl: [["cow_lean", "她上身趴下来"], ["squat", "她双脚踩床蹲起来"], ["lotus", "他坐起来，她的腿环到他背后"], ["mis_wrap", "抱紧，一起翻身，他到上面"], ["side_face", "抱紧，一起往一边侧倒"]],
+  cow_lean: [["cowgirl", "她撑起上身坐直"], ["mis_cat", "抱紧翻身，他到上面，胸贴胸"]],
+  squat: [["cowgirl", "她膝盖跪回床上"]],
+  lotus: [["mis_wrap", "他慢慢把她放倒"], ["cowgirl", "他往后躺下"]],
+  spoon: [["prone", "她往前翻成趴着，他跟着上来"], ["doggy", "她往前翻，跪起来"]],
+  prone: [["doggy", "她把臀部抬起来，跪起"], ["spoon", "两人一起往一边侧倒"]],
+  doggy: [["prone", "她慢慢趴平，腿并拢"], ["spoon", "两人一起往一边侧倒"]],
+  side_face: [["mis_wrap", "她翻成仰躺，他到上面"], ["cowgirl", "他翻成仰躺，她到上面"]],
+};
+const FLOW_TIP = "换的时候慢一点，抱紧了一起动。滑出来就用手扶回去，别直接坐下去或者猛顶。";
+const flowHTML = (id) => FLOW[id] ? `<details class="flow"><summary>不停下来，能直接换到 ${FLOW[id].length} 个</summary><ul>${FLOW[id].map(([to, how]) => `<li><button type="button" data-flow="${to}">${esc(SHORT[to])}</button><span>${esc(how)}</span></li>`).join("")}</ul><p>${FLOW_TIP}</p></details>` : "";
 const groupsEl = document.getElementById("groups");
 const order = [...new Set(SCENES.map((s) => s.group))];
 groupsEl.innerHTML = order.map((g) => {
   const list = SCENES.filter((s) => s.group === g);
   return `<div class="grp" data-g="${esc(g)}"><h3>${esc(g)}</h3>${GROUPS[g] ? `<p>${esc(GROUPS[g])}</p>` : ""}<div class="grid">${list.map((sc) => {
     const t = TEXT[sc.id] || {};
-    return `<div class="card" id="pos-${sc.id}" data-tags="${esc((t.tags || []).join(","))}"><canvas data-id="${sc.id}" aria-label="${esc(NAME(sc))} 示意动画"></canvas><button type="button" class="fav" data-fav="${sc.id}" aria-pressed="false" aria-label="加入想试的：${esc(NAME(sc))}">♡</button><div class="txt"><span class="gname">${esc(g)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(t.p || "")}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}${GROUPS[g] ? `<p class="gnote">${esc(GROUPS[g])}</p>` : ""}</div></div>`;
+    return `<div class="card" id="pos-${sc.id}" data-tags="${esc((t.tags || []).join(","))}"><canvas data-id="${sc.id}" aria-label="${esc(NAME(sc))} 示意动画"></canvas><button type="button" class="fav" data-fav="${sc.id}" aria-pressed="false" aria-label="加入想试的：${esc(NAME(sc))}">♡</button><div class="txt"><span class="gname">${esc(g)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(t.p || "")}</p>${flowHTML(sc.id)}${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}${GROUPS[g] ? `<p class="gnote">${esc(GROUPS[g])}</p>` : ""}</div></div>`;
   }).join("")}</div></div>`;
 }).join("");
 
@@ -778,6 +880,12 @@ document.getElementById("tips2").innerHTML = TIPS2.map(([n, d, her, him]) => `<d
 document.getElementById("safetyBoxes").innerHTML = SAFETY.map(([h, items]) => `<div class="box"><h3>${esc(h)}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 document.getElementById("srcList").innerHTML = SRC.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
 
+document.addEventListener("click", (e) => { // 点「能直接换到」里的体位，跳到那一张
+  const b = e.target.closest("[data-flow]"); if (!b) return;
+  const card = $id("pos-" + b.dataset.flow); if (card.hidden) setFilter("全部");
+  if (mq.matches) slideTo(card, "smooth"); else card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600);
+});
 const moreEl = filtersEl.querySelector(".more"), speedEl = document.querySelector(".speed"), speedHome = speedEl.parentElement;
 const folds = [...document.querySelectorAll("#tips .box,#talk .box,#sources")];
 function layout() {
@@ -910,7 +1018,18 @@ const HOW = {
 };
 function syncLike() { const on = cur && FAV.has(cur.id); pq(".pg-like").setAttribute("aria-pressed", !!on); pq(".pg-like").textContent = on ? "♥ 想试" : "♡ 想试"; }
 function stopAdd() { clearInterval(atimer); atimer = 0; }
+const MINE = []; // 偷偷写的加料卡，只在这次浏览里
+pq(".pg-wc").addEventListener("click", () => {
+  const ta = pq(".wc textarea"), v = ta.value.trim(); if (!v) { ta.focus(); return; }
+  MINE.push(v); ta.value = ""; pq(".wc-n").textContent = `已混进 ${MINE.length} 张，换对方写`;
+});
 function showAdd() {
+  if (MINE.length && Math.random() < 0.5) {
+    const t = MINE.splice(Math.floor(Math.random() * MINE.length), 1)[0], el = pq(".pg-add"); stopAdd();
+    el.hidden = true; void el.offsetWidth;
+    el.innerHTML = `<span class="e">🤫</span><span><span class="k">神秘加料 · 你们其中一个写的</span><b>${esc(t)}</b></span><span class="sec"></span>`;
+    el.hidden = false; return;
+  }
   if (!abag.some(fits)) abag = shuffle(ADD.filter((a) => a !== alast && fits(a)));
   let k = abag.length - 1; while (!fits(abag[k])) k--;
   const a = abag.splice(k, 1)[0]; alast = a; stopAdd();
@@ -924,14 +1043,20 @@ function showAdd() {
 }
 async function keepAwake() { try { if (!wake && navigator.wakeLock) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {} }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && n) keepAwake(); });
+let forced = null;
+pg.addEventListener("click", (e) => { // 点「直接换到」的体位，下一张就是它
+  const b = e.target.closest("[data-next]"); if (!b) return;
+  const how = FLOW[cur.id].find((f) => f[0] === b.dataset.next)[1];
+  forced = SCENES.find((s) => s.id === b.dataset.next); pq(".pg-draw").click(); msg(`顺着换：${how}。慢一点，滑出来就用手扶回去。`);
+});
 pq(".pg-draw").addEventListener("click", () => {
   if (!bag.length) bag = shuffle(poolOf(mood).filter((s) => s !== last));
   if (!bag.length) bag = poolOf(mood);
-  const sc = bag.pop(); last = cur = sc; n++;
+  const sc = forced || bag.pop(); forced = null; last = cur = sc; n++;
   const t = TEXT[sc.id] || {}, card = pq(".pg-card");
   const fill = () => {
     v.sc = sc; v.t = 0.4; v.paused = false; v.drawn = false;
-    pq(".pg-txt").innerHTML = `<span class="gname">${esc(sc.group)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(HOW[sc.id] || firstLine(t.p || ""))}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}`;
+    pq(".pg-txt").innerHTML = `<span class="gname">${esc(sc.group)}</span><h3>${esc(sc.title)}</h3><div class="tags">${(t.tags || []).map((x) => `<span class="tag${pointCls(x)}">${esc(x)}</span>`).join("")}</div><p>${esc(HOW[sc.id] || firstLine(t.p || ""))}</p>${t.w ? `<p class="warn"><b>注意</b>　${esc(t.w)}</p>` : ""}${FLOW[sc.id] ? `<p class="pg-flow">不停下来，直接换到：${FLOW[sc.id].map(([to]) => `<button type="button" class="tag" data-next="${to}">${esc(SHORT[to])}</button>`).join("")}</p>` : ""}`;
     card.classList.add("on");
   };
   if (card.classList.contains("on")) { card.classList.remove("on"); setTimeout(fill, reduce ? 0 : 320); } else fill();
@@ -1768,7 +1893,9 @@ const card=q(".tg-card"),face=q(".tg-face"),pop=q(".tg-pop"),drawB=q(".tg-draw")
 function hud(){const nx=NEED[lv+1];q(".tg-lvt").textContent=`第 ${lv+1} 级`;
   if(nx==null){q(".tg-bar i").style.width="100%";q(".tg-left").textContent="全部解锁"}
   else{q(".tg-bar i").style.width=((done-NEED[lv])/(nx-NEED[lv])*100)+"%";q(".tg-left").textContent=`再 ${nx-done} 张解锁`}}
+const MINE=[],escT=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); // 偷偷写的卡，只在这次浏览里
 function make(){
+  if(MINE.length&&Math.random()<.4)return {gold:MINE.splice(Math.floor(Math.random()*MINE.length),1)[0],sec:SEC,my:1};
   goldGap++;
   if(done>0&&goldGap>=3&&Math.random()<.2){goldGap=0;const g=pick(GOLD.filter(g=>g[0]!=last));return {gold:g[0],sec:g[1]}}
   const hows=HOW.slice(0,lv+1).flat().filter(x=>x[1]!=lastH),h=pick(hows);lastH=h[1];
@@ -1777,7 +1904,7 @@ function make(){
   return {h,w};
 }
 function render(c){
-  if(c.gold){face.className="tg-face gold";face.innerHTML=`<div class="star">⭐</div><div class="k">金卡</div><b>${c.gold}</b>`;return}
+  if(c.gold){face.className="tg-face gold";face.innerHTML=c.my?`<div class="star">🤫</div><div class="k">神秘卡 · 你们其中一个写的</div><b>${c.gold}</b>`:`<div class="star">⭐</div><div class="k">金卡</div><b>${c.gold}</b>`;return}
   face.className="tg-face";
   face.innerHTML=`<div class="r"><span class="e">📍</span><span><small>摸哪里</small><b>${c.w}</b></span></div><div class="r"><span class="e">${c.h[0]}</span><span><small>怎么摸</small><b>${c.h[1]}</b></span></div>`+(c.h[2]?`<div class="tip">${c.h[2]}</div>`:"");
 }
@@ -1800,6 +1927,7 @@ function skip(){cur=null;draw()}
 likeB.onclick=()=>{if(!cur)return;const l=label(cur),i=favs.indexOf(l);if(i<0)favs.push(l);else favs.splice(i,1);const on=i<0;likeB.setAttribute("aria-pressed",on);likeB.textContent=on?"♥ 喜欢":"♡ 喜欢";
   q(".tg-fav").hidden=!favs.length;q(".tg-favs").innerHTML=favs.map(f=>`<span>${f}</span>`).join("")};
 skipB.onclick=skip;drawB.onclick=draw;
+q(".tg-wc").onclick=()=>{const ta=q(".wc textarea"),v=ta.value.trim();if(!v){ta.focus();return}MINE.push(escT(v));ta.value="";q(".wc-n").textContent=`已混进 ${MINE.length} 张，换对方写`};
 q(".tg-go").onclick=()=>{q(".tg-start").hidden=true;q(".tg-play").hidden=false;hud()};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&cur&&!timer.hidden)wake(true)});
 }
@@ -2057,6 +2185,233 @@ new IntersectionObserver(es=>document.body.classList.toggle("in-pelvic",es[0].is
 const toO=document.getElementById("toPelvic");
 if(toO)toO.addEventListener("click",()=>{window.pelvicGo(2,0);root.scrollIntoView({behavior:"smooth"})});
 show();
+}
+</script>
+<script>
+{
+const root = document.getElementById("role"), q = (s) => root.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pick = (a, not) => { const b = a.filter((x) => x !== not); return b.length ? b[Math.floor(Math.random() * b.length)] : a[0]; };
+const card = (cls, e, k, b, s) => `<div class="rp-card ${cls}" aria-live="polite"><span class="e">${e}</span><span><span class="k">${esc(k)}</span><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ""}</span></div>`;
+const EV_ALL = [["停电了", "接下来一分钟只能靠摸"], ["有人在门外", "三秒内整理好衣服，只许小声说话"], ["时间暂停", "两个人都不许动，对视 10 秒"]];
+const HEAT = ["🌶", "🌶🌶", "🌶🌶🌶"];
+const S = {
+  bunny: {
+    tab: "🐰 兔女郎", title: "深夜俱乐部",
+    who: "兔女郎 × 一位常客。客人有 10 个筹码，按菜单点，越往后菜单越辣。兔女郎可以拒单，筹码退回。",
+    props: "道具：发箍当兔耳、黑丝、领结，一杯饮料。",
+    acts: [["第一幕", "点单", "客人刚坐下，兔女郎过来招呼。"], ["第二幕", "陪酒", "坐近一点，灯调暗一点。"], ["第三幕", "快打烊了", "店里客人都走了，只剩这一桌。"], ["最后一幕", "打烊后", "门锁上了，只剩你们两个。"]],
+    menu: [
+      [1, ["倒一杯酒，双手递过去", "倒一杯酒，自己先抿一口再递", "倒一杯酒，用嘴喂一口"]],
+      [1, ["叫一声「先生」，再眨一下眼", "坐到扶手上，叫一声「先生」", "贴着脖子，叫一声「先生」"]],
+      [2, ["喂一口水果或巧克力", "用手指喂巧克力，让客人舔干净", "用嘴喂一口"]],
+      [2, ["转一圈给客人看", "慢慢转一圈，停在背对客人的时候", "转一圈，摘掉身上一样配饰"]],
+      [3, ["贴着耳朵夸客人一句", "贴着耳朵说今晚想对他做什么", "贴着耳朵说，边说边做"]],
+      [3, ["帮客人整理一下领口", "解开客人一颗扣子", "把客人上衣的扣子一颗颗全解开"]],
+      [4, ["跳一小段舞，30 秒", "坐在客人腿上跳 30 秒", "贴着客人跳一段，客人的手不许动"]],
+      [5, ["坐到腿上一分钟", "面对面坐到腿上一分钟", "坐到腿上一分钟，客人的手可以动"]],
+      [6, ["亲一下客人的脸", "亲一下客人的脖子", "客人指哪里，就亲哪里"]],
+      [8, ["摘下兔耳朵，戴到客人头上", "让客人摘掉你身上一样东西", "换过来：客人服务兔女郎一分钟"]],
+    ],
+    ev: [["经理巡场", "马上停下，假装在认真点单"], ["换成慢歌了", "动作跟着音乐慢下来"], ["隔壁桌在看", "接下来只许用眼神"], ["客人掉了一个筹码", "兔女郎弯腰帮忙捡"]],
+    tw: [["其实她是这家店的老板娘", "现在换她拿筹码点单，客人来服务。"], ["客人其实是来暗访的新经理", "兔女郎得想办法让他打个好评。"], ["打烊后才发现，你们住同一栋楼", "一起走回去，到门口再决定进谁家。"]],
+    mine: "你写的会变成菜单上的「隐藏菜单」，3 个筹码，买了才知道是什么。",
+  },
+  boss: {
+    tab: "💼 秘书", title: "加班的办公室",
+    who: "老板 × 秘书。每一幕两个人各抽一张秘密任务，偷偷看，先完成的喊「成交」。任务一幕比一幕辣。",
+    props: "道具：衬衫、眼镜、领带、一份「文件」，一把椅子。",
+    warn: "这一场带上下级的权力感。戏里可以说「不」，说了「红灯」就一定停。",
+    acts: [["第一幕", "汇报工作", "门开着，只许说正事。"], ["第二幕", "关上门", "门锁了，百叶窗拉下来。"], ["第三幕", "下班后", "整栋楼只剩你们两个。"]],
+    sec: [
+      ["让老板亲口夸你今天好看", "汇报的时候故意站得很近", "让老板帮你捡起掉的笔", "让老板说出「这个方案不错」"],
+      ["不经允许坐到办公桌上", "把老板的领带拿到手里", "让老板帮你摘下眼镜", "坐到老板的椅子扶手上"],
+      ["让老板说出「今晚你说了算」", "用领带蒙住老板的眼睛", "让老板求你一次", "把老板按回椅子上坐好"],
+    ],
+    boss: [
+      ["让秘书念一份文件，念错一个字就重来", "叫她进来三次，每次都说没事", "让秘书倒杯水，再说「不是这杯」", "让秘书把头发放下来"],
+      ["让秘书站到你椅子后面帮你按肩", "让秘书亲口说「我愿意留下来加班」", "让秘书解开衬衫最上面一颗扣子", "让秘书坐到你腿上，听你口述一份文件"],
+      ["让秘书在你耳边说她今天一直在想什么", "把秘书抱到办公桌上", "让秘书不用手，把文件递给你", "让秘书自己说出想要什么"],
+    ],
+    ev: [["电话响了", "接起来，假装在谈一笔大生意"], ["打印机卡纸了", "两个人一起弯腰修"], ["保洁阿姨推车经过", "马上分开，装作在看文件"], ["老板临时要开视频会", "镜头外的事，镜头里不能露馅"]],
+    tw: [["秘书拿到了老板的把柄", "从现在起，她是老板。"], ["秘书其实是猎头派来挖人的", "开个价吧，看谁先心动。"], ["今天是秘书最后一天上班", "明天就离职了，今晚想说什么都可以。"]],
+    mine: "你写的会混进秘密任务里，谁抽到谁做。",
+  },
+  campus: {
+    tab: "🎒 学妹", title: "大学校园",
+    who: "大三学长 × 大二学妹，都是成年人。学妹先偷偷抽「她吃哪一套」，学长每回合三选一照着演，挑对了好感度翻倍。越大胆越心动，也越容易被人看见。",
+    props: "道具：卫衣、帆布包、一杯奶茶、一件外套。演学姐和学弟也可以。",
+    acts: [["第一幕", "图书馆", "安静，旁边都是人。"], ["第二幕", "校园里", "开始故意找机会单独见面。"], ["第三幕", "宿舍楼下", "路灯底下，谁都不想先走。"], ["最后一幕", "门禁前十分钟", "接下来自由发挥。"]],
+    types: [["🌸", "温柔型"], ["😜", "逗趣型"], ["😏", "霸道型"], ["🌙", "浪漫型"]],
+    cards: [
+      [
+        [["她趴在桌上睡着了，把你的外套轻轻披在她身上", 1], ["帮她把垂下来的头发别到耳后，说是怕挡住书", 1], ["她揉眼睛，你把台灯调暗一点，小声说「歇会儿」", 1]],
+        [["在她笔记上画个小人，写「看累了吗？看我」", 1], ["桌子底下用脚碰她的脚，她不许出声，也不许笑", 2], ["跟她比谁先笑，然后对着她做鬼脸", 2]],
+        [["直接坐她对面：「这个位置我占了，你也是」", 1], ["抽走她的笔：「先看我五秒，再还你」", 2], ["把她的椅子拉到你旁边：「坐这儿，我教你」", 2]],
+        [["在她笔记上写一句只有她看得懂的话，让她当面小声念出来", 1], ["把一首歌的歌词抄给她，最后一句空着让她填", 1], ["还书时在书里夹一张你画的她", 1]],
+      ],
+      [
+        [["下雨躲在屋檐下，只有一件外套，两个人一起披着", 1], ["她鞋带开了，你蹲下帮她系，系完不急着站起来", 2], ["操场散步，假装不小心碰到手，然后就不松开了", 2]],
+        [["看恐怖片，每到吓人的地方就趁机抱她一下", 2], ["石头剪刀布，输一次亲一下手背", 2], ["抢她一口冰淇淋：「这样算间接接吻」", 1]],
+        [["电影院最后一排，她的手放在哪，由你说了算", 3], ["社团活动室没人，锁门三分钟，只许亲，不许碰别的地方", 3], ["把她拉进楼梯拐角：「躲什么？我又不吃人」", 2]],
+        [["天台上看星星，说出你第一次注意到她的那一刻", 1], ["戴同一副耳机放一首歌，歌没放完不许看别处", 1], ["在她手心画一颗心，让她握住：「别弄丢了」", 1]],
+      ],
+      [
+        [["帮她整理衣领，手停在锁骨上，看她躲不躲", 2], ["把她搂进外套里，下巴抵在她头顶，一句话都不说", 2], ["她说「我该上去了」，你用一句话留住她", 1]],
+        [["跟她打赌：谁先移开眼睛，谁就亲对方一下", 2], ["假装要走，走三步突然回头：「忘了一样东西」，然后亲她", 3], ["用她的手机给自己拍一张，存成「男朋友」", 1]],
+        [["把她抵在楼下树影里，亲 10 秒，有人路过才许停", 3], ["握住她的手腕：「今晚不让你上楼了」", 2], ["她要说话，你用一个吻堵回去", 3]],
+        [["路灯下慢慢跳一支舞，没有音乐，你哼", 2], ["额头抵着额头数到十，谁先笑谁先亲", 2], ["告诉她今晚你最想记住的一件事", 1]],
+      ],
+    ],
+    flirt: [
+      ["把咬过的吸管递到他嘴边，看他喝不喝", "装作不小心，把头靠到他肩上 10 秒", "在他手心写一个字，让他猜"],
+      ["说冷，把手伸进他外套口袋，然后不拿出来", "凑到耳边说「你今天好像有点帅」，说完就跑", "把他的手拉到自己腰上：「扶好，我穿高跟鞋」"],
+      ["偷偷把他带进楼道，听到脚步声两个人都不许动", "踮脚在他耳边说「门禁还有十分钟」，然后看着他", "解开他外套一颗扣子：「借我暖一下」"],
+    ],
+    caught: [["图书馆管理员走过来，咳嗽了一声", "学长编个理由糊弄过去"], ["室友在楼下喊你的名字", "当着对方的面编个理由"], ["保安的手电筒照过来了", "两个人都得装作若无其事"], ["同班同学认出你们，过来打招呼", "介绍一下：「这位是……」"]],
+    ev: [["室友打电话问你几点回", "当着对方的面编个理由"], ["宿管阿姨在门口", "两个人假装不认识，走过去"], ["图书馆闭馆音乐响了", "只剩一首歌的时间"], ["突然下雨了", "找个地方躲，越近越好"]],
+    tw: [["学妹其实暗恋你一整年了", "她一直在装不认识。"], ["宿舍门已经关了", "两个人得想办法过今晚。"], ["换学妹来追", "学妹抽卡，学长打分，好感度清零重来。"]],
+    mine: "你写的会混进学长的三张选项里。",
+  },
+};
+const rnd = (seed) => () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const dots = (n, seed, w, h, col, rmax) => { const r = rnd(seed); let o = ""; for (let i = 0; i < n; i++) o += `<circle cx="${(r() * w).toFixed(0)}" cy="${(r() * h).toFixed(0)}" r="${(1 + r() * rmax).toFixed(1)}" fill="${col}" opacity="${(0.15 + r() * 0.35).toFixed(2)}"/>`; return o; };
+const winGrid = (x, y, cols, rows, w, h, gap, lit, seed, on, off) => { const r = rnd(seed); let o = ""; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) o += `<rect x="${x + i * (w + gap)}" y="${y + j * (h + gap)}" width="${w}" height="${h}" rx="1" fill="${r() < lit ? on : off}"/>`; return o; };
+const SVG = (inner, bg) => `<svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${inner}</svg>`;
+const ART = {
+  bunny: () => SVG(
+    dots(26, 7, 360, 90, "#ffcf7a", 4) +
+    `<g fill="none" stroke="#ff5c9a" stroke-width="3.5" stroke-linecap="round" filter="url(#rpGlow)"><path d="M150 74 C138 40 142 14 154 16 C166 18 168 46 164 74"/><path d="M178 74 C180 46 186 16 200 16 C212 18 206 46 190 76"/><path d="M146 78 Q171 96 196 78"/></g>` +
+    `<text x="250" y="40" font-size="17" font-weight="800" fill="none" stroke="#7ad7ff" stroke-width="1.4" filter="url(#rpGlow)" letter-spacing="3">营业中</text>` +
+    `<rect x="0" y="98" width="360" height="22" fill="#2a1219"/><rect x="0" y="96" width="360" height="3" fill="#a3123f"/>` +
+    `<g stroke="#f6e3ea" stroke-width="2" fill="rgba(255,255,255,.12)" stroke-linejoin="round"><path d="M262 58 L294 58 L278 78 Z"/><path d="M278 78 V94 M268 95 H288" fill="none"/></g><circle cx="281" cy="66" r="3.5" fill="#7cb342"/>` +
+    `<g stroke="#f6e3ea" stroke-width="2" fill="rgba(255,190,120,.35)"><rect x="70" y="70" width="16" height="25" rx="3"/></g><path d="M64 95 H92" stroke="#f6e3ea" stroke-width="2"/>`,
+    `<defs><linearGradient id="rpBg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1418"/><stop offset=".7" stop-color="#5a1730"/><stop offset="1" stop-color="#8f1238"/></linearGradient><filter id="rpGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="360" height="120" fill="url(#rpBg1)"/>`),
+  boss: () => SVG(
+    `<rect x="40" y="10" width="200" height="84" rx="4" fill="#0f1a2e" stroke="#8aa2bd" stroke-width="3"/><path d="M140 10 V94 M40 52 H240" stroke="#8aa2bd" stroke-width="2"/>` +
+    `<circle cx="210" cy="28" r="9" fill="#fdf3c4"/><circle cx="214" cy="25" r="8" fill="#0f1a2e"/>` +
+    `<g fill="#22324d"><rect x="46" y="58" width="22" height="36"/><rect x="72" y="44" width="18" height="50"/><rect x="94" y="62" width="26" height="32"/><rect x="146" y="50" width="20" height="44"/><rect x="170" y="66" width="30" height="28"/><rect x="204" y="56" width="30" height="38"/></g>` +
+    winGrid(49, 62, 3, 5, 4, 3, 3, 0.35, 3, "#ffd86b", "#2b3d5c") + winGrid(75, 48, 2, 7, 4, 3, 3, 0.4, 5, "#ffd86b", "#2b3d5c") + winGrid(207, 60, 4, 5, 4, 3, 3, 0.3, 9, "#ffd86b", "#2b3d5c") +
+    `<rect x="0" y="96" width="360" height="24" fill="#3a2a22"/><rect x="0" y="94" width="360" height="4" fill="#5a4234"/>` +
+    `<path d="M276 94 L300 94 L292 84 L284 84 Z" fill="#c9a227"/><path d="M288 84 L300 50 L322 40" stroke="#c9a227" stroke-width="3" fill="none"/><path d="M314 36 L334 46 L322 52 Z" fill="#c9a227"/><path d="M322 50 L300 94 L346 94 Z" fill="#ffd86b" opacity=".45"/>` +
+    `<rect x="250" y="86" width="20" height="8" rx="1" fill="#f4f4f4"/><rect x="252" y="82" width="20" height="5" rx="1" fill="#e9e9e9"/>`,
+    `<defs><linearGradient id="rpBg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17233a"/><stop offset="1" stop-color="#3b5378"/></linearGradient></defs><rect width="360" height="120" fill="url(#rpBg2)"/>`),
+  campus: (t) => [
+    SVG(`<g>${[0, 1, 2].map((r) => [...Array(14)].map((_, i) => `<rect x="${12 + i * 8}" y="${14 + r * 26}" width="6" height="${18 + (i * 7 + r * 3) % 5}" fill="${["#c0504d", "#4f81bd", "#9bbb59", "#8064a2", "#f2c14e", "#4bacc6"][(i + r * 2) % 6]}" opacity=".85"/>`).join("")).join("")}<rect x="8" y="34" width="120" height="3" fill="#7a5a3a"/><rect x="8" y="60" width="120" height="3" fill="#7a5a3a"/><rect x="8" y="86" width="120" height="3" fill="#7a5a3a"/></g>` +
+      `<rect x="0" y="92" width="360" height="28" fill="#8a6440"/><rect x="0" y="90" width="360" height="4" fill="#a57a50"/>` +
+      `<path d="M210 90 L250 90 L260 40 L200 40 Z" fill="#fff2b8" opacity=".35"/><path d="M212 44 Q230 22 248 44 Z" fill="#2e7d4f"/><path d="M230 44 V86 M220 88 H240" stroke="#c9a227" stroke-width="3"/>` +
+      `<rect x="270" y="80" width="40" height="10" rx="1" fill="#f6f1e6"/><path d="M276 84 H302" stroke="#d4336a" stroke-width="1.5"/><path d="M300 74 c-3 -4 -9 -1 -5 3 l5 4 l5 -4 c4 -4 -2 -7 -5 -3z" fill="#d4336a"/>` +
+      `<rect x="160" y="72" width="16" height="18" rx="3" fill="#f6e3ea"/><path d="M170 72 L176 58" stroke="#f6e3ea" stroke-width="2"/>`,
+      `<rect width="360" height="120" fill="#f1dfc6"/>`),
+    SVG(dots(0, 1, 1, 1, "#fff", 1) + (() => { const r = rnd(11); let o = ""; for (let i = 0; i < 60; i++) { const x = r() * 360, y = r() * 100; o += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} l-4 10" stroke="#cfd8ff" stroke-width="1.2" opacity=".5"/>`; } return o; })() +
+      `<path d="M60 100 V30" stroke="#2a2a3a" stroke-width="4"/><path d="M50 30 H70 L66 22 H54 Z" fill="#2a2a3a"/><circle cx="60" cy="34" r="22" fill="#ffe08a" opacity=".25"/><circle cx="60" cy="33" r="5" fill="#ffe9a8"/>` +
+      `<path d="M190 60 Q230 22 270 60 Z" fill="#d4336a"/><path d="M190 60 Q200 54 210 60 Q220 54 230 60 Q240 54 250 60 Q260 54 270 60" fill="#a82050"/><path d="M230 60 V96 q0 6 -6 6" stroke="#2a2a3a" stroke-width="3" fill="none"/>` +
+      `<rect x="0" y="100" width="360" height="20" fill="#2e3458"/><ellipse cx="230" cy="108" rx="44" ry="4" fill="#d4336a" opacity=".3"/><ellipse cx="60" cy="108" rx="24" ry="3" fill="#ffe08a" opacity=".3"/>`,
+      `<defs><linearGradient id="rpBg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f6b"/><stop offset="1" stop-color="#6a4fa3"/></linearGradient></defs><rect width="360" height="120" fill="url(#rpBg3)"/>`),
+    SVG(dots(18, 4, 360, 50, "#fff", 1.2) + `<circle cx="310" cy="24" r="12" fill="#fdf3c4"/>` +
+      `<rect x="120" y="22" width="150" height="80" fill="#2b2550"/>` + winGrid(128, 30, 9, 5, 10, 8, 5.6, 0.45, 21, "#ffd86b", "#3d3670") +
+      `<rect x="186" y="80" width="20" height="22" fill="#ffd86b" opacity=".8"/>` +
+      `<path d="M50 102 V60" stroke="#3a2a22" stroke-width="5"/><circle cx="50" cy="48" r="24" fill="#1f3b2d"/><circle cx="34" cy="58" r="16" fill="#1f3b2d"/><circle cx="66" cy="60" r="16" fill="#1f3b2d"/>` +
+      `<path d="M96 102 V52" stroke="#2a2a3a" stroke-width="3"/><circle cx="96" cy="52" r="18" fill="#ffe08a" opacity=".22"/><circle cx="96" cy="52" r="4" fill="#ffe9a8"/>` +
+      `<rect x="0" y="102" width="360" height="18" fill="#1a1838"/><path d="M150 64 c-4 -5 -11 -1 -6 4 l6 5 l6 -5 c5 -5 -2 -9 -6 -4z" fill="#ff7aa8" opacity=".8"/>`,
+      `<defs><linearGradient id="rpBg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2347"/><stop offset="1" stop-color="#4a3a7a"/></linearGradient></defs><rect width="360" height="120" fill="url(#rpBg4)"/>`),
+    SVG(dots(24, 8, 360, 60, "#fff", 1.4) + `<circle cx="300" cy="26" r="14" fill="#fdf3c4"/>` +
+      `<rect x="120" y="22" width="150" height="80" fill="#241f45"/>` + winGrid(128, 30, 9, 5, 10, 8, 5.6, 0, 1, "#ffd86b", "#332d60") + `<rect x="203" y="44" width="10" height="8" fill="#ff8fb8"/>` +
+      `<rect x="186" y="80" width="20" height="22" fill="#ffd86b" opacity=".5"/>` +
+      [[60, 50, 1], [86, 34, .8], [236, 58, .7], [320, 70, 1.1]].map(([x, y, k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 0 c-4 -5 -11 -1 -6 4 l6 5 l6 -5 c5 -5 -2 -9 -6 -4z" fill="#ff7aa8" opacity=".85"/>`).join("") +
+      `<rect x="0" y="102" width="360" height="18" fill="#17152f"/>`,
+      `<defs><linearGradient id="rpBg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1d3d"/><stop offset="1" stop-color="#5a3a7a"/></linearGradient></defs><rect width="360" height="120" fill="url(#rpBg5)"/>`),
+  ][t],
+};
+const setArt = (k, t) => { const el = q(`.rp-s[data-k=${k}] .rp-art`); if (el && el.dataset.t !== String(t)) { el.dataset.t = t; el.innerHTML = ART[k](t); } };
+const order = ["bunny", "boss", "campus"];
+const MINE = { bunny: [], boss: [], campus: [] }; // 偷偷写的卡，只在这次浏览里
+const wcHTML = (k) => `<details class="wc"><summary>✍️ 偷偷写一张卡</summary><p>写一件你想让对方做、或者想一起试的事。${esc(S[k].mine)}写完点「混进去」，再把手机给对方写。抽到的时候不会说是谁写的。</p><textarea maxlength="60" rows="2" aria-label="写一张卡"></textarea><div class="wc-r"><button type="button" class="tg-btn" data-wc="${k}">混进去</button><span class="wc-n" aria-live="polite">还没有人写</span></div></details>`;
+q(".rp-tabs").innerHTML = order.map((k, i) => `<button type="button" class="btn${i ? "" : " on"}" role="tab" aria-selected="${!i}" data-t="${k}">${S[k].tab}</button>`).join("");
+q(".rp-scenes").innerHTML = order.map((k, i) => `<div class="rp-s" data-k="${k}" role="tabpanel"${i ? " hidden" : ""}><div class="rp-art"></div><div class="rp-hd"><b>${esc(S[k].title)}</b><p>${esc(S[k].who)}</p><p>${esc(S[k].props)}</p></div><div class="rp-bd"></div>${wcHTML(k)}</div>`).join("");
+const st = {};
+const bd = (k) => q(`.rp-s[data-k=${k}] .rp-bd`);
+const actLine = (k, i) => { const a = S[k].acts[i]; return `<p class="rp-act"><b>${a[0]}：${esc(a[1])}</b>${esc(a[2])}${HEAT[i] ? `<span class="heat" aria-label="热度 ${i + 1} 档">${HEAT[i]}</span>` : ""}</p>`; };
+const tail = (k) => `<div class="rp-out"></div><button type="button" class="rp-ev" data-ev="${k}">🚨 突发事件</button><button type="button" class="rp-re" data-re="${k}">重新开始这一场</button>`;
+const out = (k, html) => { bd(k).querySelector(".rp-out").innerHTML = html; };
+const twist = (k) => { const t = pick(S[k].tw); return card("tw", "🔄", "反转卡", t[0], t[1]); };
+const takeMine = (k, chance) => (MINE[k].length && Math.random() < chance ? MINE[k].splice(Math.floor(Math.random() * MINE[k].length), 1)[0] : null);
+
+function bunny(fresh) {
+  if (fresh) st.bunny = { chips: 10, sp: null, last: null };
+  const s = st.bunny, spent = 10 - s.chips, act = s.chips === 0 ? 3 : spent >= 7 ? 2 : spent >= 4 ? 1 : 0;
+  s.act = act;
+  if (!s.sp || fresh) s.sp = pick(S.bunny.menu.slice(2, 9), s.sp);
+  const price = (m) => (m === s.sp ? Math.ceil(m[0] / 2) : m[0]);
+  const items = S.bunny.menu.map((m, i) => `<button type="button" data-buy="${i}" class="${m === s.sp ? "sp" : ""}"${price(m) > s.chips ? " disabled" : ""}>${esc(m[1][act])}<span>${price(m)}</span></button>`)
+    .concat(MINE.bunny.map((t, i) => `<button type="button" class="my" data-mine="${i}"${3 > s.chips ? " disabled" : ""}>？？？ 隐藏菜单<span>3</span></button>`));
+  bd("bunny").innerHTML = actLine("bunny", act) +
+    `<div class="rp-chips">${Array.from({ length: 10 }, (_, i) => `<i class="${i < s.chips ? "" : "off"}"></i>`).join("")}<span>还剩 ${s.chips} 个筹码</span></div>` +
+    (s.chips ? `<div class="rp-menu">${items.join("")}</div>` : "") + tail("bunny");
+  if (s.chips === 0) out("bunny", (s.last ? card(s.last.my ? "my" : "", s.last.my ? "🤫" : "🐰", s.last.my ? "隐藏菜单 · 你们其中一个写的" : "最后一单", s.last.text, "") : "") + card("", "🌙", "打烊了", "筹码花完了", "最后一幕不用筹码，想怎么演就怎么演。") + twist("bunny"));
+  else if (s.last) out("bunny", card(s.last.my ? "my" : "", s.last.my ? "🤫" : "🐰", `${s.last.my ? "隐藏菜单 · 你们其中一个写的" : "成交"} · ${s.last.p} 个筹码`, s.last.text, "兔女郎不想做可以拒单。") + `<div class="rp-row"><button type="button" class="tg-btn" data-refund>兔女郎拒单，退回筹码</button></div>`);
+}
+function boss(fresh) {
+  if (fresh) st.boss = { act: 0, sec: null, boss: null, w: { sec: 0, boss: 0 }, done: false };
+  const s = st.boss;
+  const slot = (who, name) => `<div class="rp-m"><b>${name}的任务</b>${s[who] ? `<p class="hid" data-hide="${who}">已抽好，别给对方看</p><button type="button" class="tg-btn" data-peek="${who}">看一眼（3 秒）</button>` : `<button type="button" class="tg-btn" data-draw="${who}">抽一张</button>`}</div>`;
+  bd("boss").innerHTML = `<p class="rp-warn">${esc(S.boss.warn)}</p>` + actLine("boss", s.act) +
+    `<p class="rp-act">比分　秘书 <b>${s.w.sec}</b> : <b>${s.w.boss}</b> 老板</p>` +
+    (s.done ? "" : `<div class="rp-miss">${slot("sec", "秘书")}${slot("boss", "老板")}</div>` + (s.sec && s.boss ? `<div class="rp-row"><button type="button" class="tg-btn" data-win="sec">秘书先完成</button><button type="button" class="tg-btn" data-win="boss">老板先完成</button></div>` : "")) + tail("boss");
+  if (s.done) { const w = s.w.sec > s.w.boss ? "秘书" : "老板"; out("boss", card("", "🏆", "三幕演完", `${w}赢了，${Math.max(s.w.sec, s.w.boss)} : ${Math.min(s.w.sec, s.w.boss)}`, `今晚怎么收尾，${w}说了算。`) + twist("boss")); }
+}
+function campus(fresh) {
+  const C = S.campus;
+  if (fresh) st.campus = { fav: 0, type: null, opts: null, cur: null, scored: true, eyes: 0, turn: 0, flirt: null, caught: null, guess: false, guessed: null };
+  const s = st.campus, act = s.fav >= 100 ? 3 : s.fav >= 80 ? 2 : s.fav >= 40 ? 1 : 0;
+  setArt("campus", act);
+  const tp = (i) => `${C.types[i][0]} ${C.types[i][1]}`;
+  let main = "";
+  if (s.type === null) main = `<div class="rp-row"><button type="button" class="tg-big" data-ctype>学妹先偷偷抽一张「我吃哪一套」</button></div><p class="rp-act">四种：温柔、逗趣、霸道、浪漫。只给学妹看，学长要边演边猜。</p>`;
+  else if (s.fav < 100) {
+    main = `<div class="rp-fav"><span>学妹的好感度</span><b>${s.fav} / 100</b></div><div class="rp-bar"><i style="width:${s.fav}%"></i></div>` +
+      `<p class="rp-eyes">旁人注意 ${"👀".repeat(s.eyes)}${"○".repeat(Math.max(0, 5 - s.eyes))}<small>满 5 个就会被撞见</small></p>` +
+      (s.caught ? "" : s.flirt ? "" : s.opts ? `<p class="rp-act"><b>学长挑一张演</b>越大胆越心动，👀 也越多。</p><div class="rp-opts">${s.opts.map((o, i) => `<button type="button" data-opt="${i}"${o.my ? ' class="my"' : ""}><span class="t">${o.my ? "🤫 神秘卡" : tp(o.t)}</span>${esc(o.x)}<span class="r">${"👀".repeat(o.r)}</span></button>`).join("")}</div>` :
+        `<div class="rp-row"><button type="button" class="tg-big" data-chat${s.scored ? "" : " disabled"}>学长抽三张，挑一张</button></div>`) +
+      (!s.guess && s.turn >= 1 && !s.caught && !s.flirt ? `<div class="rp-row"><button type="button" class="tg-btn" data-guess>猜她吃哪一套（只能猜一次：猜中 +30，猜错 -20）</button></div>` : "") +
+      (s.guess === "open" ? `<div class="rp-row">${C.types.map((x, i) => `<button type="button" class="tg-btn" data-gt="${i}">${tp(i)}</button>`).join("")}</div>` : "");
+  }
+  bd("campus").innerHTML = actLine("campus", act) + main + tail("campus");
+  let o = "";
+  if (s.fav >= 100) o = card("tw", C.types[s.type][0], "揭晓", `她吃的是：${C.types[s.type][1]}`, s.guessed === true ? "学长中途就猜中了。" : s.guessed === false ? "学长猜错过一次，最后还是追到了。" : "学长没猜，全靠演技。") + card("", "💗", "好感度满了", "门禁前十分钟", "接下来自由发挥。") + twist("campus");
+  else if (s.caught) o = card("ev", "🔦", "被撞见了", s.caught[0], s.caught[1]) + `<div class="rp-row"><button type="button" class="tg-btn" data-cg="ok">糊弄过去了（👀 清零）</button><button type="button" class="tg-btn" data-cg="no">没糊弄过去（-20）</button></div>`;
+  else if (s.flirt) o = card("my", "💋", "轮到学妹反撩", s.flirt, "学长不许躲。") + `<div class="rp-row"><button type="button" class="tg-btn" data-fl>做到了，学长心动 +10</button></div>`;
+  else if (s.cur) o = card(s.cur.my ? "my" : "", s.cur.my ? "🤫" : C.types[s.cur.t][0], s.cur.my ? "神秘卡 · 你们其中一个写的" : `${C.types[s.cur.t][1]} · ${"👀".repeat(s.cur.r)}`, s.cur.x, s.scored ? "" : "演完让学妹打分。") + (s.scored ? "" : `<div class="rp-row"><button type="button" class="tg-btn" data-sc="20">心动 +20</button><button type="button" class="tg-btn" data-sc="10">还行 +10</button><button type="button" class="tg-btn" data-sc="-10">好尬 -10</button></div>`);
+  if (s.guessMsg) { o = card(s.guessMsg[0] ? "tw" : "ev", s.guessMsg[0] ? "🎯" : "❌", "猜", s.guessMsg[1], "") + o; s.guessMsg = null; }
+  if (o) out("campus", o);
+}
+
+const R = { bunny, boss, campus };
+setArt("bunny", 0); setArt("boss", 0);
+order.forEach((k) => R[k](true));
+q(".rp-go").addEventListener("click", () => { q(".rp-start").hidden = true; q(".rp-play").hidden = false; q(".rp-tabs .on").focus(); });
+root.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset;
+  if (d.t) { root.querySelectorAll("[data-t]").forEach((b) => { const on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); root.querySelectorAll(".rp-s").forEach((p) => { p.hidden = p.dataset.k !== d.t; }); return; }
+  if (d.wc) { const k = d.wc, box = t.closest(".wc"), ta = box.querySelector("textarea"), v = ta.value.trim(); if (!v) { ta.focus(); return; } MINE[k].push(v); ta.value = ""; box.querySelector(".wc-n").textContent = `已混进 ${MINE[k].length} 张，换对方写`; if (k === "bunny") bunny(); return; }
+  if (d.re) { R[d.re](true); return; }
+  if (d.ev) { const k = d.ev, ev = pick([...S[k].ev, ...EV_ALL], st[k].ev); st[k].ev = ev; const o = bd(k).querySelector(".rp-out"); o.insertAdjacentHTML("afterbegin", card("ev", "🚨", "突发事件", ev[0], ev[1])); const all = o.querySelectorAll(".rp-card.ev"); if (all.length > 1) all[1].remove(); return; }
+  if (d.buy) { const s = st.bunny, m = S.bunny.menu[+d.buy], p = m === s.sp ? Math.ceil(m[0] / 2) : m[0]; if (p > s.chips) return; s.last = { text: m[1][s.act], p }; s.chips -= p; s.sp = pick(S.bunny.menu.slice(2, 9), s.sp); bunny(); return; }
+  if (d.mine) { const s = st.bunny; if (s.chips < 3) return; const text = MINE.bunny.splice(+d.mine, 1)[0]; s.last = { text, p: 3, my: true }; s.chips -= 3; bunny(); return; }
+  if (d.refund !== undefined) { const s = st.bunny; if (s.last) { s.chips += s.last.p; if (s.last.my) MINE.bunny.push(s.last.text); s.last = null; } bunny(); return; }
+  if (d.draw) { const s = st.boss, w = d.draw, m = takeMine("boss", 0.5); s[w] = m ? "🤫 " + m : pick(S.boss[w][s.act], s[w + "Last"]); s[w + "Last"] = s[w]; boss(); const b = bd("boss").querySelector(`[data-peek=${w}]`); if (b) b.click(); return; }
+  if (d.peek) { const s = st.boss, h = bd("boss").querySelector(`[data-hide=${d.peek}]`); h.classList.remove("hid"); h.textContent = s[d.peek]; t.disabled = true; setTimeout(() => { if (!h.isConnected) return; h.classList.add("hid"); h.textContent = "已抽好，别给对方看"; t.disabled = false; }, 3000); return; }
+  if (d.win) { const s = st.boss; s.w[d.win]++; s.sec = s.boss = null; if (s.act < 2) s.act++; else s.done = true; boss(); return; }
+  if (d.ctype !== undefined) { const s = st.campus; s.type = Math.floor(Math.random() * 4); campus(); out("campus", `<div class="rp-card my"><span class="e">🤫</span><span><span class="k">只给学妹看 · 3 秒后藏起来</span><b class="ctype">${S.campus.types[s.type].join(" ")}</b></span></div>`); setTimeout(() => { const c = bd("campus").querySelector(".ctype"); if (c) c.closest(".rp-card").remove(); }, 3000); return; }
+  if (d.chat !== undefined) { const s = st.campus, C = S.campus, act = s.fav >= 80 ? 2 : s.fav >= 40 ? 1 : 0; const ts = [0, 1, 2, 3].sort(() => Math.random() - 0.5).slice(0, 3); s.opts = ts.map((t) => { const c = pick(C.cards[act][t]); return { t, x: c[0], r: c[1] }; }); const m = takeMine("campus", 0.4); if (m) s.opts[2] = { t: -1, x: m, r: 2, my: true }; s.cur = null; campus(); return; }
+  if (d.opt !== undefined) { const s = st.campus; s.cur = s.opts[+d.opt]; s.opts = null; s.scored = false; campus(); return; }
+  if (d.sc) { const s = st.campus; let v = +d.sc; if (v > 0 && s.cur.t === s.type) v *= 2; s.fav = Math.max(0, Math.min(100, s.fav + v)); s.eyes += s.cur.r; s.scored = true; s.turn++; if (s.fav < 100) { if (s.eyes >= 5) s.caught = pick(S.campus.caught); if (s.turn % 3 === 0) s.flirt = pick(S.campus.flirt[s.fav >= 80 ? 2 : s.fav >= 40 ? 1 : 0]); } /* 被撞见先处理，反撩接在后面 */ s.cur = null; campus(); return; }
+  if (d.cg) { const s = st.campus; if (d.cg === "no") s.fav = Math.max(0, s.fav - 20); s.eyes = 0; s.caught = null; campus(); return; }
+  if (d.fl !== undefined) { const s = st.campus; s.fav = Math.min(100, s.fav + 10); s.flirt = null; campus(); return; }
+  if (d.guess !== undefined) { st.campus.guess = "open"; campus(); return; }
+  if (d.gt) { const s = st.campus, ok = +d.gt === s.type; s.guess = true; s.guessed = ok; s.fav = Math.max(0, Math.min(100, s.fav + (ok ? 30 : -20))); s.guessMsg = [ok, ok ? `猜中了！她就是${S.campus.types[s.type][1]}，+30` : "猜错了，-20。接着演，看她的反应再说。"]; campus(); return; }
+});
 }
 </script>
 <script>
