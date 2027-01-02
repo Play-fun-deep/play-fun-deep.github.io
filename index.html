@@ -327,6 +327,10 @@ footer{padding:0 0 50px;font-size:14px;color:var(--sub)}
 .rp-warn{font-size:13px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:6px 10px;margin:0 0 10px}
 .rp-art{border-radius:22px 22px 0 0;overflow:hidden;line-height:0;aspect-ratio:3/1}.rp-art svg{width:100%;height:100%;display:block}
 .rp-art+.rp-hd{border-radius:0}
+.rp-say{background:var(--blush);border-radius:16px;padding:10px 14px;margin:0 0 12px;display:grid;gap:4px}
+.rp-say p{margin:0;font-size:15px;line-height:1.5}.rp-say b{font-size:12px;color:var(--sub);margin-right:6px;font-weight:700}
+.rp-say .tg-btn{justify-self:start;min-height:34px;font-size:13px;padding:0 12px;margin-top:2px}
+.rp-line{margin:8px 2px 0;font-size:15px;color:var(--ink)}
 .rp-eyes{font-size:14px;color:var(--sub);margin:6px 0 8px;letter-spacing:1px}.rp-eyes small{margin-left:8px;letter-spacing:0;font-size:12px}
 .rp-opts{display:grid;gap:8px}
 .rp-opts button{position:relative;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;padding:10px 12px 10px;cursor:pointer}
@@ -615,7 +619,7 @@ html:not(.ok18) body{padding:0}
     </div>
     <div class="box" style="margin-top:16px">
       <h3>清单之夜：两个人各自偷偷勾</h3>
-      <p>一份 37 项的清单，每项选「想试 / 也许 / 不要」。最后只显示两个人都愿意的，一个人想、另一个不想的谁也看不到。在一起就一台手机轮流填；不在一起就各填各的，互相发一串结果码。不上传、不存记录。</p>
+      <p>一份 26 项的「今晚的菜单」，想要的点「点这个」，拿不准的点「再看看」。最后只上两个人都点了的，一个人想、另一个不想的谁也看不到。在一起就一台手机轮流填；不在一起就各填各的，互相发一串结果码。深夜俱乐部的皮，不上传、不存记录。</p>
       <p class="note">清单是单独一页，可以只把那一页发给对方，不用让 TA 看到这个网站。</p>
       <a class="btn on" href="list.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 22px;font-size:16px">📝 打开清单之夜</a>
     </div>
@@ -2221,6 +2225,21 @@ const S = {
     ],
     ev: [["经理巡场", "马上停下，假装在认真点单"], ["换成慢歌了", "动作跟着音乐慢下来"], ["隔壁桌在看", "接下来只许用眼神"], ["客人掉了一个筹码", "兔女郎弯腰帮忙捡"]],
     tw: [["其实她是这家店的老板娘", "现在换她拿筹码点单，客人来服务。"], ["客人其实是来暗访的新经理", "兔女郎得想办法让他打个好评。"], ["打烊后才发现，你们住同一栋楼", "一起走回去，到门口再决定进谁家。"]],
+    say: {
+      act: [
+        [["先生第一次来吧？今晚我负责您这桌。", "想喝点什么？酒单在这儿，我也在这儿。", "今晚有特价哦，要不要看看？"],
+         ["你们这儿，最贵的是什么？", "我就要你陪，别人都不要。", "你叫什么名字？下次我还点你。"]],
+        [["坐近一点，音乐太吵，我听不清。", "这杯我替您喝一口，您不介意吧？", "您一直盯着我的耳朵看，喜欢吗？"],
+         ["你们老板知道你这么撩客人吗？", "再坐近一点，这是命令。", "今晚换的筹码，都是为你换的。"]],
+        [["我们快关门了，您还不走吗？", "别的客人都走了……您是在等我吗？", "最后一单了，想好点什么了吗？"],
+         ["筹码都给你，今晚别走了。", "你下班以后，还接不接私单？", "最后一单，我点你。"]],
+        [["现在我下班了，不用叫我服务员了。", "门锁了，今晚谁说了算，我们重新算。"],
+         ["下班了，那我现在可以不守规矩了吧？", "今晚不用筹码了，你开个价。"]],
+      ],
+      buy: ["这个要加钱的……不过您的话，可以先欠着。", "先生好眼光，这是我们的招牌。", "点这个的客人，都会再来第二次。", "您确定？点了可不许退哦。"],
+      no: ["这个不行哦，换一个吧。", "这个今晚售罄了，先生。", "这个呀……等您再熟一点。"],
+      low: ["先生，您的筹码不够了呢，要不……用别的付？", "只剩这么点了，要省着花哦。"],
+    },
     mine: "你写的会变成菜单上的「隐藏菜单」，3 个筹码，买了才知道是什么。",
   },
   boss: {
@@ -2351,11 +2370,16 @@ function bunny(fresh) {
   const price = (m) => (m === s.sp ? Math.ceil(m[0] / 2) : m[0]);
   const items = S.bunny.menu.map((m, i) => `<button type="button" data-buy="${i}" class="${m === s.sp ? "sp" : ""}"${price(m) > s.chips ? " disabled" : ""}>${esc(m[1][act])}<span>${price(m)}</span></button>`)
     .concat(MINE.bunny.map((t, i) => `<button type="button" class="my" data-mine="${i}"${3 > s.chips ? " disabled" : ""}>？？？ 隐藏菜单<span>3</span></button>`));
-  bd("bunny").innerHTML = actLine("bunny", act) +
+  const Y = S.bunny.say;
+  if (!s.say || s.say.act !== act) s.say = { act, b: pick(Y.act[act][0]), c: pick(Y.act[act][1]) };
+  const say = `<div class="rp-say"><p><b>🐰 兔女郎</b>「${esc(s.say.b)}」</p><p><b>🎩 客人</b>「${esc(s.say.c)}」</p><button type="button" class="tg-btn" data-say>换一句</button></div>`;
+  const line = (t) => `<p class="rp-line">🐰「${esc(t)}」</p>`;
+  bd("bunny").innerHTML = actLine("bunny", act) + say +
     `<div class="rp-chips">${Array.from({ length: 10 }, (_, i) => `<i class="${i < s.chips ? "" : "off"}"></i>`).join("")}<span>还剩 ${s.chips} 个筹码</span></div>` +
     (s.chips ? `<div class="rp-menu">${items.join("")}</div>` : "") + tail("bunny");
   if (s.chips === 0) out("bunny", (s.last ? card(s.last.my ? "my" : "", s.last.my ? "🤫" : "🐰", s.last.my ? "隐藏菜单 · 你们其中一个写的" : "最后一单", s.last.text, "") : "") + card("", "🌙", "打烊了", "筹码花完了", "最后一幕不用筹码，想怎么演就怎么演。") + twist("bunny"));
-  else if (s.last) out("bunny", card(s.last.my ? "my" : "", s.last.my ? "🤫" : "🐰", `${s.last.my ? "隐藏菜单 · 你们其中一个写的" : "成交"} · ${s.last.p} 个筹码`, s.last.text, "兔女郎不想做可以拒单。") + `<div class="rp-row"><button type="button" class="tg-btn" data-refund>兔女郎拒单，退回筹码</button></div>`);
+  else if (s.last) out("bunny", card(s.last.my ? "my" : "", s.last.my ? "🤫" : "🐰", `${s.last.my ? "隐藏菜单 · 你们其中一个写的" : "成交"} · ${s.last.p} 个筹码`, s.last.text, "兔女郎不想做可以拒单。") + line(s.last.say) + (s.chips <= 2 ? line(s.low) : "") + `<div class="rp-row"><button type="button" class="tg-btn" data-refund>兔女郎拒单，退回筹码</button></div>`);
+  else if (s.no) out("bunny", line(s.no));
 }
 function boss(fresh) {
   if (fresh) st.boss = { act: 0, sec: null, boss: null, w: { sec: 0, boss: 0 }, done: false };
@@ -2403,9 +2427,10 @@ root.addEventListener("click", (e) => {
   if (d.wc) { const k = d.wc, box = t.closest(".wc"), ta = box.querySelector("textarea"), v = ta.value.trim(); if (!v) { ta.focus(); return; } MINE[k].push(v); ta.value = ""; box.querySelector(".wc-n").textContent = `已混进 ${MINE[k].length} 张，换对方写`; if (k === "bunny") bunny(); return; }
   if (d.re) { R[d.re](true); return; }
   if (d.ev) { const k = d.ev, ev = pick([...S[k].ev, ...EV_ALL], st[k].ev); st[k].ev = ev; const o = bd(k).querySelector(".rp-out"); o.insertAdjacentHTML("afterbegin", card("ev", "🚨", "突发事件", ev[0], ev[1])); const all = o.querySelectorAll(".rp-card.ev"); if (all.length > 1) all[1].remove(); return; }
-  if (d.buy) { const s = st.bunny, m = S.bunny.menu[+d.buy], p = m === s.sp ? Math.ceil(m[0] / 2) : m[0]; if (p > s.chips) return; s.last = { text: m[1][s.act], p }; s.chips -= p; s.sp = pick(S.bunny.menu.slice(2, 9), s.sp); bunny(); return; }
-  if (d.mine) { const s = st.bunny; if (s.chips < 3) return; const text = MINE.bunny.splice(+d.mine, 1)[0]; s.last = { text, p: 3, my: true }; s.chips -= 3; bunny(); return; }
-  if (d.refund !== undefined) { const s = st.bunny; if (s.last) { s.chips += s.last.p; if (s.last.my) MINE.bunny.push(s.last.text); s.last = null; } bunny(); return; }
+  if (d.buy) { const s = st.bunny, m = S.bunny.menu[+d.buy], p = m === s.sp ? Math.ceil(m[0] / 2) : m[0]; if (p > s.chips) return; s.last = { text: m[1][s.act], p, say: pick(S.bunny.say.buy) }; s.no = null; s.chips -= p; s.low = pick(S.bunny.say.low); s.sp = pick(S.bunny.menu.slice(2, 9), s.sp); bunny(); return; }
+  if (d.mine) { const s = st.bunny; if (s.chips < 3) return; const text = MINE.bunny.splice(+d.mine, 1)[0]; s.last = { text, p: 3, my: true, say: pick(S.bunny.say.buy) }; s.no = null; s.chips -= 3; s.low = pick(S.bunny.say.low); bunny(); return; }
+  if (d.say !== undefined) { const s = st.bunny, Y = S.bunny.say.act[s.act]; s.say = { act: s.act, b: pick(Y[0], s.say.b), c: pick(Y[1], s.say.c) }; bunny(); return; }
+  if (d.refund !== undefined) { const s = st.bunny; if (s.last) { s.chips += s.last.p; if (s.last.my) MINE.bunny.push(s.last.text); s.last = null; s.no = pick(S.bunny.say.no); } bunny(); return; }
   if (d.draw) { const s = st.boss, w = d.draw, m = takeMine("boss", 0.5); s[w] = m ? "🤫 " + m : pick(S.boss[w][s.act], s[w + "Last"]); s[w + "Last"] = s[w]; boss(); const b = bd("boss").querySelector(`[data-peek=${w}]`); if (b) b.click(); return; }
   if (d.peek) { const s = st.boss, h = bd("boss").querySelector(`[data-hide=${d.peek}]`); h.classList.remove("hid"); h.textContent = s[d.peek]; t.disabled = true; setTimeout(() => { if (!h.isConnected) return; h.classList.add("hid"); h.textContent = "已抽好，别给对方看"; t.disabled = false; }, 3000); return; }
   if (d.win) { const s = st.boss; s.w[d.win]++; s.sec = s.boss = null; if (s.act < 2) s.act++; else s.done = true; boss(); return; }

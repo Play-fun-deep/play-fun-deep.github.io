@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>清单之夜</title>
+<title>清单之夜 · 深夜俱乐部</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f5,#17121a);--panel:light-dark(#fff,#221a24);--ink:light-dark(#2d2724,#f3e9ee);--sub:light-dark(#74606a,#bba9b3);--line:light-dark(#eadcd9,#3a2c38);--chip:light-dark(#f6ecea,#2c2230);--rose:#d4336a;--plum:#43192f;--blush:light-dark(#fdf0ee,#24181e);--ok:#2f7d6b;--may:#b7791f;--no:light-dark(#8a7f86,#9a8e96)}
+:root{color-scheme:dark;--bg:#170f14;--panel:#24161d;--ink:#f8e9ef;--sub:#c6a9b6;--line:#43283a;--chip:#2f1b25;--rose:#e0306e;--plum:#43192f;--blush:#2d1620;--ok:#2f9d84;--may:#c98a2a;--no:#6f6168}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:620px;margin:0 auto;padding:22px 16px 60px}
@@ -21,13 +21,18 @@ h1{font-size:30px;margin:6px 0 4px}h2{font-size:20px;margin:22px 0 8px}
 .big:disabled{opacity:.45;cursor:default}
 .small{font-size:14px;color:var(--sub)}
 .name{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
-.cat{margin:20px 0 6px;font-weight:800;font-size:17px}
+.cat{margin:22px 0 6px;font-weight:800;font-size:17px;color:#ff8fb8}
+body{background:radial-gradient(130% 50% at 50% 0,#3d1328,var(--bg) 70%) fixed}
+h1{text-shadow:0 0 14px rgba(255,92,154,.5)}
+.neon{border-radius:20px;overflow:hidden;line-height:0;aspect-ratio:3/1;margin:4px 0 14px;box-shadow:0 0 24px rgba(255,92,154,.25)}.neon svg{width:100%;height:100%;display:block}
+.bar{background:#1c1117}
 .it{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0}
 .it p{margin:0 0 8px;font-size:16px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .seg button{min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .seg button[aria-pressed=true][data-v="2"]{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
 .seg button[aria-pressed=true][data-v="1"]{background:var(--may);border-color:var(--may);color:#fff;font-weight:700}
+.seg.r4 button[aria-pressed=true][data-v]{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
 .seg button[aria-pressed=true][data-v="0"]{background:var(--no);border-color:var(--no);color:#fff;font-weight:700}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub)}
 .bar b{color:var(--ink)}
@@ -48,53 +53,60 @@ const app = document.getElementById("app");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* 清单：顺序不能改，改了旧的结果码就对不上。g 是对方要配的那一项（给 / 被），r 是结果里怎么写 */
 const CATS = [
-  ["氛围和前戏", [
-    { t: "点蜡烛、放音乐，把房间布置一下" }, { t: "一起洗澡" }, { t: "用按摩油全身按摩", tip: "油会让乳胶安全套变弱，要戴套就先洗干净，或者换水基润滑剂。" },
-    { t: "前戏久一点，至少 20 分钟" }, { t: "蒙上眼睛" }, { t: "一晚只摸，不做" }]],
-  ["身体", [
-    { t: "试一个没试过的体位" }, { t: "用手帮对方" },
-    { t: "给对方口交", g: 9, r: (a, b) => `${a}给${b}口交` }, { t: "对方给自己口交", g: 8 },
-    { t: "一边做一边摸阴蒂（用手或玩具）" }, { t: "全程慢慢来" }, { t: "激烈一点" }, { t: "早上醒来就做" }]],
-  ["说话", [
-    { t: "做的时候说出哪里舒服" }, { t: "说一点脏话" }, { t: "白天发消息撩对方" }, { t: "做完聊聊最喜欢哪一段" }]],
-  ["玩具和道具", [
-    { t: "用润滑剂" }, { t: "用震动棒或其他玩具" }, { t: "一起去挑一个玩具" },
-    { t: "冷热玩法（冰块、温毛巾）", tip: "冰块别碰下身；温毛巾先在自己手腕上试温度。" }, { t: "穿性感的内衣" }]],
-  ["地点和时间", [
-    { t: "不在床上，换个房间" }, { t: "去酒店住一晚" }, { t: "在镜子前" }, { t: "开着灯" }, { t: "提前一天约好时间" }]],
-  ["游戏和角色", [
-    { t: "角色扮演（兔女郎、秘书、学妹……）" }, { t: "抽卡之类的情侣游戏" },
-    { t: "自己全程说了算", g: 31, r: (a, b) => `${a}全程说了算，${b}照做`, tip: "先约好安全词，说了就停。" }, { t: "对方全程说了算", g: 30 },
-    { t: "轻轻打对方屁股", g: 33, r: (a, b) => `${a}轻轻打${b}的屁股`, tip: "只打屁股肉多的地方，从很轻开始。" }, { t: "被轻轻打屁股", g: 32 },
-    { t: "用丝巾轻轻绑住对方的手", g: 35, r: (a, b) => `${a}用丝巾绑住${b}的手`, tip: "打活结，随时一拉就开；手边放剪刀；不要碰脖子。" }, { t: "被对方用丝巾绑住手", g: 34 },
-    { t: "拍照或视频", tip: "存在谁的手机、什么时候删，先说好；不发给任何人。" }]],
+  ["🍸 开场", [
+    { t: "从门口就开始亲，一路亲到床上" }, { t: "前戏至少 20 分钟，别急着进去" },
+    { t: "蒙上眼睛，只靠摸", o: ["我蒙你", "你蒙我"], r: (a, b) => `${a}蒙上${b}的眼睛，${b}只靠摸` },
+    { t: "今晚只摸不做，忍住" },
+    { t: "穿性感内衣，让对方来脱", o: ["我穿", "你穿"], r: (a, b) => `${a}穿性感内衣，${b}来脱` }]],
+  ["🛋 包厢", [
+    { t: "试一个没试过的姿势" },
+    { t: "用手让对方舒服", o: ["我帮你", "你帮我"], r: (a, b) => `${a}用手让${b}舒服` },
+    { t: "口，谁给谁", o: ["我给你", "你给我"], r: (a, b) => `${a}给${b}口` },
+    { t: "做的时候顺便摸阴蒂（手或玩具都行）" }, { t: "慢慢来，磨久一点" }, { t: "用力一点、快一点" }]],
+  ["💋 悄悄话", [
+    { t: "舒服就说出来：「就这里」「别停」" }, { t: "说点骚话" }, { t: "白天发消息撩对方，晚上兑现" },
+    { t: "让对方说出想要什么，说出来才给", o: ["我逗你", "你逗我"], r: (a, b) => `${b}要说出想要什么，${a}才给` }]],
+  ["🎀 吧台小料", [
+    { t: "在身上抹一点奶油或者酒，再舔干净", o: ["我舔你", "你舔我"], r: (a, b) => `${a}在${b}身上抹奶油或酒，再舔干净`, tip: "奶油、蜂蜜这类甜的别弄进阴道里，可能会发炎；只抹在外面。" },
+    { t: "冰块和热毛巾轮流来", tip: "冰块别碰下身；热毛巾先在自己手腕上试温度。" }]],
+  ["🚪 换个场子", [
+    { t: "对着镜子做" }, { t: "开着灯做" }, { t: "在沙发上，衣服不用脱完" }]],
+  ["🐰 隐藏菜单", [
+    { t: "角色扮演（兔女郎、秘书……）" },
+    { t: "跳一段贴身的舞", o: ["我跳", "你跳"], r: (a, b) => `${a}给${b}跳一段贴身的舞` },
+    { t: "今晚谁说了算", o: ["我说了算", "你说了算"], r: (a, b) => `${a}说了算，${b}照做`, tip: "先约好安全词，说了就停。" },
+    { t: "打屁股", o: ["我打你", "你打我"], r: (a, b) => `${a}打${b}的屁股`, tip: "只打屁股肉多的地方，从很轻开始。" },
+    { t: "用丝巾绑手", o: ["我绑你", "你绑我"], r: (a, b) => `${a}用丝巾绑住${b}的手`, tip: "打活结，随时一拉就开；手边放剪刀；不要碰脖子。" },
+    { t: "拍照或录视频，只给你们自己看", tip: "存在谁的手机、什么时候删，先说好；不发给任何人。" }]],
 ];
+/* 普通项：2 点这个、1 再看看、0 没点。带 o 的项两个勾：「我来」记 1，「你来」记 2，两个都勾是 3，都不勾是 0 */
+const NEON = `<div class="neon"><svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="qdBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1418"/><stop offset=".7" stop-color="#5a1730"/><stop offset="1" stop-color="#8f1238"/></linearGradient><filter id="qdGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="360" height="120" fill="url(#qdBg)"/><circle cx="177" cy="50" r="1.5" fill="#ffcf7a" opacity="0.24"/><circle cx="160" cy="46" r="1.3" fill="#ffcf7a" opacity="0.46"/><circle cx="212" cy="37" r="2.1" fill="#ffcf7a" opacity="0.42"/><circle cx="237" cy="7" r="3.0" fill="#ffcf7a" opacity="0.23"/><circle cx="242" cy="14" r="3.2" fill="#ffcf7a" opacity="0.32"/><circle cx="63" cy="5" r="4.8" fill="#ffcf7a" opacity="0.49"/><circle cx="43" cy="40" r="4.8" fill="#ffcf7a" opacity="0.22"/><circle cx="151" cy="50" r="3.7" fill="#ffcf7a" opacity="0.25"/><circle cx="61" cy="89" r="2.8" fill="#ffcf7a" opacity="0.23"/><circle cx="197" cy="30" r="1.6" fill="#ffcf7a" opacity="0.42"/><circle cx="127" cy="32" r="1.3" fill="#ffcf7a" opacity="0.47"/><circle cx="86" cy="80" r="2.9" fill="#ffcf7a" opacity="0.23"/><circle cx="217" cy="36" r="4.0" fill="#ffcf7a" opacity="0.38"/><circle cx="49" cy="20" r="2.8" fill="#ffcf7a" opacity="0.18"/><circle cx="17" cy="37" r="3.7" fill="#ffcf7a" opacity="0.38"/><circle cx="344" cy="29" r="2.8" fill="#ffcf7a" opacity="0.32"/><circle cx="158" cy="75" r="2.8" fill="#ffcf7a" opacity="0.30"/><circle cx="95" cy="21" r="4.0" fill="#ffcf7a" opacity="0.20"/><circle cx="97" cy="69" r="4.4" fill="#ffcf7a" opacity="0.49"/><circle cx="334" cy="77" r="4.0" fill="#ffcf7a" opacity="0.37"/><circle cx="200" cy="2" r="2.3" fill="#ffcf7a" opacity="0.28"/><circle cx="77" cy="35" r="3.7" fill="#ffcf7a" opacity="0.41"/><circle cx="96" cy="86" r="1.0" fill="#ffcf7a" opacity="0.28"/><circle cx="211" cy="40" r="1.4" fill="#ffcf7a" opacity="0.50"/><circle cx="164" cy="79" r="3.3" fill="#ffcf7a" opacity="0.31"/><circle cx="45" cy="71" r="4.6" fill="#ffcf7a" opacity="0.24"/><g fill="none" stroke="#ff5c9a" stroke-width="3.5" stroke-linecap="round" filter="url(#qdGlow)"><path d="M150 74 C138 40 142 14 154 16 C166 18 168 46 164 74"/><path d="M178 74 C180 46 186 16 200 16 C212 18 206 46 190 76"/><path d="M146 78 Q171 96 196 78"/></g><text x="250" y="40" font-size="17" font-weight="800" fill="none" stroke="#7ad7ff" stroke-width="1.4" filter="url(#qdGlow)" letter-spacing="3">营业中</text><rect x="0" y="98" width="360" height="22" fill="#2a1219"/><rect x="0" y="96" width="360" height="3" fill="#a3123f"/><g stroke="#f6e3ea" stroke-width="2" fill="rgba(255,255,255,.12)" stroke-linejoin="round"><path d="M262 58 L294 58 L278 78 Z"/><path d="M278 78 V94 M268 95 H288" fill="none"/></g><circle cx="281" cy="66" r="3.5" fill="#7cb342"/><g stroke="#f6e3ea" stroke-width="2" fill="rgba(255,190,120,.35)"><rect x="70" y="70" width="16" height="25" rx="3"/></g><path d="M64 95 H92" stroke="#f6e3ea" stroke-width="2"/></svg></div>`;
 const ITEMS = CATS.flatMap(([c, l]) => l);
 const N = ITEMS.length;
 const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ234";
 function encode(a) {
   let s = "", sum = 0;
-  for (let i = 0; i < N; i += 3) { const v = (a[i] || 0) + 3 * (a[i + 1] || 0) + 9 * (a[i + 2] || 0); s += ABC[v]; }
+  for (let i = 0; i < N; i += 2) s += ABC[(a[i] || 0) + 4 * (a[i + 1] || 0)];
   for (let i = 0; i < s.length; i++) sum += ABC.indexOf(s[i]) * (i + 1);
-  s = "QD1" + s + ABC[sum % 27];
+  s = "QD5" + s + ABC[sum % 27];
   return s.match(/.{1,4}/g).join("-");
 }
 function decode(code) {
   const s = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (!s.startsWith("QD1")) return null;
-  const body = s.slice(3, -1), ck = s.slice(-1), need = Math.ceil(N / 3);
+  if (!s.startsWith("QD5")) return null;
+  const body = s.slice(3, -1), ck = s.slice(-1), need = Math.ceil(N / 2);
   if (body.length !== need) return null;
-  let sum = 0; for (let i = 0; i < body.length; i++) { const k = ABC.indexOf(body[i]); if (k < 0) return null; sum += k * (i + 1); }
+  let sum = 0; for (let i = 0; i < body.length; i++) { const k = ABC.indexOf(body[i]); if (k < 0 || k > 15) return null; sum += k * (i + 1); }
   if (ABC[sum % 27] !== ck) return null;
-  const a = []; for (const ch of body) { let v = ABC.indexOf(ch); a.push(v % 3, Math.floor(v / 3) % 3, Math.floor(v / 9)); }
+  const a = []; for (const ch of body) { const v = ABC.indexOf(ch); a.push(v % 4, Math.floor(v / 4)); }
   return a.slice(0, N);
 }
 const st = { mode: null, who: 0, names: ["", ""], ans: [null, null] };
 const top = () => scrollTo({ top: 0, behavior: "instant" });
 
 function start() {
-  app.innerHTML = `<h1>清单之夜</h1><p class="sub">两个人各自偷偷勾一份清单：想试、也许、不要。最后只显示两个人都愿意的，一个人想、另一个不想的，谁也看不到。</p>
-  <div class="card pink"><b>先说好</b><ul><li>这是给成年伴侣的，两个人都满 18 岁再开始。</li><li>勾「想试」只是说愿意聊，不是答应今晚就做。到时候还是随时可以说不。</li><li>不用解释为什么不要，对方也别追问。</li></ul></div>
+  app.innerHTML = `${NEON}<h1>清单之夜</h1><p class="sub">欢迎光临深夜俱乐部。两个人各自偷偷点单，想要的点「点这个」，拿不准的点「再看看」，不想要的不用管。有的项分「我来」和「你来」，都想就两个都点。最后只上两个人都点了的，一个人想、另一个不想的，谁也看不到。</p>
+  <div class="card pink"><b>先说好</b><ul><li>这是给成年伴侣的，两个人都满 18 岁再开始。</li><li>选「点这个」只是说愿意聊，不是答应今晚就做。到时候还是随时可以说不。</li><li>不用解释为什么不要，对方也别追问。</li></ul></div>
   <div class="card"><b>怎么玩</b><p class="small" style="margin:4px 0 0">两个人在一起，就用一台手机轮流填；不在一起，就各填各的，再互相发一串结果码。</p>
   <button class="big" data-m="one">一台手机，轮流填</button><button class="big alt" data-m="two">各用各的手机</button></div>
   <p class="small">不会上传，也不存任何记录：答案只在这个页面里，关掉就没了。灵感来自 Scarleteen 的「Yes / No / Maybe」清单。</p>`;
@@ -102,19 +114,23 @@ function start() {
 }
 function fill(who) {
   st.who = who;
-  const a = new Array(N).fill(null), def = st.mode === "one" ? (who ? "乙" : "甲") : "";
-  app.innerHTML = `<h1>${st.mode === "one" ? `${who ? "第二个人" : "第一个人"}来填` : "你的清单"}</h1>
-  ${st.mode === "one" ? `<p class="sub">另一个人先别看。</p><label class="small">怎么称呼你（显示在结果里）<input class="name" maxlength="6" value="${def}"></label>` : `<p class="sub">凭第一反应选。没选的会按「不要」算。</p>`}
-  <div class="bar"><span>已选 <b class="cnt">0</b> / ${N}</span><span>想试 · 也许 · 不要</span></div>
-  ${CATS.map(([c, l]) => `<div class="cat">${esc(c)}</div>` + l.map((it) => { const i = ITEMS.indexOf(it); return `<div class="it"><p>${esc(it.t)}</p><div class="seg" role="group" aria-label="${esc(it.t)}">${[["2", "想试"], ["1", "也许"], ["0", "不要"]].map(([v, l]) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="false">${l}</button>`).join("")}</div></div>`; }).join("")).join("")}
-  <button class="big done">填好了</button>`;
+  const a = new Array(N).fill(0), def = st.mode === "one" ? (who ? "乙" : "甲") : "";
+  app.innerHTML = `<h1>${st.mode === "one" ? `${who ? "第二位" : "第一位"}来点单` : "你来点单"}</h1>
+  ${st.mode === "one" ? `<p class="sub">另一个人先别看。不想要的不用点，点错了再点一下就取消。</p><label class="small">怎么称呼你（显示在结果里）<input class="name" maxlength="6" value="${def}"></label>` : `<p class="sub">凭第一反应选。不想要的不用点，点错了再点一下就取消。</p>`}
+  <div class="bar"><span>已点 <b class="cnt">0</b> 项</span><span>不点就是不要</span></div>
+  ${CATS.map(([c, l]) => `<div class="cat">${esc(c)}</div>` + l.map((it) => { const i = ITEMS.indexOf(it); return `<div class="it"><p>${esc(it.t)}</p><div class="seg${it.o ? " r4" : ""}" role="group" aria-label="${esc(it.t)}">${(it.o ? [["1", it.o[0]], ["2", it.o[1]]] : [["2", "点这个"], ["1", "再看看"]]).map(([v, l]) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="false">${l}</button>`).join("")}</div></div>`; }).join("")).join("")}
+  <button class="big done">点好了</button>`;
   app.onclick = (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.i) { const i = +b.dataset.i; a[i] = +b.dataset.v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); app.querySelector(".cnt").textContent = a.filter((x) => x !== null).length; return; }
+    if (b.dataset.i) {
+      const i = +b.dataset.i, v = +b.dataset.v, on = b.getAttribute("aria-pressed") === "true";
+      if (ITEMS[i].o) { a[i] = on ? a[i] & ~v : a[i] | v; b.setAttribute("aria-pressed", !on); } /* 两个勾各管各的 */
+      else { a[i] = on ? 0 : v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", !on && x === b)); }
+      app.querySelector(".cnt").textContent = a.filter((x) => x).length; return;
+    }
     if (b.classList.contains("done")) {
-      const left = a.filter((x) => x === null).length;
-      if (left && !confirm(`还有 ${left} 项没选，会按「不要」算。确定吗？`)) return;
-      st.ans[who] = a.map((x) => x || 0);
+      if (!a.some((x) => x) && !confirm("一项都没点，确定吗？")) return;
+      st.ans[who] = a.slice();
       if (st.mode === "one") { st.names[who] = (app.querySelector(".name").value.trim() || def).slice(0, 6); if (who === 0) handoff(); else result(st.ans[0], st.ans[1], st.names[0], st.names[1]); }
       else codes();
     }
@@ -123,7 +139,7 @@ function fill(who) {
 }
 function handoff() {
   app.onclick = null;
-  app.innerHTML = `<h1>填好了</h1><div class="card pink"><p style="margin:0">把手机交给另一个人。你的答案已经藏起来了，翻回去也看不到。</p></div><button class="big" id="next">我是第二个人，开始填</button>`;
+  app.innerHTML = `<h1>点好了</h1><div class="card pink"><p style="margin:0">把手机交给另一个人。你的答案已经藏起来了，翻回去也看不到。</p></div><button class="big" id="next">我是第二位，开始点单</button>`;
   document.getElementById("next").onclick = () => fill(1);
   top();
 }
@@ -133,10 +149,11 @@ function codes() {
   app.innerHTML = `<h1>你的结果码</h1><p class="sub">把这串码发给 TA，再把 TA 的码填到下面。两个人都填了对方的码，就能各自看到结果。</p>
   <div class="code" id="mine">${mine}</div><button class="big alt" id="copy">复制我的码</button>
   <p class="small">注意：结果码只是换了个写法，不是加密，懂技术的人能看出你每一项选了什么。介意的话，就等两个人在一起时用一台手机轮流填。</p>
-  <h2>填 TA 的码</h2><textarea class="in" rows="2" placeholder="QD1-…" aria-label="对方的结果码"></textarea><p class="err" aria-live="polite"></p><button class="big" id="go">看结果</button>`;
+  <h2>填 TA 的码</h2><textarea class="in" rows="2" placeholder="QD5-…" aria-label="对方的结果码"></textarea><p class="err" aria-live="polite"></p><button class="big" id="go">看结果</button>`;
   document.getElementById("copy").onclick = async (e) => { try { await navigator.clipboard.writeText(mine); e.target.textContent = "已复制"; } catch (_) { e.target.textContent = "长按上面的码复制"; } };
   document.getElementById("go").onclick = () => {
-    const other = decode(app.querySelector(".in").value);
+    const raw = app.querySelector(".in").value, other = decode(raw);
+    if (!other && /^\W*Q\W*D\W*[1-4]/i.test(raw)) { app.querySelector(".err").textContent = "这是旧版清单的码，让 TA 刷新页面重新填一次。"; return; }
     if (!other) { app.querySelector(".err").textContent = "这串码不对，检查一下有没有少字或者打错。"; return; }
     result(st.ans[0], other, "你", "TA");
   };
@@ -146,17 +163,23 @@ function result(A, B, na, nb) {
   const both = [], talk = []; let hidden = 0;
   const judge = (x, y) => (x === 2 && y === 2 ? 2 : x && y ? 1 : 0);
   ITEMS.forEach((it, i) => {
-    if (it.g !== undefined && !it.r) return; /* 「被」的那一项跟着「给」的一项算 */
-    const pairs = it.g !== undefined ? [[A[i], B[it.g], it.r(na, nb)], [B[i], A[it.g], it.r(nb, na)]] : [[A[i], B[i], it.t]];
-    pairs.forEach(([x, y, label]) => { const j = judge(x, y); if (j === 2) both.push([label, it.tip]); else if (j === 1) talk.push([label, it.tip]); else hidden++; });
+    if (it.o) { /* 我来 = 1 或 3，你来 = 2 或 3；一个人的「我来」要配上另一个人的「你来」 */
+      const doer = (x) => x === 1 || x === 3, taker = (x) => x === 2 || x === 3;
+      const ab = doer(A[i]) && taker(B[i]), ba = doer(B[i]) && taker(A[i]);
+      if (ab) both.push([it.r(na, nb), it.tip]);
+      if (ba) both.push([it.r(nb, na), it.tip]);
+      if (!ab && !ba) hidden++;
+      return;
+    }
+    const j = judge(A[i], B[i]); if (j === 2) both.push([it.t, it.tip]); else if (j === 1) talk.push([it.t, it.tip]); else hidden++;
   });
   const li = (l) => l.map(([t, tip]) => `<li>${esc(t)}${tip ? `<span class="tip">${esc(tip)}</span>` : ""}</li>`).join("");
   app.onclick = null;
-  app.innerHTML = `<h1>你们的清单</h1>
-  <div class="card res"><h2>💞 都想试<span>${both.length} 项</span></h2>${both.length ? `<ul>${li(both)}</ul>` : `<p class="small">这次没有两个人都选「想试」的。很正常，先从下面「可以聊聊」开始。</p>`}</div>
-  <div class="card res"><h2>💬 可以聊聊<span>${talk.length} 项</span></h2><p class="small" style="margin:0">至少一个人说「也许」。聊聊顾虑在哪，比直接试更重要。</p>${talk.length ? `<ul>${li(talk)}</ul>` : ""}</div>
+  app.innerHTML = `${NEON}<h1>今晚点的单</h1>
+  <div class="card res"><h2>💞 两个人都点了<span>${both.length} 项</span></h2>${both.length ? `<ul>${li(both)}</ul>` : `<p class="small">这次没有两个人都点的。很正常，先从下面「可以聊聊」开始。</p>`}</div>
+  <div class="card res"><h2>💬 可以聊聊<span>${talk.length} 项</span></h2><p class="small" style="margin:0">至少一个人选了「再看看」。聊聊顾虑在哪，比直接试更重要。</p>${talk.length ? `<ul>${li(talk)}</ul>` : ""}</div>
   <div class="card pink"><p style="margin:0">还有 ${hidden} 项没对上，不会显示是哪些，也别去猜。</p></div>
-  <div class="card"><b>下一步</b><ul><li>从「都想试」里挑一样，约个时间。</li><li>试的时候照样随时可以停，试完聊聊感觉。</li><li>过几个月可以再填一次，答案会变。</li></ul></div>
+  <div class="card"><b>下一步</b><ul><li>从「两个人都点了」里挑一样，约个时间。</li><li>试的时候照样随时可以停，试完聊聊感觉。</li><li>过几个月可以再填一次，答案会变。</li></ul></div>
   <button class="big alt" id="again">重新开始</button>`;
   document.getElementById("again").onclick = () => { st.ans = [null, null]; start(); };
   top();
